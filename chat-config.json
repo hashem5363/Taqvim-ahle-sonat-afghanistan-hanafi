@@ -1,0 +1,14 @@
+{
+  "enabled": true,
+  "locked": false,
+  "message": "چت در حال حاضر در دسترس نیست. کمی بعد دوباره تلاش کنید.",
+  "announce": "به چت اهل سنت خوش آمدید. ادب را رعایت کنید؛ توهین، سیاست، لینک و شماره تلفن ممنوع است.",
+  "filter": true,
+  "maxLen": 200,
+  "gapMs": 5000,
+  "badWords": [],
+  "banned": [],
+  "deleted": [],
+  "hideLinks": [],
+  "links": []
+}

@@ -2496,6 +2496,7 @@ EOF
 )
 
 echo '=== Download offline hadith (Bukhari, Muslim, Nawawi 40) ==='
+set +e
 (
 set -e
 D=android/app/src/main/assets/hadith
@@ -2526,6 +2527,8 @@ PY
 python3 /tmp/conv.py $D
 ls -la $D
 )
+[ $? -eq 0 ] || echo '::warning::Download offline hadith (Bukhari, Muslim, Nawawi 40) failed; continuing'
+set -e
 
 echo '=== Add custom adhan (offline) ==='
 (
@@ -2537,6 +2540,7 @@ ls -la android/app/src/main/res/raw
 )
 
 echo '=== Download offline adhan audio ==='
+set +e
 (
 set -e
 R=android/app/src/main/res/raw
@@ -2546,6 +2550,8 @@ curl -fsSL --retry 3 -o $R/adhan_makkah.mp3 "$B/Athan%20Makkah.mp3"
 curl -fsSL --retry 3 -o $R/adhan_fajr.mp3 "$B/Athan%20Al-fajer%20-%20Malek%20chebae.mp3"
 ls -la $R
 )
+[ $? -eq 0 ] || echo '::warning::Download offline adhan audio failed; continuing'
+set -e
 
 echo '=== Prepare signing key ==='
 (
@@ -2557,6 +2563,7 @@ echo "$KS_B64" | tr -d ' \n\r' | base64 -d > "$GITHUB_WORKSPACE/release.jks"
 echo '=== Build signed release ==='
 (
 set -e
+cd android
 gradle assembleRelease bundleRelease --no-daemon --stacktrace
 )
 

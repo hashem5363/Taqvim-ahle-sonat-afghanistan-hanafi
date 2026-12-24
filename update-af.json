@@ -1,0 +1,20 @@
+{
+ "version": "6.9",
+ "approved": true,
+ "url": "https://github.com/hashem5363/Taqvim-ahle-sonat-afghanistan-hanafi/releases/latest/download/TaqvimAfghanistan.apk",
+ "notes_fa": "نسخهٔ تازهٔ تقویم اسلامی افغانستان آماده است. برای دانلود و نصب لمس کنید.",
+ "notes_en": "A new version is available. Tap to download.",
+ "notices": [
+  {
+   "id": "af-promo-1",
+   "approved": true,
+   "title_fa": "🌙 تقویم اسلامی افغانستان",
+   "title_en": "Afghanistan Islamic Calendar",
+   "text_fa": "بسم الله. اوقات نماز و اذان با ترجمه و دعا، قرآن کریم، اذکار و تسبیح، رمضان و جدول سحر و افطار، قبله‌نما و GPS، جنتری و مناسبت‌ها، ولایت و ولسوالی و قریه، اوقات ۳۴ ولایت، زکات، حدیث و قصه‌ها. برنامه را با خانواده و دوستان شریک سازید؛ راهنمایی به خیر، صدقهٔ جاریه است.",
+   "text_en": "Prayer times and adhan with translation and dua, Quran, adhkar, Ramadan timetable, qibla and GPS, calendar, Afghan provinces, districts and villages, zakat, hadith and more. Share it with family and friends.",
+   "btn_fa": "دریافت و شریک‌سازی",
+   "url": "https://github.com/hashem5363/Taqvim-ahle-sonat-afghanistan-hanafi/releases/latest/download/TaqvimAfghanistan.apk",
+   "img": "https://raw.githubusercontent.com/hashem5363/Taqvim-ahle-sonat-afghanistan-hanafi/main/banner-afghanistan.png"
+  }
+ ]
+}

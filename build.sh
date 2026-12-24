@@ -1163,7 +1163,7 @@ import org.json.JSONArray;
 import org.json.JSONObject;
 
 public class NoticeCheck extends BroadcastReceiver {
-    static final String URL_JSON = "https://raw.githubusercontent.com/hashem5363/Taqvim-ahle-sonat-afghanistan-hanafi/main/update-af.json";
+    static final String URL_JSON = "https://raw.githubusercontent.com/hashem5363/Taqvim-ahle-sonat-afghanistan-hanafi/main/update.json";
     static final String NP = "notice_prefs";
     static final long EVERY = 3L * 3600 * 1000;
 

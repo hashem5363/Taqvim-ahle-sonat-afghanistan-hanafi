@@ -490,7 +490,7 @@ public class AdhanService extends Service {
             final boolean fade = !alarm && opt.optBoolean("fade", false) && !duaDone;
             mp.setOnPreparedListener(m -> { m.start(); if (fade) fadeIn(m); if (!alarm && !duaDone && !loop) watchAdhanEnd(m); });
             mp.setOnCompletionListener(m -> { if (alarm) playAlarmTone(); else afterAdhan(); });
-            mp.setOnErrorListener((m, w, e) -> { if (!alarm && !duaDone && !loop && playedLong(m)) { afterAdhan(); return true; } if (duaDone && !alarm) { if (duaFile != null) { java.io.File ff = duaFile; duaFile = null; play(Uri.fromFile(ff), false); } else duaTts(); return true; } if (!rawTried && !loop) playRaw(); else if (alarm && !loop) playAlarmTone(); else fallback(); return true; });
+            mp.setOnErrorListener((m, w, e) -> { if (duaNet && !alarm) { duaNet = false; int rd = getResources().getIdentifier("dua_user", "raw", getPackageName()); if (rd != 0) { play(Uri.parse("android.resource://" + getPackageName() + "/" + rd), false); return true; } } if (!alarm && !duaDone && !loop && playedLong(m)) { afterAdhan(); return true; } if (duaDone && !alarm) { if (duaFile != null) { java.io.File ff = duaFile; duaFile = null; play(Uri.fromFile(ff), false); } else duaTts(); return true; } if (!rawTried && !loop) playRaw(); else if (alarm && !loop) playAlarmTone(); else fallback(); return true; });
             mp.prepareAsync();
         } catch (Exception e) { if (duaDone && !alarm) { if (duaFile != null) { java.io.File ff = duaFile; duaFile = null; play(Uri.fromFile(ff), false); } else duaTts(); return; } if (!rawTried && !loop) playRaw(); else if (alarm && !loop) playAlarmTone(); else fallback(); }
     }
@@ -546,6 +546,7 @@ public class AdhanService extends Service {
 
     private boolean duaDone = false;
     private java.io.File duaFile = null;
+    private boolean duaNet = false;
     private android.speech.tts.TextToSpeech tts;
 
     // optional dua after the adhan: user's own audio file, else Arabic text-to-speech
@@ -572,6 +573,8 @@ public class AdhanService extends Service {
             // 1) the dua mp3 that is bundled in the app (user's own file), 2) a downloaded dua file, 3) Arabic text-to-speech
             int rid = getResources().getIdentifier("dua_user", "raw", getPackageName());
             java.io.File f = new java.io.File(getFilesDir(), "adhan_100.bin");
+            java.io.File net = new java.io.File(getFilesDir(), "adhan_101.bin");
+            if (!(f.exists() && f.length() > 1000) && !"tts".equals(o.optString("duaSrc", "bundle")) && net.exists() && net.length() > 1000) { duaFile = null; duaNet = true; play(Uri.fromFile(net), false); return; }
             if (rid != 0 && !"tts".equals(o.optString("duaSrc", "bundle"))) { duaFile = f.exists() && f.length() > 1000 ? f : null; play(Uri.parse("android.resource://" + getPackageName() + "/" + rid), false); return; }
             if (f.exists() && f.length() > 1000) { duaFile = null; play(Uri.fromFile(f), false); return; }
             duaTts();
@@ -1409,6 +1412,17 @@ public class AdhanActivity extends Activity {
         "Allah is the Greatest", "I bear witness that there is no god but Allah", "I bear witness that Muhammad is the Messenger of Allah",
         "Come to prayer", "Come to success", "Allah is the Greatest", "There is no god but Allah"};
 
+    static String[] tr(String l) {
+        if ("prs".equals(l)) return new String[]{"الله بزرگ‌تر است", "گواهی می‌دهم که معبودی جز الله نیست", "گواهی می‌دهم که محمد ﷺ رسول الله است", "به‌سوی نماز بشتابید", "به‌سوی رستگاری بشتابید", "الله بزرگ‌تر است", "معبودی جز الله نیست", "نماز از خواب بهتر است"};
+        if ("ps".equals(l)) return new String[]{"الله تر ټولو لوی دی", "ګواهي ورکوم چې له الله پرته بل معبود نشته", "ګواهي ورکوم چې محمد ﷺ د الله رسول دی", "لمانځه ته راشئ", "بریا ته راشئ", "الله تر ټولو لوی دی", "له الله پرته بل معبود نشته", "لمونځ له خوبه غوره دی"};
+        if ("uz".equals(l)) return new String[]{"الله اینگ اولوغ‌دیر", "گواهلیک بیره‌من که الله‌دن باشقه معبود یوق", "گواهلیک بیره‌من که محمد ﷺ الله‌نینگ رسولی‌دیر", "نمازگه کیلینگ", "نجاتگه کیلینگ", "الله اینگ اولوغ‌دیر", "الله‌دن باشقه معبود یوق", "نماز اویقودن یخشی‌دیر"};
+        if ("haz".equals(l)) return new String[]{"الله کلان‌تر استه", "شاهدی میدوم که غیر از الله هیچ معبود نیسته", "شاهدی میدوم که محمد ﷺ رسول الله استه", "بلده نماز بیایید", "بلده رستگاری بیایید", "الله کلان‌تر استه", "غیر از الله هیچ معبود نیسته", "نماز از خو کده خوب‌تره"};
+        if ("tk".equals(l)) return new String[]{"الله ایڭ بیک‌دیر", "الله‌دان باشغا معبود یوقدیغینا گواهلیق بریارین", "محمد ﷺ الله‌نینگ رسولی‌دیغینا گواهلیق بریارین", "نمازا گلینگ", "خلاصلیغا گلینگ", "الله ایڭ بیک‌دیر", "الله‌دان باشغا معبود یوق", "نماز اوقیدان خایرلی‌دیر"};
+        if ("bal".equals(l)) return new String[]{"الله مسترین انت", "شاهدی دیاں کہ الله ءَ ابید دگہ معبود نیست", "شاهدی دیاں کہ محمد ﷺ الله ءِ رسول انت", "نمازءِ نیمگءَ بیایت", "کامیابیءِ نیمگءَ بیایت", "الله مسترین انت", "الله ءَ ابید دگہ معبود نیست", "نماز چہ وابءَ گہتر انت"};
+        if ("en".equals(l)) return new String[]{"Allah is the Greatest", "I bear witness that there is no god but Allah", "I bear witness that Muhammad is the Messenger of Allah", "Come to prayer", "Come to success", "Allah is the Greatest", "There is no god but Allah", "Prayer is better than sleep"};
+        return null;
+    }
+
     @Override
     protected void onCreate(Bundle b) {
         super.onCreate(b);
@@ -1436,11 +1450,14 @@ public class AdhanActivity extends Activity {
         box.setOrientation(LinearLayout.VERTICAL);
         box.setPadding(0, 40, 0, 20);
         if (alarm) { ic.setText("⏰"); }
+        java.util.List<String> langs = new java.util.ArrayList<>();
+        try { org.json.JSONArray ja = new JSONObject(getSharedPreferences(Scheduler.PREFS, MODE_PRIVATE).getString("opts", "{}")).optJSONArray("atr"); for (int k = 0; ja != null && k < ja.length(); k++) if (tr(ja.optString(k)) != null) langs.add(ja.optString(k)); } catch (Exception e) { }
+        if (langs.isEmpty()) langs.add(en ? "en" : "prs");
         for (int i = 0; !alarm && i < AR.length; i++) {
             box.addView(tv(AR[i], 24, "#ffffff", true));
-            box.addView(tv(en ? EN[i] : FA[i], 15, "#a9d4c0", false));
+            for (String l : langs) box.addView(tv(tr(l)[i], 15, "#a9d4c0", false));
         }
-        if (!alarm && pi == 0) { box.addView(tv("الصَّلَاةُ خَيْرٌ مِنَ النَّوْمِ", 24, "#e8c867", true)); box.addView(tv(en ? "Prayer is better than sleep" : "نماز از خواب بهتر است", 15, "#a9d4c0", false)); }
+        if (!alarm && pi == 0) { box.addView(tv("الصَّلَاةُ خَيْرٌ مِنَ النَّوْمِ", 24, "#e8c867", true)); for (String l : langs) box.addView(tv(tr(l)[7], 15, "#a9d4c0", false)); }
         ScrollView sv = new ScrollView(this); sv.addView(box);
         root.addView(sv, new LinearLayout.LayoutParams(-1, 0, 1f));
         phase = tv("", 19, "#e8c867", true); root.addView(phase);

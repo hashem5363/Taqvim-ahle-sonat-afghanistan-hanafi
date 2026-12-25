@@ -101,7 +101,7 @@ cat > $P/app/src/main/AndroidManifest.xml <<'EOF'
     <uses-feature android:name="android.hardware.location.gps" android:required="false" />
     <uses-feature android:name="android.hardware.sensor.compass" android:required="false" />
     <application
-        android:label="تقویم اسلامی افغانستان"
+        android:label="جنتری و تقویم اسلامی افغانستان"
         android:icon="@mipmap/ic_launcher"
         android:theme="@android:style/Theme.Material.Light.NoActionBar"
         android:usesCleartextTraffic="false"
@@ -569,7 +569,7 @@ public class AdhanService extends Service {
             boolean enl = "en".equals(o.optString("lng", "fa"));
             String fa0 = o.optString("duaFa", ""), en0 = o.optString("duaEn", "");
             String tr = (fa0.length() > 0 && en0.length() > 0) ? (enl ? en0 + "\n" + fa0 : fa0 + "\n" + en0) : (fa0.length() > 0 ? fa0 : en0);
-            AdhanActivity.phase("🤲 " + o.optString("duaTxt", "") + (tr.length() > 0 ? "\n" + tr : ""));
+            AdhanActivity.phaseDua("🤲 " + o.optString("duaTxt", ""), tr);
             // 1) the dua mp3 that is bundled in the app (user's own file), 2) a downloaded dua file, 3) Arabic text-to-speech
             int rid = getResources().getIdentifier("dua_user", "raw", getPackageName());
             java.io.File f = new java.io.File(getFilesDir(), "adhan_100.bin");
@@ -1513,6 +1513,13 @@ public class AdhanActivity extends Activity {
         catch (Exception e) { return true; }
     }
 
+    static void phaseDua(String ar, String tr) {
+        final AdhanActivity a = cur; if (a == null) return;
+        final android.text.SpannableString s = new android.text.SpannableString(ar + (tr.length() > 0 ? "\n" + tr : ""));
+        if (tr.length() > 0) s.setSpan(new android.text.style.RelativeSizeSpan(0.62f), ar.length(), s.length(), 0);
+        a.runOnUiThread(() -> { try { if (a.phase != null) a.phase.setText(s); } catch (Exception e) { } });
+    }
+
     static void phase(final String s) {
         final AdhanActivity a = cur; if (a == null) return;
         a.runOnUiThread(() -> { try { if (a.phase != null) a.phase.setText(s); } catch (Exception e) { } });
@@ -2047,7 +2054,7 @@ public class KeepAliveService extends Service {
         try {
             Scheduler.channels(this);
             Notification.Builder b = Scheduler.builder(this, Scheduler.CH_INFO)
-                    .setContentTitle("تقویم اهل سنت")
+                    .setContentTitle("جنتری و تقویم اسلامی افغانستان")
                     .setContentText("اذان و یادآورها فعال است")
                     .setOngoing(true)
                     .setContentIntent(Scheduler.openApp(this));
@@ -2399,7 +2406,7 @@ public class Scheduler {
         try {
             AppWidgetManager wm = AppWidgetManager.getInstance(c);
             String nx = nextP != null ? nextP.optString("st") : "";
-            String l1 = day != null ? day.optString("l1") : "تقویم اهل سنت";
+            String l1 = day != null ? day.optString("l1") : "جنتری و تقویم اسلامی افغانستان";
             String l2 = day != null ? day.optString("l2") : "برنامه را یک بار باز کنید";
             String num = day != null ? day.optString("num") : "";
             int[] a = wm.getAppWidgetIds(new ComponentName(c, WidgetSmall.class));
@@ -2500,7 +2507,7 @@ public class Scheduler {
                     rv.setTextViewText(W_T[i], t != null ? t.optString(i) : "");
                 }
             } else {
-                rv.setTextViewText(R.id.w_l1, "تقویم و اعمال روزانه اهل‌سنت");
+                rv.setTextViewText(R.id.w_l1, "جنتری و تقویم اسلامی افغانستان");
                 rv.setTextViewText(R.id.w_l2, "برای به‌روزرسانی، برنامه را یک بار باز کنید");
             }
             rv.setTextViewText(R.id.w_next, nextP != null ? nextP.optString("st") : "");
@@ -2511,6 +2518,9 @@ public class Scheduler {
 }
 EOF
 )
+
+echo '=== App icon ==='
+cp -r icons/. android/app/src/main/res/
 
 echo '=== Download offline hadith (Bukhari, Muslim, Nawawi 40) ==='
 set +e

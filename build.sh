@@ -560,6 +560,54 @@ public class AdhanService extends Service {
         h.postDelayed(this::doDua, delay);
     }
 
+    private static final String[][] RDUA = {
+        {"002201", "رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ", "پروردگارا! در دنیا و آخرت به ما نیکی بده و ما را از عذاب آتش نگهدار."},
+        {"003008", "رَبَّنَا لَا تُزِغْ قُلُوبَنَا بَعْدَ إِذْ هَدَيْتَنَا وَهَبْ لَنَا مِنْ لَدُنْكَ رَحْمَةً ۚ إِنَّكَ أَنْتَ الْوَهَّابُ", "پروردگارا! پس از هدایت، دل‌های ما را کج مگردان و از نزد خود رحمت ببخش."},
+        {"003009", "رَبَّنَا إِنَّكَ جَامِعُ النَّاسِ لِيَوْمٍ لَا رَيْبَ فِيهِ", "پروردگارا! تو مردم را در روزی که شکی در آن نیست جمع می‌کنی."},
+        {"003053", "رَبَّنَا آمَنَّا بِمَا أَنْزَلْتَ وَاتَّبَعْنَا الرَّسُولَ فَاكْتُبْنَا مَعَ الشَّاهِدِينَ", "پروردگارا! به آنچه نازل کردی ایمان آوردیم و پیرو پیامبر شدیم؛ ما را با گواهان بنویس."},
+        {"003194", "رَبَّنَا وَآتِنَا مَا وَعَدْتَنَا عَلَىٰ رُسُلِكَ وَلَا تُخْزِنَا يَوْمَ الْقِيَامَةِ", "پروردگارا! آنچه را توسط پیامبرانت وعده کردی به ما بده و روز قیامت رسوایمان مکن."},
+        {"014040", "رَبِّ اجْعَلْنِي مُقِيمَ الصَّلَاةِ وَمِنْ ذُرِّيَّتِي ۚ رَبَّنَا وَتَقَبَّلْ دُعَاءِ", "پروردگارا! مرا و فرزندانم را برپادارندهٔ نماز بساز و دعایم را بپذیر."},
+        {"014041", "رَبَّنَا اغْفِرْ لِي وَلِوَالِدَيَّ وَلِلْمُؤْمِنِينَ يَوْمَ يَقُومُ الْحِسَابُ", "پروردگارا! روز حساب مرا و پدر و مادرم و مؤمنان را بیامرز."},
+        {"060005", "رَبَّنَا لَا تَجْعَلْنَا فِتْنَةً لِلَّذِينَ كَفَرُوا وَاغْفِرْ لَنَا رَبَّنَا", "پروردگارا! ما را دستخوش آزمون کافران مساز و بیامرز."}
+    };
+    private volatile boolean dead = false;
+
+    // returns true when a random Quranic du'a is being played; false = use the default du'a
+    private boolean randomDua(org.json.JSONObject o) {
+        if (!o.optBoolean("duaRand", true) || "tts".equals(o.optString("duaSrc", "bundle"))) return false;
+        java.io.File own = new java.io.File(getFilesDir(), "adhan_100.bin");
+        if (own.exists() && own.length() > 1000) return false; // the user's own recording wins
+        try {
+            android.net.ConnectivityManager cm = (android.net.ConnectivityManager) getSystemService(Context.CONNECTIVITY_SERVICE);
+            android.net.NetworkInfo ni = cm.getActiveNetworkInfo();
+            if (ni == null || !ni.isConnected()) return false;
+        } catch (Exception e) { return false; }
+        final String[] d = RDUA[new java.util.Random().nextInt(RDUA.length)];
+        final java.io.File f = new java.io.File(getFilesDir(), "duaq_" + d[0] + ".mp3");
+        new Thread(() -> {
+            if (!(f.exists() && f.length() > 1000)) {
+                java.io.File tmp = new java.io.File(getFilesDir(), "duaq.tmp");
+                try {
+                    java.net.HttpURLConnection c = (java.net.HttpURLConnection) new java.net.URL("https://everyayah.com/data/Alafasy_128kbps/" + d[0] + ".mp3").openConnection();
+                    c.setConnectTimeout(6000); c.setReadTimeout(8000);
+                    if (c.getResponseCode() == 200) {
+                        try (java.io.InputStream in = c.getInputStream(); java.io.FileOutputStream out = new java.io.FileOutputStream(tmp)) {
+                            byte[] buf = new byte[8192]; int n; while ((n = in.read(buf)) > 0) out.write(buf, 0, n);
+                        }
+                        if (c.getContentLength() < 0 || tmp.length() == c.getContentLength()) tmp.renameTo(f);
+                    }
+                } catch (Exception e) { }
+            }
+            h.post(() -> {
+                if (dead) return;
+                duaFile = null; duaNet = true; // on a playback error the bundled du'a is used
+                if (f.exists() && f.length() > 1000) { AdhanActivity.phaseDua("🤲 " + d[1], d[2]); play(Uri.fromFile(f), false); }
+                else { int rid = getResources().getIdentifier("dua_user", "raw", getPackageName()); if (rid != 0) play(Uri.parse("android.resource://" + getPackageName() + "/" + rid), false); else duaTts(); }
+            });
+        }).start();
+        return true;
+    }
+
     private void doDua() {
         try {
             org.json.JSONObject o = new org.json.JSONObject(getSharedPreferences(Scheduler.PREFS, Context.MODE_PRIVATE).getString("opts", "{}"));
@@ -570,6 +618,7 @@ public class AdhanService extends Service {
             String fa0 = o.optString("duaFa", ""), en0 = o.optString("duaEn", "");
             String tr = (fa0.length() > 0 && en0.length() > 0) ? (enl ? en0 + "\n" + fa0 : fa0 + "\n" + en0) : (fa0.length() > 0 ? fa0 : en0);
             AdhanActivity.phaseDua("🤲 " + o.optString("duaTxt", ""), tr);
+            if (randomDua(o)) return;
             // 1) the dua mp3 that is bundled in the app (user's own file), 2) a downloaded dua file, 3) Arabic text-to-speech
             int rid = getResources().getIdentifier("dua_user", "raw", getPackageName());
             java.io.File f = new java.io.File(getFilesDir(), "adhan_100.bin");
@@ -643,7 +692,7 @@ public class AdhanService extends Service {
     }
 
     @Override
-    public void onDestroy() {
+    public void onDestroy() { dead = true;
         boolean wasAdhan = running && !alarm;
         running = false;
         if (wasAdhan) MainActivity.closeAfterAdhan();

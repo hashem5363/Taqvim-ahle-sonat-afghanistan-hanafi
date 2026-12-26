@@ -1846,7 +1846,7 @@ function syncNative(){
         names:[0,1,2,3,4,5].map(i=>L().p[i].split(" ")[0]).concat([t("midnightS")]),times:[0,1,2,3,4,5].map(i=>hm(tt[i])).concat([hm(mid%1440)]),wx:(d===0?wxLine().replace(/ · $/,""):""),wxh:tx("آب‌وهوا","Weather"),ev:asmaLine(dt)+(ev.length?ev.join(" · "):t("noEvents"))});
     }
     al.sort((a,b)=>a.t-b.t);
-    const opts={adhanOn:!!S.bgAdhan,statusOn:!!S.statusBar,next:S.nNext!==false,card:S.nCard!==false,times:S.nTimes!==false,ev:S.nEv!==false,wxOn:S.nWx!==false,uni:S.nUni!==false,atr:azSel(),duaOn:!!S.duaOn,duaTxt:S.duaOn?duaText():"",duaFa:S.duaOn&&!S.duaCustom?(DUAS[S.duaIdx||0]||DUAS[0]).fa+((S.duaIdx||0)===0&&azSel().includes("ps")?"\nاې الله! د دې بشپړې بلنې او قایمېدونکي لمانځه ربه! محمد ﷺ ته وسیله او فضیلت ورکړه او هغه مقام محمود ته یې ورسوه چې تا یې وعده کړې ده.":""):"",duaEn:S.duaOn&&!S.duaCustom?(DUAS[S.duaIdx||0]||DUAS[0]).en:"",duaSrc:((S.duaIdx||0)===0&&!S.duaCustom&&S.duaSrc!=="tts")?"bundle":"tts",lng:S.lang==="en"?"en":"fa",dayIcon:S.nDay!==false,silentOk:S.silentOk!==false,keepOn:S.keepOn!==false,autoClose:S.autoClose!==false,fade:!!S.fade,duaLock:S.duaLock!==false,duaDelay:(S.duaDelay===undefined?1:S.duaDelay),color:S.nColor||NCOLORS[0]};
+    const opts={adhanOn:!!S.bgAdhan,statusOn:!!S.statusBar,next:S.nNext!==false,card:S.nCard!==false,times:S.nTimes!==false,ev:S.nEv!==false,wxOn:S.nWx!==false,uni:S.nUni!==false,atr:azSel(),duaOn:!!S.duaOn,duaRand:S.duaRand!==false&&!S.duaCustom,duaTxt:S.duaOn?duaText():"",duaFa:S.duaOn&&!S.duaCustom?(DUAS[S.duaIdx||0]||DUAS[0]).fa+((S.duaIdx||0)===0&&azSel().includes("ps")?"\nاې الله! د دې بشپړې بلنې او قایمېدونکي لمانځه ربه! محمد ﷺ ته وسیله او فضیلت ورکړه او هغه مقام محمود ته یې ورسوه چې تا یې وعده کړې ده.":""):"",duaEn:S.duaOn&&!S.duaCustom?(DUAS[S.duaIdx||0]||DUAS[0]).en:"",duaSrc:((S.duaIdx||0)===0&&!S.duaCustom&&S.duaSrc!=="tts")?"bundle":"tts",lng:S.lang==="en"?"en":"fa",dayIcon:S.nDay!==false,silentOk:S.silentOk!==false,keepOn:S.keepOn!==false,autoClose:S.autoClose!==false,fade:!!S.fade,duaLock:S.duaLock!==false,duaDelay:(S.duaDelay===undefined?1:S.duaDelay),color:S.nColor||NCOLORS[0]};
     if(typeof AppBridge.schedule2==="function")AppBridge.schedule2(JSON.stringify(al),JSON.stringify(stt),JSON.stringify(opts));
     else AppBridge.schedule(JSON.stringify(al.filter(x=>x.k==="p")),!!S.bgAdhan,!!S.statusBar);
   }catch(e){}
@@ -3826,7 +3826,7 @@ setTimeout(bismillah,0);
 (function(){const o=adhanPanel;adhanPanel=function(){o();const b=$("apBack");if(b)b.onclick=()=>{const ov=$("overlay");ov.hidden=true;ov.innerHTML="";try{renderView()}catch(e){}}}})();
 
 /* ===== v4.5: notification groups, Google Calendar, calendar sync, stats, story ===== */
-const APP_VER="7.0";
+const APP_VER="8.0";
 /* --- Google Calendar (device calendars incl. Google) --- */
 const GC={map:{},at:0};
 function gcKey(y,m,d){return y+"-"+m+"-"+d}
@@ -9896,4 +9896,110 @@ function inject(){
 new MutationObserver(inject).observe(view,{childList:true,subtree:true});inject();
 })();
 </script>
-
+<script>
+/* ===== ۸٫۰: محیط جدید، احکام، محتوای روز، دعای تصادفی ===== */
+(function(){
+const view=document.getElementById("view");
+const ui=()=>S.ui8!==false;
+/* --- احکام (فقه حنفی) --- */
+const AHKAM=[
+["💧","وضو","فرض‌های وضو چهار است: شستن روی، شستن هر دو دست با آرنج، مسح چهارم حصهٔ سر، شستن هر دو پا با بُجلک‌ها.\nسنت‌ها: نیت، بسم‌الله، مسواک، سه بار شستن، مضمضه و استنشاق، ترتیب و پی‌درپی شستن.\nشکننده‌ها: خارج شدن چیزی از پیش و پس، جاری شدن خون یا ریم از زخم، قی به پُری دهن، خواب تکیه‌داده، بیهوشی، و خندهٔ بلند در نماز رکوع‌دار."],
+["🚿","غسل","فرض‌های غسل سه است: غرغره و شستن دهن، آب کردن در بینی، و رساندن آب به تمام بدن.\nغسل با جنابت، و پس از حیض و نفاس واجب می‌شود."],
+["🏜️","تیمم","وقتی آب نباشد یا استعمال آن ضرر کند.\nفرض‌ها: نیت، مسح تمام روی، و مسح هر دو دست با آرنج، با خاک پاک یا جنس زمین."],
+["🕌","شرط‌ها و رکن‌های نماز","شرط‌ها: پاکی بدن از حدث و نجاست، پاکی لباس و جای، پوشاندن عورت، رو به قبله بودن، داخل شدن وقت، و نیت.\nرکن‌ها: تکبیر تحریمه، قیام، قرائت، رکوع، سجده، و قعدهٔ اخیر."],
+["🌙","روزه","از صبح صادق تا غروب آفتاب با نیت، ترک خوردن، نوشیدن و همبستری.\nخوردن و نوشیدن از روی فراموشی روزه را نمی‌شکند.\nخوردن عمدی بدون عذر در روزهٔ رمضان قضا و کفاره دارد.\nمریض و مسافر می‌توانند نگیرند و بعد قضا بیاورند."],
+["💰","زکات","بر مسلمان عاقل و بالغی که مال او به نصاب برسد و یک سال قمری بر آن بگذرد.\nنصاب طلا ۸۷٫۴۸ گرام و نقره ۶۱۲٫۳۶ گرام است (بنا بر حساب مشهور حنفی).\nمقدار زکات ۲٫۵ فیصد است."],
+["🧳","نماز مسافر","کسی که قصد سفر حدود ۷۸ کیلومتر یا بیشتر کند، از آبادی شهر که بیرون شود فرض‌های چهاررکعتی را دو رکعت می‌خواند. اگر در جایی قصد پانزده روز یا بیشتر ماندن کند، تمام می‌خواند."],
+["🤲","نماز جنازه","فرض کفایی است. چهار تکبیر دارد و رکوع و سجده ندارد: پس از تکبیر اول ثنا، دوم درود، سوم دعا برای میت، چهارم سلام."]];
+/* --- داستان‌های تازه --- */
+const ST8=[
+["ابراهیم (ع) و آتش","Abraham and the fire","ابراهیم (ع) قومش را از بت‌پرستی بازداشت. او را به آتش انداختند، اما خدا فرمود: ای آتش! بر ابراهیم سرد و سلامت باش.\nدرس: با توکل، حق را بگو.\n(قرآن: انبیا ۵۱–۷۰)"],
+["یوسف (ع) و برادران","Joseph and his brothers","برادران از روی حسد یوسف را به چاه انداختند. سال‌ها بعد که عزیز مصر شد و قدرت انتقام داشت، آنان را بخشید.\nدرس: بخشش در وقت توانایی.\n(قرآن: سورهٔ یوسف)"],
+["اصحاب کهف","People of the Cave","جوانانی برای حفظ ایمان به غار پناه بردند و خدا سال‌های دراز ایشان را خواباند.\nدرس: جوانی که برای خدا ایستاد، تنها نمی‌ماند.\n(قرآن: کهف ۹–۲۶)"],
+["موسی و خضر (ع)","Moses and al-Khidr","موسی (ع) برای آموختن با خضر همراه شد. کارهایی دید که ظاهرش ناخوش بود اما حکمت داشت.\nدرس: در آموختن صبر کن و زود داوری نکن.\n(قرآن: کهف ۶۰–۸۲)"],
+["لقمان و پسرش","Luqman's advice","لقمان پسرش را پند داد: شرک نیاور، نماز را برپا دار، به نیکی امر کن، صبر کن و با تکبر راه نرو.\n(قرآن: لقمان ۱۳–۱۹)"],
+["صاحبان باغ","Owners of the garden","برادرانی خواستند پیش از رسیدن مسکینان میوهٔ باغ را بچینند؛ صبح دیدند باغ سوخته است. پشیمان شدند و رو به پروردگار آوردند.\nدرس: بخل برکت را می‌برد.\n(قرآن: قلم ۱۷–۳۳)"]];
+try{STORIES.cats.push({id:"v8",icon:"🌟",title:{fa:"داستان‌های قرآنی تازه",en:"More Quran stories",ar:"قصص قرآنية"},items:ST8.map(([f,e,b])=>({t:{fa:f,en:e,ar:f},b:{fa:b,en:b,ar:b}}))})}catch(x){}
+/* --- مناسبت‌ها --- */
+[["1-30","روز جهانی مبارزه با جذام"],["2-2","روز جهانی تالاب‌ها"],["4-18","روز جهانی آثار تاریخی"],["5-22","روز جهانی تنوع زیستی"],["6-17","روز جهانی مقابله با بیابان‌زایی"],["6-21","روز جهانی یوگا"],["7-28","روز جهانی هپاتیت"],["8-23","روز یادبود لغو برده‌داری"],["9-10","روز جهانی پیشگیری و امید به زندگی"],["10-7","روز جهانی کار شایسته"],["11-5","روز جهانی آگاهی از سونامی"]].forEach(([d,f])=>(CATEV.g[d]=CATEV.g[d]||[]).push({c:"ejtemai",fa:f,ps:f,en:f}));
+/* --- سوالات تازه --- */
+`فرض‌های وضو چند است؟|۴|۳|۵|۶
+فرض‌های غسل چند است؟|۳|۲|۴|۵
+تیمم با چه چیزی است؟|خاک پاک|آب نمک|برگ درخت|برف
+نصاب زکات مال پس از چه مدتی زکات دارد؟|یک سال قمری|شش ماه|دو سال|یک ماه
+مقدار زکات نقد چند فیصد است؟|۲٫۵|۵|۱۰|۲۰
+نماز جنازه چند تکبیر دارد؟|۴|۲|۳|۶
+کدام پیامبر به آتش انداخته شد و آتش سرد شد؟|ابراهیم (ع)|موسی (ع)|عیسی (ع)|صالح (ع)
+برادران کدام پیامبر او را به چاه انداختند؟|یوسف (ع)|یعقوب (ع)|اسماعیل (ع)|هارون (ع)
+داستان اصحاب کهف در کدام سوره است؟|کهف|مریم|طه|نمل
+پند لقمان به پسرش در کدام سوره است؟|لقمان|حجرات|فرقان|روم
+همسفر موسی (ع) برای آموختن که بود؟|خضر|لقمان|ذوالقرنین|طالوت
+نخستین مؤذن اسلام که بود؟|بلال حبشی|سلمان فارسی|صهیب رومی|عمار
+نخستین زنی که اسلام آورد که بود؟|خدیجه|عایشه|فاطمه|سمیه
+سال هجرت آغاز کدام تقویم است؟|هجری|میلادی|یزدگردی|رومی
+رودخانهٔ مشهور ولایت هرات کدام است؟|هریرود|کابل‌دریا|هلمند|آمو
+منارهٔ تاریخی جام در کدام ولایت است؟|غور|هرات|بلخ|غزنی
+مولانا جلال‌الدین بلخی در کدام شهر وفات کرد؟|قونیه|بلخ|دمشق|هرات`.split("\n").forEach(l=>{const [q,...o]=l.split("|");try{QUIZ.push([q,q,o,o,0])}catch(e){}});
+/* --- صفحهٔ احکام و محتوا --- */
+let open=false;
+function openAhkam(){
+  let o=document.getElementById("ahOv");if(!o){o=document.createElement("div");o.id="ahOv";document.body.appendChild(o);open=true;try{history.pushState({ah:1},"")}catch(e){}}
+  o.innerHTML=`<div class="v8top"><button class="btn sm alt" id="ahX">✕</button><b>⚖️ ${esc(tx("احکام (فقه حنفی)","Rulings (Hanafi)"))}</b></div><div class="v8w">${AHKAM.map(a=>`<details class="v8d"><summary>${a[0]} ${esc(a[1])}</summary><div style="white-space:pre-wrap;line-height:2.1" dir="rtl">${esc(a[2])}</div></details>`).join("")}<p class="muted">${esc(tx("خلاصه برای آموزش است؛ در مسئله‌های خاص از عالم بپرسید.","A short summary; ask a scholar for specific cases."))}</p></div>`;
+  o.dir="rtl";o.querySelector("#ahX").onclick=()=>history.back();
+}
+window.addEventListener("popstate",()=>{if(open){open=false;const o=document.getElementById("ahOv");if(o)o.remove()}});
+/* --- خانهٔ جدید --- */
+const G=[
+["عبادت","Worship",[["🕌","اذان",()=>{adhanPanel()}],["🕋","قبله","qibla"],["📿","اذکار","adhkar"],["🤲","توبه",()=>window.openTawba()],["⚖️","احکام",openAhkam],["🌙","رمضان","ramadan"]]],
+["قرآن و معرفت","Knowledge",[["📖","قرآن","quran"],["📜","حدیث","t_hadith"],["📚","داستان‌ها",()=>{fTab="stories";stC=null;stI=null;go("fun")}],["✨","نام‌ها",()=>{fTab="names";go("fun")}],["🏆","مسابقه",()=>{fTab="quiz";go("fun")}],["🧠","آموزش","t_edu"]]],
+["روزانه و ابزار","Daily & tools",[["📅","جنتری","cal"],["📍","لوکیشن",()=>window.goLocation()],["✅","کارها","tasks"],["🧰","همهٔ ابزار","tools"],["⚙️","تنظیمات","settings"],["ℹ️","درباره","about"]]]];
+const EN={"اذان":"Adhan","قبله":"Qibla","اذکار":"Adhkar","توبه":"Repentance","احکام":"Rulings","رمضان":"Ramadan","قرآن":"Quran","حدیث":"Hadith","داستان‌ها":"Stories","نام‌ها":"Names","مسابقه":"Quiz","آموزش":"Learn","جنتری":"Calendar","لوکیشن":"Location","کارها":"Tasks","همهٔ ابزار":"All tools","تنظیمات":"Settings","درباره":"About"};
+const has=k=>typeof k!=="string"||!k.startsWith("t_")||TOOLS.some(x=>x[0]===k);
+function daily(){
+  const d=Math.floor((Date.now()+4.5*36e5)/864e5),h=HADITH[d%HADITH.length],a=AHKAM[d%AHKAM.length],s=ST8[d%ST8.length],en=S.lang==="en";
+  return [["📜",tx("حدیث امروز","Hadith of the day"),`<div class="ar" style="font-size:19px;line-height:2">${esc(h[0])}</div><div>${esc(en?h[2]:h[1])}</div><small class="muted">${esc(h[3])}</small>`],
+  ["⚖️",tx("حکم امروز: ","Ruling: ")+a[1],`<div dir="rtl" style="white-space:pre-wrap">${esc(a[2])}</div>`],["🌟",tx("داستان امروز: ","Story: ")+(en?s[1]:s[0]),`<div dir="rtl" style="white-space:pre-wrap">${esc(s[2])}</div>`]];
+}
+function home(){
+  if(S.tab!=="home"||!ui()||view.querySelector("#v8Home")||!view.firstChild)return;
+  const c=document.createElement("div");c.id="v8Home";
+  c.innerHTML=G.map(([f,e,items],gi)=>`<section class="card v8g v8g${gi}"><h2>${esc(tx(f,e))}</h2><div class="v8grid">${items.map((x,i)=>has(x[2])?`<button data-g="${gi}_${i}"><span>${x[0]}</span>${esc(tx(x[1],EN[x[1]]))}</button>`:"").join("")}</div></section>`).join("")+
+   `<section class="card"><h2>☀️ ${esc(tx("برای امروز","For today"))}</h2>${daily().map((x,i)=>`<details class="v8d" ${i===0?"open":""}><summary>${x[0]} ${esc(x[1])}</summary>${x[2]}</details>`).join("")}</section>`;
+  c.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>{const [g,i]=b.dataset.g.split("_").map(Number),k=G[g][2][i][2];typeof k==="string"?go(k):k()});
+  view.prepend(c);
+}
+new MutationObserver(home).observe(view,{childList:true});
+/* --- کلید محیط در تنظیمات + دعای تصادفی --- */
+function apply(){document.documentElement.classList.toggle("v8",ui())}
+const sw=(id,label,on)=>`<label style="display:flex;gap:10px;align-items:center;padding:6px 0"><input type="checkbox" id="${id}" ${on?"checked":""} style="width:22px;height:22px;accent-color:var(--green)"> ${esc(label)}</label>`;
+new MutationObserver(()=>{if(S.tab!=="settings"||view.querySelector("#v8Set")||!view.firstChild)return;
+  const c=document.createElement("section");c.className="card";c.id="v8Set";
+  c.innerHTML=`<h2>🎨 ${esc(tx("محیط برنامه","App layout"))}</h2>${sw("v8Ui",tx("محیط جدید و پیشرفته","New modern layout"),ui())}${sw("v8Dua",tx("دعای تصادفی بعد از اذان (با انترنت)","Random du'a after adhan (online)"),S.duaRand!==false)}`;
+  view.prepend(c);
+  c.querySelector("#v8Ui").onchange=e=>{S.ui8=e.target.checked;saveS();apply();renderView()};
+  c.querySelector("#v8Dua").onchange=e=>{S.duaRand=e.target.checked;saveS();syncNative()};
+}).observe(view,{childList:true});
+const css=document.createElement("style");css.textContent=`
+html.v8 .card{border-radius:22px;border:1px solid var(--line);box-shadow:0 10px 30px #0b3d2e1f}
+html.v8 #afHub,html.v8 #tbEntry{margin-top:0}
+html.v8 nav.tabs .in{display:flex!important;justify-content:space-around}
+html.v8 nav.tabs{margin:0 10px calc(8px + env(safe-area-inset-bottom));border-radius:26px;overflow:hidden;box-shadow:0 8px 30px #0005;border:1px solid #d6b24c}
+html.v8 nav.tabs [data-tab=adhkar],html.v8 nav.tabs [data-tab=tasks],html.v8 nav.tabs [data-tab=fun],html.v8 nav.tabs [data-tab=ramadan]{display:none}
+html.v8 nav.tabs button{flex:1;font-size:12px!important}
+html.v8 nav.tabs [aria-current=page]{background:linear-gradient(160deg,#0b6b45,#064e3b);color:#ffe08a}
+html.v8 .hdr .next{background:#ffffff14;border:1px solid #d6b24c88;border-radius:22px;padding:12px 14px}
+#v8Home{display:flex;flex-direction:column;gap:12px;margin-bottom:12px}
+#v8Home .card{margin:0}#v8Home h2{margin:0 0 10px;font-size:17px}
+.v8grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.v8grid button{font:inherit;font-size:13px;font-weight:700;color:#fff;border:0;border-radius:20px;padding:14px 4px;min-width:0;box-shadow:0 6px 14px #0003}
+.v8grid span{display:block;font-size:28px;margin-bottom:4px}
+.v8g0 .v8grid button{background:linear-gradient(150deg,#0f8a5f,#064e3b)}
+.v8g1 .v8grid button{background:linear-gradient(150deg,#b7862a,#6f4a0c)}
+.v8g2 .v8grid button{background:linear-gradient(150deg,#2b6cb0,#1e3a6e)}
+.v8d{border:1px solid var(--line);border-radius:14px;padding:10px;margin-bottom:8px}.v8d summary{font-weight:700}
+#ahOv{position:fixed;inset:0;z-index:60;background:var(--bg);color:var(--fg);overflow:auto}
+.v8top{position:sticky;top:0;display:flex;gap:10px;align-items:center;padding:calc(10px + env(safe-area-inset-top)) 12px 10px;background:var(--surface);border-bottom:1px solid var(--line)}
+.v8w{max-width:640px;margin:auto;padding:12px}`;document.head.appendChild(css);
+apply();home();
+})();
+</script>

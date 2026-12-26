@@ -442,6 +442,9 @@ const COUNTRIES=[
 const CITY={};
 COUNTRIES.forEach(c=>c[6].forEach((x,i)=>{CITY[c[0]+"-"+i]={id:c[0]+"-"+i,cc:c[0],fa:x[0],en:x[1],lat:x[2],lng:x[3],madhhab:(x[4]||c[5]),tz:x[5]||c[3],method:c[4]}}));
 
+
+/* شهرستان‌های سیستان و بلوچستان (مختصات تقریبی مرکز) */
+[["مهرستان", "Mehrestan", 27.13, 61.67], ["سرباز", "Sarbaz", 26.63, 61.26], ["سوران", "Suran", 27.43, 61.99], ["گلمورتی", "Golmurti", 27.48, 59.45], ["قصرقند", "Qasr-e Qand", 26.22, 60.75], ["کنارک", "Konarak", 25.36, 60.4], ["فنوج", "Fanuj", 26.58, 59.64], ["میرجاوه", "Mirjaveh", 29.01, 61.45], ["زهک", "Zahak", 30.89, 61.68], ["هیرمند", "Hirmand", 31.11, 61.78], ["ادیمی", "Adimi", 31.1, 61.41], ["محمدآباد هامون", "Hamun", 30.89, 61.46], ["بمپور", "Bampur", 27.19, 60.46], ["اسپکه", "Espakeh", 26.84, 60.17], ["نوک‌آباد", "Nukabad", 28.53, 60.76]].forEach((x,i)=>{CITY["IRX-"+i]={id:"IRX-"+i,cc:"IR",fa:x[0],en:x[1],lat:x[2],lng:x[3],madhhab:"h",tz:"Asia/Tehran",method:"karachi"}});
 /* ================= I18N ================= */
 const LANGS=[["fa","فارسی"],["prs","دری"],["ps","پښتو"],["ar","العربية"],["en","English"]];
 const T={
@@ -1697,7 +1700,7 @@ function vSettings(v){
   const cs=$("cSearch");cs.oninput=()=>{const q=cs.value.trim().toLowerCase();const box=$("cRes");if(q.length<2){box.innerHTML="";return}
     const hits=[];for(const k in CITY){const c=CITY[k];if(c.fa.includes(q)||c.en.toLowerCase().includes(q)){hits.push(k);if(hits.length>=12)break}}
     box.innerHTML=hits.length?hits.map(k=>{const c=CITY[k],co=COUNTRIES.find(x=>x[0]===c.cc);return `<button data-ck="${k}">${esc(cityLabel(c))} — <span class="muted">${esc(S.lang==="en"?co[2]:co[1])}</span></button>`}).join(""):`<p class="muted">${esc(t("noCity"))}</p>`;
-    box.querySelectorAll("[data-ck]").forEach(b=>b.onclick=()=>{const c=CITY[b.dataset.ck];S.city=c.id;S.method=c.method;S.madhhab=c.madhhab;S.useCustom=false;after()})};
+    box.querySelectorAll("[data-ck]").forEach(b=>b.onclick=()=>{const c=CITY[b.dataset.ck];S.autoLoc=false;S.city=c.id;S.method=c.method;S.madhhab=c.madhhab;S.useCustom=false;after()})};
   if(NATIVE){$("sBg").onchange=e=>{S.bgAdhan=e.target.checked;saveS();syncNative()};$("sSt").onchange=e=>{S.statusBar=e.target.checked;saveS();syncNative()};
     $("sNp").onclick=()=>{try{AppBridge.requestNotifications()}catch(e){}};
     try{$("sKeep").checked=AppBridge.keepAliveOn();$("sKeep").onchange=e=>{AppBridge.setKeepAlive(e.target.checked);S.keep=e.target.checked;saveS()}}catch(e){}
@@ -1724,8 +1727,8 @@ function vSettings(v){
     }catch(e){}
     $("sAN").onclick=()=>{try{AppBridge.openAppNotifSettings()}catch(e){}};if($("sFs2"))$("sFs2").onclick=()=>{try{AppBridge.openFullScreenSettings()}catch(e){}};$("sEx").onclick=()=>{try{AppBridge.openExactSettings()}catch(e){}}}
   $("sLang").onchange=e=>{const c=e.target.value;if(UIL.some(x=>x[0]===c)){S.lang="en";S.ui=c;loadDyn(c)}else{S.lang=c;S.ui=null}after()};
-  $("sCountry").onchange=e=>{const c=COUNTRIES.find(x=>x[0]===e.target.value);S.city=c[0]+"-0";S.method=c[4];S.madhhab=CITY[S.city].madhhab;S.useCustom=false;after()};
-  $("sCity").onchange=e=>{S.city=e.target.value;S.madhhab=CITY[S.city].madhhab;S.useCustom=false;after()};
+  $("sCountry").onchange=e=>{const c=COUNTRIES.find(x=>x[0]===e.target.value);S.autoLoc=false;S.city=c[0]+"-0";S.method=c[4];S.madhhab=CITY[S.city].madhhab;S.useCustom=false;after()};
+  $("sCity").onchange=e=>{S.autoLoc=false;S.city=e.target.value;S.madhhab=CITY[S.city].madhhab;S.useCustom=false;after()};
   $("sMethod").onchange=e=>{S.method=e.target.value;after()};
   $("sMad").onchange=e=>{S.madhhab=e.target.value;if(S.madhhab==="j"&&!["tehran","jafari"].includes(S.method))S.method="tehran";if(S.madhhab!=="j"&&["tehran","jafari"].includes(S.method))S.method=(CITY[S.city]||{}).method||"karachi";after()};
   $("sHij").onchange=e=>{S.hijriOff=+e.target.value;after()};
@@ -1815,7 +1818,7 @@ async function getMyLoc(){
     return;
   }
   const [nk,nd]=nearestCity(la,lo);
-  Object.assign(S,{useCustom:true,cLat:+la.toFixed(4),cLng:+lo.toFixed(4),cNear:nk,cNearD:nd,cName:null});
+  Object.assign(S,{autoLoc:true,useCustom:true,cLat:+la.toFixed(4),cLng:+lo.toFixed(4),cNear:nk,cNearD:nd,cName:null});
   try{S.cTzName=Intl.DateTimeFormat().resolvedOptions().timeZone||null}catch(e){S.cTzName=null}
   S.cTz=-new Date().getTimezoneOffset()/60;
   if(nk&&nd<300&&S.madhhab!=="j"){const c=CITY[nk];S.madhhab=c.madhhab;S.method=c.method}
@@ -2321,9 +2324,9 @@ function bindGeo(v){
   const go2=async()=>{const q=$("geoQ").value.trim(),box=$("geoRes");if(q.length<2)return;box.innerHTML=`<p class="muted">${esc(t("loading"))}</p>`;
     try{const lg=S.lang==="en"?"en":S.lang==="ar"?"ar":"fa";const j=JSON.parse(await httpText(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(q)}&count=12&language=${lg}&format=json`));
       const r=j.results||[];box.innerHTML=r.length?r.map((c,i)=>`<button class="btn alt sm" style="display:block;width:100%;text-align:start;margin-top:4px" data-gi="${i}">${esc([c.name,c.admin1,c.country].filter(Boolean).join("، "))} <small>${(+c.latitude).toFixed(2)}, ${(+c.longitude).toFixed(2)}</small></button>`).join(""):`<p class="muted">${esc(tx("چیزی پیدا نشد.","Nothing found."))}</p>`;
-      box.querySelectorAll("[data-gi]").forEach(b=>b.onclick=()=>{const c=r[+b.dataset.gi];S.cLat=+c.latitude;S.cLng=+c.longitude;S.cTzName=c.timezone||null;S.cTz=0;S.cNear=null;S.cName=[c.name,c.country].filter(Boolean).join("، ");S.useCustom=true;S.savedPl=[{n:S.cName,la:S.cLat,lo:S.cLng,tz:S.cTzName}].concat((S.savedPl||[]).filter(p=>p.n!==S.cName)).slice(0,30);saveS();lastDayKey="";toast("✓ "+S.cName);lastDayKey="";renderTabs();applyDir();renderHeader();renderView();syncNative()});
+      box.querySelectorAll("[data-gi]").forEach(b=>b.onclick=()=>{const c=r[+b.dataset.gi];S.cLat=+c.latitude;S.cLng=+c.longitude;S.cTzName=c.timezone||null;S.cTz=0;S.cNear=null;S.cName=[c.name,c.country].filter(Boolean).join("، ");S.useCustom=true;S.autoLoc=false;S.savedPl=[{n:S.cName,la:S.cLat,lo:S.cLng,tz:S.cTzName}].concat((S.savedPl||[]).filter(p=>p.n!==S.cName)).slice(0,30);saveS();lastDayKey="";toast("✓ "+S.cName);lastDayKey="";renderTabs();applyDir();renderHeader();renderView();syncNative()});
     }catch(e){box.innerHTML=`<p class="muted">${esc(tx("برای جستجو به اینترنت نیاز است.","Internet is needed."))}</p>`}};
-  v.querySelectorAll("[data-sp]").forEach(b=>b.onclick=()=>{const p=S.savedPl[+b.dataset.sp];S.cLat=p.la;S.cLng=p.lo;S.cTzName=p.tz||null;S.cTz=0;S.cNear=null;S.cName=p.n;S.useCustom=true;saveS();lastDayKey="";renderTabs();applyDir();renderHeader();renderView();syncNative()});
+  v.querySelectorAll("[data-sp]").forEach(b=>b.onclick=()=>{const p=S.savedPl[+b.dataset.sp];S.cLat=p.la;S.cLng=p.lo;S.cTzName=p.tz||null;S.cTz=0;S.cNear=null;S.cName=p.n;S.useCustom=true;S.autoLoc=false;saveS();lastDayKey="";renderTabs();applyDir();renderHeader();renderView();syncNative()});
   $("geoGo").onclick=go2;$("geoQ").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();go2()}};
 }
 /* --- news extras --- */
@@ -3823,7 +3826,7 @@ setTimeout(bismillah,0);
 (function(){const o=adhanPanel;adhanPanel=function(){o();const b=$("apBack");if(b)b.onclick=()=>{const ov=$("overlay");ov.hidden=true;ov.innerHTML="";try{renderView()}catch(e){}}}})();
 
 /* ===== v4.5: notification groups, Google Calendar, calendar sync, stats, story ===== */
-const APP_VER="6.9";
+const APP_VER="7.0";
 /* --- Google Calendar (device calendars incl. Google) --- */
 const GC={map:{},at:0};
 function gcKey(y,m,d){return y+"-"+m+"-"+d}
@@ -4232,22 +4235,23 @@ function rmSetAl(kind,on,before){
   if(on!==null)a.on=!!on;if(before!=null)a.before=before;saveS();syncNative();
 }
 function rmCanvas(R){
-  const rows=R.rows,W=1000,rh=40,top=380,H=top+(rows.length+1)*rh+200,c=document.createElement("canvas");c.width=W;c.height=H;const g=c.getContext("2d");
-  const gr=g.createLinearGradient(0,0,W,H);gr.addColorStop(0,"#0b3d2e");gr.addColorStop(.5,"#145a43");gr.addColorStop(1,"#0b3d2e");g.fillStyle=gr;g.fillRect(0,0,W,H);
-  g.strokeStyle="#d4af37";g.lineWidth=6;g.strokeRect(12,12,W-24,H-24);g.lineWidth=2;g.strokeRect(24,24,W-48,H-48);
-  g.direction="rtl";g.textAlign="center";const F="Tahoma,Arial,sans-serif";
-  g.fillStyle="#f5d36b";g.font="bold 44px "+F;g.fillText(R.title,W/2,100);
-  g.font="26px "+F;g.fillStyle="#fdf3c8";g.fillText(R.sub,W/2,150);
-  const vg=g.createLinearGradient(0,170,0,250);vg.addColorStop(0,"#fff3b0");vg.addColorStop(.6,"#e6b422");vg.addColorStop(1,"#b8860b");g.fillStyle=vg;g.font="bold 34px 'Amiri','Traditional Arabic',serif";
-  g.fillText(R.v1||"شَهْرُ رَمَضَانَ الَّذِي أُنزِلَ فِيهِ الْقُرْآنُ",W/2,225);g.fillText(R.v2||"هُدًى لِّلنَّاسِ وَبَيِّنَاتٍ مِّنَ الْهُدَىٰ وَالْفُرْقَانِ",W/2,275);
-  g.fillStyle="#fdf3c8";g.font="20px "+F;g.fillText(R.note,W/2,330);
-  const cols=R.cols,cw=(W-80)/cols.length;
-  const row=(y,cells,bg,fg,bold)=>{g.fillStyle=bg;g.fillRect(40,y,W-80,rh-4);g.fillStyle=fg;g.font=(bold?"bold ":"")+"20px "+F;cells.forEach((tx_,i)=>g.fillText(tx_,40+cw*(cols.length-1-i)+cw/2,y+27,cw-10))};
-  row(top,cols,"#d4af37","#2b1d00",true);
-  rows.forEach((r,i)=>row(top+(i+1)*rh,r.c,r.today?"#ffe9a0":i%2?"#efe4bf":"#f7f0d8",r.fri?"#c0392b":"#1b1b1b",r.fri||r.today));
-  const fy=top+(rows.length+1)*rh+40;g.fillStyle="#f5d36b";g.font="bold 24px "+F;
-  g.fillText("تهیه و تنظیم: هاشم محمدی",W/2,fy);g.fillStyle="#fdf3c8";g.font="21px "+F;
-  g.fillText("شماره تماس: \u206600989139518100\u2069",W/2,fy+38);g.fillText("ایمیل: Hashem5363@gmail.com",W/2,fy+72);
+  const rows=R.rows,cols=R.cols,W=1080,S2=2,rh=54,F="'Noto Naskh Arabic','Noto Sans Arabic',Tahoma,Arial,sans-serif";
+  const top=360,H=top+(rows.length+1)*rh+190,c=document.createElement("canvas");c.width=W*S2;c.height=H*S2;const g=c.getContext("2d");g.scale(S2,S2);
+  g.direction="rtl";g.textAlign="center";g.textBaseline="middle";
+  const fit=(s,x,y,max,size,w)=>{s=String(s);do{g.font=(w||"bold")+" "+size+"px "+F;if(g.measureText(s).width<=max)break;size--}while(size>12);g.fillText(s,x,y)};
+  g.fillStyle="#ffffff";g.fillRect(0,0,W,H);g.fillStyle="#064e3b";g.fillRect(0,0,W,top-14);g.fillStyle="#d4a017";g.fillRect(0,top-14,W,8);
+  g.fillStyle="#ffe08a";fit(R.title,W/2,62,W-60,52);g.fillStyle="#ffffff";fit(R.sub,W/2,122,W-60,30);
+  g.fillStyle="#ffe08a";fit(R.v1||"شَهْرُ رَمَضَانَ الَّذِي أُنزِلَ فِيهِ الْقُرْآنُ",W/2,188,W-60,38);fit(R.v2||"هُدًى لِّلنَّاسِ وَبَيِّنَاتٍ مِّنَ الْهُدَىٰ وَالْفُرْقَانِ",W/2,252,W-60,36);
+  g.fillStyle="#d1fae5";fit(R.note,W/2,312,W-60,26,"500");
+  /* first columns (day/date) wider than time columns */
+  const wt=cols.map(n=>1);g.font="bold 26px "+F;cols.forEach((n,i)=>{let m=g.measureText(String(n)).width;rows.forEach(r=>m=Math.max(m,g.measureText(String(r.c[i])).width));wt[i]=m+24});
+  const M=20,sum=wt.reduce((x,y)=>x+y,0),cw=wt.map(x=>x*(W-2*M)/sum),xs=[];let x=W-M;cw.forEach(w=>{xs.push(x-w/2);x-=w});
+  const row=(y,cells,bg,fg)=>{g.fillStyle=bg;g.fillRect(M,y,W-2*M,rh);g.fillStyle=fg;cells.forEach((v,i)=>fit(v,xs[i],y+rh/2+1,cw[i]-6,26));g.fillStyle="#cbd5d1";g.fillRect(M,y+rh-1,W-2*M,1)};
+  row(top,cols,"#d4a017","#1f1400");
+  rows.forEach((r,i)=>row(top+(i+1)*rh,r.c,r.today?"#fde68a":i%2?"#ecf5f1":"#ffffff",r.fri?"#b91c1c":"#0b1f17"));
+  g.fillStyle="#cbd5d1";let lx=W-M;cw.slice(0,-1).forEach(w=>{lx-=w;g.fillRect(lx,top,1,(rows.length+1)*rh)});
+  const fy=top+(rows.length+1)*rh;g.fillStyle="#064e3b";g.fillRect(0,fy+24,W,H-fy-24);
+  g.fillStyle="#ffe08a";fit("تهیه و تنظیم: هاشم محمدی",W/2,fy+66,W-60,32);g.fillStyle="#ffffff";fit("شماره تماس: \u206600989139518100\u2069",W/2,fy+112,W-60,28);fit("ایمیل: Hashem5363@gmail.com",W/2,fy+154,W-60,26);
   return c;
 }
 async function rmVerse(code){
@@ -4286,7 +4290,7 @@ function vRamadan(v){
   const fOk=r=>{const nn=r.i+2;return rmF==="all"||(rmF==="today"&&Math.abs(r.i-(tIdx>=0?tIdx:0))<=3)||(rmF==="odd"&&nn>=21&&[21,23,25,27,29].includes(nn))||(rmF==="last10"&&r.i>=days.length-10)||(rmF==="fri"&&r.fri)};
   const rowsV=rows.filter(fOk);
   const title=tx("اوقات شرعی ماه مبارک رمضان "+N(hy)+" هـ.ق","Prayer times for Ramadan "+hy+" AH");
-  const sub_=L0.name+" · "+tx("افغانستان","Afghanistan")+" · "+(S.madhhab==="h"?t("hanafi"):S.madhhab==="j"?t("jafari_m"):t("shafii"))+" · "+tx("روش محاسبه","Method")+": "+((METHODS[S.method]&&METHODS[S.method].name)||S.method)+" · "+N(sy)+" / "+N(gy);
+  const sub_=L0.name+((CITY[nearestCity(L0.lat,L0.lng)[0]]||{}).cc==="AF"?" · "+tx("افغانستان","Afghanistan"):"")+" · "+(S.madhhab==="h"?t("hanafi"):S.madhhab==="j"?t("jafari_m"):t("shafii"))+" · "+tx("روش محاسبه","Method")+": "+((METHODS[S.method]&&METHODS[S.method].name)||S.method)+" · "+N(sy)+" / "+N(gy);
   const sel=(id,val,opts)=>`<select id="${id}">${opts.map(([a,b])=>`<option value="${a}" ${String(val)===String(a)?"selected":""}>${esc(b)}</option>`).join("")}</select>`;
   const dtI=days[rmI],dayN=rmI+1;
   const ak=key(dtI),done=(S.rmDone=S.rmDone||{})[ak]||{};const dn=RM_ACTS.filter(a=>done[a[0]]).length;
@@ -4363,7 +4367,7 @@ function vRamadan(v){
    const txt=()=>title+"\n"+sub_+"\n\n"+cols.join(" | ")+"\n"+rows.map(r=>(r.c||[]).join(" | ")).join("\n")+"\n\n"+tx("تهیه و تنظیم: هاشم محمدی","Prepared by: Hashem Mohammadi")+"\n00989139518100 · Hashem5363@gmail.com";
    $("rmSh").onclick=()=>shareText(txt());
    $("rmImg").onclick=()=>{try{const cv=rmCanvas({title,sub:sub_,note:tx("آغاز و پایان ماه به رؤیت هلال بستگی دارد","Start and end of the month depend on moon sighting"),cols,rows:rows.map(r=>({c:r.c,fri:r.fri,today:r.today}))});
-     cv.toBlob(b=>{if(!b){toast(tx("ساخت عکس ناموفق بود","Could not create image"));return}recExport({name:"ramadan-"+hy,ext:"png",mime:"image/png",blob:b})},"image/png")}catch(e){toast(tx("ساخت عکس ناموفق بود","Could not create image"))}};}
+     cv.toBlob(b=>{if(!b){toast(tx("ساخت عکس ناموفق بود","Could not create image"));return}recExport({name:"ramadan-"+hy,ext:"jpg",mime:"image/jpeg",blob:b})},"image/jpeg",.9)}catch(e){toast(tx("ساخت عکس ناموفق بود","Could not create image"))}};}
   ["wake","imsak","iftar"].forEach(k=>{const c=$("rmA_"+k),s=$("rmB_"+k);if(!c)return;
    c.onchange=()=>{rmSetAl(k,c.checked,+s.value);toast(c.checked?tx("هشدار روشن شد","Alert on"):tx("هشدار خاموش شد","Alert off"))};s.onchange=()=>{rmSetAl(k,null,+s.value);rv()}});
   if($("rdP")){$("rdP").onclick=()=>{rmI=(rmI+days.length-1)%days.length;rv()};$("rdN").onclick=()=>{rmI=(rmI+1)%days.length;rv()};
@@ -5153,15 +5157,24 @@ async function plGeocode(q){
 }
 async function plSearch(text){
   const parts=plParts(text);if(!parts.length)return {res:[],level:0,parts};
+  const nz=s=>String(s).replace(/ي/g,"ی").replace(/ك/g,"ک").replace(/\u200c/g," ").trim(),want=nz(parts[parts.length-1]);
+  const local=Object.values(CITY).filter(c=>{const f=nz(c.fa);return want===f||want.endsWith(" "+f)||want.toLowerCase()===c.en.toLowerCase()}).map(c=>({lat:c.lat,lng:c.lng,n:c.fa+"، "+(c.cc==="IR"?"ایران":c.cc==="AF"?"افغانستان":c.en)+" (بدون انترنت)",t:"city",label:c.fa}));
+  if(local.length)return {res:local,level:parts.length,parts};
   const tries=[];
   for(let k=parts.length;k>=1;k--)tries.push([parts.slice(0,k).slice().reverse().join(", "),k]);
   if(parts.length>2)tries.splice(1,0,[parts[parts.length-1]+", "+parts[1]+", "+parts[0],parts.length]);
   for(const [q,k] of tries){const r=await plGeocode(q);if(r.length)return {res:r,level:k,parts}}
+  /* words written with spaces instead of dots: try the last words */
+  const ws=text.trim().split(/\s+/);
+  if(ws.length>1){const ctry=ws.find(w=>/^(ایران|افغانستان|پاکستان|تاجیکستان)$/.test(w))||"";
+    for(const k of [1,2]){const tail=ws.slice(-k).join(" ");const r=await plGeocode(ctry&&!tail.includes(ctry)?tail+" "+ctry:tail);if(r.length)return {res:r,level:parts.length,parts}}}
+  try{const j=JSON.parse(await httpText("https://geocoding-api.open-meteo.com/v1/search?count=8&language=fa&format=json&name="+encodeURIComponent(ws[ws.length-1])));
+    if(j.results&&j.results.length)return {res:j.results.map(c=>({lat:c.latitude,lng:c.longitude,n:[c.name,c.admin1,c.country].filter(Boolean).join("، "),t:""})),level:parts.length,parts}}catch(e){}
   return {res:[],level:0,parts};
 }
 function plSet(lat,lng,name){
   const [nk,nd]=nearestCity(lat,lng);
-  Object.assign(S,{useCustom:true,cLat:+(+lat).toFixed(5),cLng:+(+lng).toFixed(5),cNear:null,cNearD:null,cName:name});
+  Object.assign(S,{useCustom:true,autoLoc:false,cLat:+(+lat).toFixed(5),cLng:+(+lng).toFixed(5),cNear:null,cNearD:null,cName:name});
   const c=nk&&CITY[nk];
   if(c&&nd<1500){S.cTzName=typeof c.tz==="string"?c.tz:null;try{S.cTz=S.cTzName?tzOffset(S.cTzName,Date.now()):(+c.tz||S.cTz)}catch(e){}
     if(S.madhhab!=="j")S.madhhab=c.madhhab;if(S.madhhab==="j"){if(!["tehran","jafari"].includes(S.method))S.method="tehran"}else S.method=c.method}
@@ -5192,7 +5205,7 @@ vSettings=function(v){
     box.querySelectorAll("[data-pm]").forEach(b=>b.onclick=()=>{const r=list[+b.dataset.pm];openUrl(`https://www.google.com/maps/search/?api=1&query=${r.lat},${r.lng}`)})};
   sec.querySelector("#plGo").onclick=async()=>{const q=sec.querySelector("#plQ").value.trim();if(!q)return;box.innerHTML=`<p class="muted">⏳ ${esc(t("loading"))}</p>`;
     try{const {res,level,parts}=await plSearch(q);if(!res.length){box.innerHTML=`<p class="muted">${esc(tx("چیزی پیدا نشد؛ اینترنت را بررسی کنید یا نام را دقیق‌تر/انگلیسی بنویسید یا مختصات/لینک گوگل مپ بدهید.","Nothing found; check the internet, spell it more precisely/in English, or give coordinates / a Google Maps link."))}</p>`;return}
-      res.forEach(r=>r.label=parts[parts.length-1]+(level<parts.length?" ~":""));
+      res.forEach(r=>r.label=r.label||parts[parts.length-1]+(level<parts.length?" ~":""));
       show(res,level<parts.length?tx("«"+parts[parts.length-1]+"» دقیق پیدا نشد؛ نزدیک‌ترین سطح بالاتر نشان داده می‌شود: «"+parts[level-1]+"». می‌توانید با گوگل مپ مختصات دقیق روستا را بدهید.","«"+parts[parts.length-1]+"» not found exactly; showing the nearest higher level: «"+parts[level-1]+"». You can paste exact coordinates from Google Maps."):"")}
     catch(e){box.innerHTML=`<p class="muted">${esc(t("needNet"))}</p>`}};
   sec.querySelector("#plQ").onkeydown=e=>{if(e.key==="Enter")sec.querySelector("#plGo").click()};
@@ -9322,7 +9335,7 @@ const R3={"prs": ["اوقات ۳۰ روز", "عکس امروز", "ذخیرهٔ �
 const x3=()=>R3[S.lang]||R3.prs;
 const afDate=d=>{const c=CALF.solar(d);return N(c[2])+" "+monthName("solar",c[1])};
 const afRows=n=>{const d0=dayUTC(...ymd(localNow(loc())));return Array.from({length:n},(_,i)=>{const d=addDays(d0,i),t=timesFor(d);return {d,t,fri:wdIndex(d)===6,today:i===0}})};
-function afSave(R,name){try{rmCanvas(Object.assign({v1:"إِنَّ الصَّلَاةَ كَانَتْ عَلَى الْمُؤْمِنِينَ",v2:"كِتَابًا مَّوْقُوتًا",note:loc().name},R)).toBlob(b=>{if(!b){toast("✖");return}recExport({name,ext:"png",mime:"image/png",blob:b})},"image/png")}catch(e){console.error(e);toast("✖")}}
+function afSave(R,name){try{rmCanvas(Object.assign({v1:"إِنَّ الصَّلَاةَ كَانَتْ عَلَى الْمُؤْمِنِينَ",v2:"كِتَابًا مَّوْقُوتًا",note:loc().name},R)).toBlob(b=>{if(!b){toast("✖");return}recExport({name,ext:"jpg",mime:"image/jpeg",blob:b})},"image/jpeg",.9)}catch(e){console.error(e);toast("✖")}}
 const afCols=()=>[x3()[3],...[0,2,3,4,5].map(i=>L().p[i])];
 const afCells=r=>[afDate(r.d),...[0,2,3,4,5].map(i=>hm(r.t[i]))];
 function monthHtml(){return `<p class="muted">📍 ${esc(loc().name)}</p><button class="btn" id="afMs">🖼️ ${x3()[2]}</button><div style="overflow-x:auto"><table style="width:100%;text-align:center;border-collapse:collapse;line-height:2.1;font-size:12px"><tr>${afCols().map(c=>`<th>${esc(String(c).split(" ")[0])}</th>`).join("")}</tr>${afRows(30).map(r=>`<tr style="${r.fri?"color:#c0392b;":""}${r.today?"font-weight:800":""}">${afCells(r).map(c=>`<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</table></div>`}
@@ -9749,6 +9762,138 @@ function inject(){
   const h=view.querySelector("#afHub");if(h)h.before(b);else view.prepend(b);
 }
 new MutationObserver(inject).observe(view,{childList:true});inject();
+})();
+</script>
+<script>
+/* ===== ۷٫۰: جستجوی سراسری، مناسبت‌های من، مناسبت‌های جهانی، پیشرفت مسابقه ===== */
+(function(){
+const view=document.getElementById("view");
+const norm=s=>String(s||"").toLowerCase().replace(/[ي ى]/g,m=>m===" "?" ":"ی").replace(/ك/g,"ک").replace(/[أإآٱ]/g,"ا").replace(/ة/g,"ه").replace(/[\u064B-\u065F\u0670\u200c\u0640]/g,"").replace(/\s+/g," ").trim();
+/* --- مناسبت‌های جهانی --- */
+[["2-20","روز جهانی عدالت اجتماعی"],["3-14","روز جهانی ریاضیات"],["3-24","روز جهانی مبارزه با توبرکلوز (سل)"],["4-25","روز جهانی مبارزه با ملاریا"],["4-26","روز جهانی مالکیت فکری"],["5-5","روز جهانی قابله‌ها"],["5-12","روز جهانی نرس‌ها (پرستاران)"],["6-8","روز جهانی ابحار"],["6-23","روز جهانی زنان بیوه"],["7-18","روز جهانی نلسن ماندلا"],["7-30","روز جهانی دوستی"],["8-9","روز جهانی مردمان بومی"],["9-16","روز جهانی حفاظت از لایهٔ اوزون"],["9-23","روز جهانی زبان‌های اشاره"],["9-29","روز جهانی قلب"],["10-4","روز جهانی حیوانات"],["10-9","روز جهانی پُست"],["10-11","روز جهانی دختران"],["10-13","روز جهانی کاهش خطر آفات"],["10-17","روز جهانی ریشه‌کنی فقر"],["10-31","روز جهانی شهرها"],["12-9","روز جهانی مبارزه با فساد"],["12-11","روز جهانی کوه‌ها"],["12-18","روز جهانی مهاجران"]]
+.forEach(([d,f])=>(CATEV.g[d]=CATEV.g[d]||[]).push({c:"ejtemai",fa:f,ps:f,en:f}));
+/* --- مناسبت‌های من (بدون محدودیت) --- */
+const CALS={solar:["شمسی","Solar"],hijri:["قمری","Hijri"],greg:["میلادی","Gregorian"]};
+const partsOf=(c,dt)=>c==="hijri"?hijri(dt):c==="solar"?solar(dt):[dt.getUTCFullYear(),dt.getUTCMonth()+1,dt.getUTCDate()];
+const mine=()=>S.myEv||(S.myEv=[]);
+const _ce=catEvents;
+catEvents=function(dt){const o=_ce(dt);try{mine().forEach(e=>{const p=partsOf(e.c,dt);if(p[1]===e.m&&p[2]===e.d)o.push({c:"mine",txt:"📌 "+e.t})})}catch(x){}return o};
+function myCard(){
+  const c=document.createElement("section");c.className="card";c.id="myEvCard";
+  c.innerHTML=`<h2 style="margin:0 0 6px">📌 ${esc(tx("مناسبت‌های من","My occasions"))}</h2><p class="muted">${esc(tx("هر تعداد که بخواهید؛ هر سال تکرار می‌شود.","As many as you like; repeats yearly."))}</p>
+  <input id="meT" placeholder="${esc(tx("نام مناسبت","Occasion name"))}" style="width:100%;margin-bottom:6px">
+  <div class="row" style="gap:6px"><select id="meC">${Object.entries(CALS).map(([k,v])=>`<option value="${k}">${esc(tx(v[0],v[1]))}</option>`).join("")}</select>
+  <input id="meM" type="number" min="1" max="12" inputmode="numeric" placeholder="${esc(tx("ماه","Month"))}" style="width:70px"><input id="meD" type="number" min="1" max="31" inputmode="numeric" placeholder="${esc(tx("روز","Day"))}" style="width:70px"><button class="btn" id="meA">➕</button></div>
+  ${mine().map((e,i)=>`<div class="ev" style="display:flex;justify-content:space-between;gap:8px"><span>${esc(e.t)} — ${N(e.m)}/${N(e.d)} ${esc(tx(...CALS[e.c]))}</span><button class="btn sm alt" data-med="${i}">🗑</button></div>`).join("")}`;
+  c.querySelector("#meA").onclick=()=>{const t_=c.querySelector("#meT").value.trim(),m=+c.querySelector("#meM").value,d=+c.querySelector("#meD").value;
+    if(!t_||!(m>=1&&m<=12)||!(d>=1&&d<=31)){toast(tx("نام، ماه و روز را درست بنویسید","Enter name, month and day"));return}
+    mine().push({t:t_,c:c.querySelector("#meC").value,m,d});saveS();renderView()};
+  c.querySelectorAll("[data-med]").forEach(b=>b.onclick=()=>{mine().splice(+b.dataset.med,1);saveS();renderView()});
+  return c;
+}
+/* --- پیشرفت مسابقه --- */
+function quizBar(){
+  const q=view.querySelector("#qxCard");if(!q||q.querySelector("#qzLv")||!q.querySelector("h2"))return;
+  const s=S.qzx||{ok:0,no:0},lv=Math.floor(s.ok/20)+1,p=(s.ok%20)*5,all=s.ok+s.no,acc=all?Math.round(s.ok*100/all):0;
+  const d=document.createElement("div");d.id="qzLv";
+  d.innerHTML=`<div class="muted">⭐ ${esc(tx("مرحله","Level"))} ${N(lv)} · ${N(s.ok%20)}/${N(20)} · 🎯 ${N(acc)}٪</div><div style="height:9px;border-radius:9px;background:var(--line);overflow:hidden;margin:4px 0"><i style="display:block;height:100%;width:${p}%;background:linear-gradient(90deg,#0b6b45,#d6b24c)"></i></div>`;
+  q.querySelector("h2").after(d);
+}
+const MQ=`نماز چندمین رکن اسلام است؟|دوم|اول|سوم|چهارم
+روزهٔ کدام ماه فرض است؟|رمضان|شعبان|رجب|محرم
+قبلهٔ مسلمانان کجاست؟|کعبه|مسجد نبوی|کوه طور|کوه حرا
+نخستین وحی در کدام غار نازل شد؟|حرا|ثور|کهف|اُحد
+در هجرت، پیامبر ﷺ و ابوبکر در کدام غار پناه گرفتند؟|ثور|حرا|کهف|صفا
+خلیفهٔ اول که بود؟|ابوبکر صدیق|عمر فاروق|عثمان غنی|علی مرتضی
+خلیفهٔ دوم که بود؟|عمر فاروق|ابوبکر صدیق|عثمان غنی|علی مرتضی
+بزرگ‌ترین سورهٔ قرآن کدام است؟|بقره|آل‌عمران|نساء|اعراف
+کوتاه‌ترین سورهٔ قرآن کدام است؟|کوثر|اخلاص|عصر|نصر
+کدام سوره «بسم‌الله» در آغاز ندارد؟|توبه|انفال|یونس|هود
+کدام سوره دو بار «بسم‌الله» دارد؟|نمل|نحل|نور|قصص
+قرآن چند جزء دارد؟|۳۰|۲۰|۶۰|۴۰
+قرآن چند سوره دارد؟|۱۱۴|۱۱۰|۱۲۰|۱۰۴
+آیةالکرسی در کدام سوره است؟|بقره|آل‌عمران|نور|یس
+شب قدر در کدام ماه است؟|رمضان|ذی‌الحجه|شعبان|محرم
+حج در کدام ماه ادا می‌شود؟|ذی‌الحجه|شوال|رمضان|رجب
+عید فطر کدام روز است؟|اول شوال|دهم ذی‌الحجه|اول محرم|نهم ذی‌الحجه
+روز عرفه کدام است؟|نهم ذی‌الحجه|دهم ذی‌الحجه|دهم محرم|اول ذی‌الحجه
+نماز صبح چند رکعت فرض دارد؟|۲|۳|۴|۱
+نماز شام چند رکعت فرض دارد؟|۳|۲|۴|۵
+پیامبری که کشتی ساخت که بود؟|نوح (ع)|هود (ع)|صالح (ع)|لوط (ع)
+پیامبری که در شکم ماهی رفت که بود؟|یونس (ع)|ایوب (ع)|یوسف (ع)|الیاس (ع)
+پیامبری که به صبر مشهور است کیست؟|ایوب (ع)|یحیی (ع)|داوود (ع)|آدم (ع)
+پیامبری که زبان پرندگان می‌دانست کیست؟|سلیمان (ع)|موسی (ع)|عیسی (ع)|اسحاق (ع)
+خانهٔ کعبه را کدام پیامبر با فرزندش بالا برد؟|ابراهیم (ع)|آدم (ع)|نوح (ع)|موسی (ع)`;
+try{MQ.split("\n").forEach(l=>{const [q,ok,...w]=l.split("|"),o=[ok,...w];QUIZ.push([q,q,o,o,0])})}catch(e){}
+/* --- جستجوی سراسری --- */
+let idx=null,open=false;
+function close(){const o=document.getElementById("gsOv");if(o)o.remove();open=false}
+const nav=fn=>()=>{if(open){open=false;const o=document.getElementById("gsOv");if(o)o.remove();try{history.back()}catch(e){}}setTimeout(fn,60)};
+const scrollTo_=sel=>setTimeout(()=>{const e=document.querySelector(sel);if(e)(e.closest("section")||e).scrollIntoView({block:"start"})},200);
+window.goLocation=function(){go("settings");scrollTo_("#plQ");if(S.autoLoc!==false&&navigator.onLine&&window.__autoLoc)window.__autoLoc(true)};
+function build(){
+  const a=[],add=(icon,title,keys,fn)=>a.push({icon,title,k:norm(title+" "+(keys||"")),fn});
+  const tab=(x)=>()=>go(x);
+  add("🕌",tx("اوقات نماز","Prayer times"),"اذان وقت نماز صبح پیشین عصر شام خفتن prayer adhan home",tab("home"));
+  add("📅",tx("جنتری و تقویم","Calendar"),"تاریخ مناسبت ماه سال calendar events",tab("cal"));
+  add("📌",tx("مناسبت‌های من","My occasions"),"مناسبت تولد سالگرد",()=>{go("cal");scrollTo_("#myEvCard")});
+  add("🕋",tx("قبله‌نما","Qibla"),"قطب نما کعبه compass",tab("qibla"));
+  add("📿",tx("اذکار و تسبیح","Adhkar"),"ذکر دعا صبح شام tasbih",tab("adhkar"));
+  add("✅",tx("کارها و یادآور","Tasks"),"هشدار یادداشت آلارم todo",tab("tasks"));
+  add("📖",tx("قرآن کریم","Quran"),"قرائت تلاوت قاری سوره ترجمه رادیو reciter quran",tab("quran"));
+  add("🌙",tx("رمضان و جدول اوقات","Ramadan timetable"),"سحر افطار روزه جدول عکس ramadan",tab("ramadan"));
+  add("🏆",tx("مسابقه و سرگرمی","Quiz"),"سوال جواب بازی معما quiz",()=>{fTab="quiz";go("fun")});
+  add("📚",tx("داستان‌ها","Stories"),"قصه حکایت پیامبران صحابه story",()=>{fTab="stories";stC=null;stI=null;go("fun")});
+  add("✨",tx("نام‌ها (اسماء)","Names"),"نام اسماء الحسنی اسم کودک names",()=>{fTab="names";go("fun")});
+  add("📍",tx("لوکیشن، شهر و GPS","Location & GPS"),"موقعیت مکان ولایت ولسوالی قریه شهرستان روستا location gps",window.goLocation);
+  add("⚙️",tx("تنظیمات","Settings"),"زبان اذان اعلان رنگ پوسته settings theme language",tab("settings"));
+  add("🤲",tx("توبه و بازگشت به سوی خدا","Repentance"),"توبه استغفار گناه آیات احادیث tawbah",()=>window.openTawba&&window.openTawba());
+  add("ℹ️",tx("درباره و تماس","About"),"سازنده هاشم تماس about",tab("about"));
+  add("🧰",tx("همهٔ ابزارها","All tools"),"ابزار tools",tab("tools"));
+  try{TOOLS.forEach(x=>add(x[1],t(x[2]),x[0],tab(x[0])))}catch(e){}
+  try{(Array.isArray(SURAHS)?SURAHS:String(SURAHS).split("|")).forEach((s,i)=>add("📖",tx("سورهٔ ","Surah ")+s,"سوره قرآن "+(i+1),()=>{go("quran");try{qSel={k:"s",n:i+1};qData=null;qCur=-1;loadQ();renderView()}catch(e){}}))}catch(e){}
+  try{STORIES.cats.forEach((c,ci)=>c.items.forEach((x,i)=>add("📚",x.t.fa,"داستان "+(x.t.en||"")+" "+(x.b.fa||""),()=>{fTab="stories";stC=ci;stI=i;go("fun")})))}catch(e){}
+  try{HADITH.forEach(h=>add("📜",tx("حدیث: ","Hadith: ")+String(h[1]).slice(0,60),h[0]+" "+h[1]+" "+h[2],()=>{hTab="off";go("t_hadith")}))}catch(e){}
+  try{Object.values(CITY).forEach(c=>add("📍",tx("اوقات ","Times: ")+(S.lang==="en"?c.en:c.fa),"شهر مکان "+c.fa+" "+c.en,()=>{go("settings");setTimeout(()=>{const i=document.getElementById("plQ");if(i){i.value=c.fa;document.getElementById("plGo").click();i.closest("section").scrollIntoView()}},200)}))}catch(e){}
+  return a;
+}
+function results(o){
+  const raw=o.querySelector("#gsQ").value,q=norm(raw),box=o.querySelector("#gsR");
+  if(!idx)idx=build();
+  const words=q.split(" ").filter(Boolean);
+  const list=q?idx.filter(x=>words.every(w=>x.k.includes(w))).sort((a,b)=>(norm(b.title).includes(q)?1:0)-(norm(a.title).includes(q)?1:0)).slice(0,60):idx.slice(0,17);
+  box.innerHTML=list.map((x,i)=>`<button class="gsI" data-i="${i}"><span>${x.icon}</span>${esc(x.title)}</button>`).join("")+
+   (q?`<button class="gsI" id="gsH"><span>📜</span>${esc(tx("جستجوی «"+raw+"» در صحیح بخاری","Search Bukhari for “"+raw+"”"))}</button><button class="gsI" id="gsL"><span>📍</span>${esc(tx("جستجوی «"+raw+"» به عنوان مکان","Search “"+raw+"” as a place"))}</button>`:"");
+  box.querySelectorAll("[data-i]").forEach(b=>b.onclick=nav(list[+b.dataset.i].fn));
+  const h=box.querySelector("#gsH");if(h)h.onclick=nav(()=>{hTab="bukhari";hbBook="bukhari";hbQ=raw;hbRes=null;hbPage=0;go("t_hadith");setTimeout(()=>{const f=document.getElementById("hbF");if(f)f.requestSubmit()},900)});
+  const l=box.querySelector("#gsL");if(l)l.onclick=nav(()=>{go("settings");setTimeout(()=>{const i=document.getElementById("plQ");if(i){i.value=raw;document.getElementById("plGo").click();i.closest("section").scrollIntoView()}},200)});
+}
+function openSearch(){
+  if(open)return;open=true;idx=null;
+  const o=document.createElement("div");o.id="gsOv";o.dir=S.lang==="en"?"ltr":"rtl";
+  o.innerHTML=`<div class="gsH"><button class="btn sm alt" id="gsX">✕</button><input id="gsQ" type="search" placeholder="🔎 ${esc(tx("هر چیزی: رمضان، داستان، نام، مکان، حدیث…","Anything: Ramadan, story, name, place…"))}"></div><div id="gsR"></div>`;
+  document.body.appendChild(o);try{history.pushState({gs:1},"")}catch(e){}
+  o.querySelector("#gsX").onclick=()=>history.back();
+  const q=o.querySelector("#gsQ");q.oninput=()=>results(o);results(o);q.focus();
+}
+window.addEventListener("popstate",()=>{if(open)close()});
+const css=document.createElement("style");css.textContent=`
+#gsOv{position:fixed;inset:0;z-index:70;background:var(--bg);color:var(--fg);overflow:auto}
+.gsH{position:sticky;top:0;display:flex;gap:8px;padding:calc(10px + env(safe-area-inset-top)) 10px 10px;background:var(--surface);border-bottom:1px solid var(--line)}
+.gsH input{flex:1;min-width:0;font-size:16px}
+#gsR{max-width:640px;margin:auto;padding:10px}
+.gsI{display:flex;gap:10px;align-items:center;width:100%;font:inherit;color:var(--fg);text-align:start;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:6px}
+.gsI span{font-size:20px}
+.hdr-top .brand{font-size:15px;min-width:0;line-height:1.6}`;document.head.appendChild(css);
+const set=document.getElementById("setBtn");
+if(set){const b=document.createElement("button");b.className="iconbtn";b.id="gsBtn";b.setAttribute("aria-label","Search");b.innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg>`;b.onclick=openSearch;set.before(b)}
+document.getElementById("cityBtn").onclick=window.goLocation;
+function inject(){
+  if(!view.firstChild)return;
+  if(S.tab==="cal"&&!view.querySelector("#myEvCard"))view.appendChild(myCard());
+  if(S.tab==="fun")quizBar();
+}
+new MutationObserver(inject).observe(view,{childList:true,subtree:true});inject();
 })();
 </script>
 

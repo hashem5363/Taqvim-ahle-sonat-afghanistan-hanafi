@@ -1,17 +1,17 @@
 {
- "version": "7.0",
+ "version": "8.0",
  "approved": true,
  "url": "https://github.com/hashem5363/Taqvim-ahle-sonat-afghanistan-hanafi/releases/latest/download/TaqvimAfghanistan.apk",
- "notes_fa": "نسخهٔ ۷٫۰: جستجوی سراسری، لوکیشن بهتر، تصویر خوانای جدول رمضان، مناسبت‌های من، پیشرفت مسابقه.",
- "notes_en": "Version 7.0: global search, better location, sharper Ramadan image, personal occasions, quiz progress.",
+ "notes_fa": "نسخهٔ ۸: محیط جدید، دعای تصادفی بعد از اذان، احکام حنفی، داستان‌ها و سوالات تازه.",
+ "notes_en": "Version 8: new layout, random du'a after adhan, Hanafi rulings, more stories and quiz questions.",
  "notices": [
   {
-   "id": "af-promo-2",
+   "id": "af-promo-3",
    "approved": true,
-   "title_fa": "🌙 جنتری و تقویم اسلامی افغانستان — نسخهٔ ۷",
-   "title_en": "Afghanistan Islamic Calendar 7",
-   "text_fa": "بسم الله. تازه‌ها: 🔎 جستجوی هر مطلب، 📍 لوکیشن بهتر، 🖼️ تصویر خوانای جدول رمضان، 🤲 توبه و بازگشت، 📌 مناسبت‌های من، 🏆 مسابقه با مراحل. همچنین اوقات نماز و اذان، قرآن، اذکار، قبله، جنتری و داستان‌ها. با خانواده و دوستان شریک سازید.",
-   "text_en": "New: search everything, better location, sharper Ramadan image, repentance section, personal occasions, quiz levels. Plus prayer times, adhan, Quran, adhkar, qibla and calendar. Share with family and friends.",
+   "title_fa": "🌙 جنتری و تقویم اسلامی افغانستان — نسخهٔ ۸",
+   "title_en": "Afghanistan Islamic Calendar 8",
+   "text_fa": "تازه‌ها: 🎨 محیط جدید و آسان، 🤲 دعای قرآنی تصادفی بعد از اذان، ⚖️ احکام حنفی، 🌟 داستان‌ها و 🏆 سوالات بیشتر. با خانواده و دوستان شریک سازید.",
+   "text_en": "New: modern layout, random Quranic du'a after adhan, Hanafi rulings, more stories and questions. Share with family and friends.",
    "btn_fa": "دریافت و شریک‌سازی",
    "url": "https://github.com/hashem5363/Taqvim-ahle-sonat-afghanistan-hanafi/releases/latest/download/TaqvimAfghanistan.apk",
    "img": "https://raw.githubusercontent.com/hashem5363/Taqvim-ahle-sonat-afghanistan-hanafi/main/banner-afghanistan.png"

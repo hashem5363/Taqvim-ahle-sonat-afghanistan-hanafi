@@ -1,17 +1,17 @@
 {
- "version": "6.9",
+ "version": "7.0",
  "approved": true,
  "url": "https://github.com/hashem5363/Taqvim-ahle-sonat-afghanistan-hanafi/releases/latest/download/TaqvimAfghanistan.apk",
- "notes_fa": "نسخهٔ تازهٔ تقویم اسلامی افغانستان آماده است. برای دانلود و نصب لمس کنید.",
- "notes_en": "A new version is available. Tap to download.",
+ "notes_fa": "نسخهٔ ۷٫۰: جستجوی سراسری، لوکیشن بهتر، تصویر خوانای جدول رمضان، مناسبت‌های من، پیشرفت مسابقه.",
+ "notes_en": "Version 7.0: global search, better location, sharper Ramadan image, personal occasions, quiz progress.",
  "notices": [
   {
-   "id": "af-promo-1",
+   "id": "af-promo-2",
    "approved": true,
-   "title_fa": "🌙 تقویم اسلامی افغانستان",
-   "title_en": "Afghanistan Islamic Calendar",
-   "text_fa": "بسم الله. اوقات نماز و اذان با ترجمه و دعا، قرآن کریم، اذکار و تسبیح، رمضان و جدول سحر و افطار، قبله‌نما و GPS، جنتری و مناسبت‌ها، ولایت و ولسوالی و قریه، اوقات ۳۴ ولایت، زکات، حدیث و قصه‌ها. برنامه را با خانواده و دوستان شریک سازید؛ راهنمایی به خیر، صدقهٔ جاریه است.",
-   "text_en": "Prayer times and adhan with translation and dua, Quran, adhkar, Ramadan timetable, qibla and GPS, calendar, Afghan provinces, districts and villages, zakat, hadith and more. Share it with family and friends.",
+   "title_fa": "🌙 جنتری و تقویم اسلامی افغانستان — نسخهٔ ۷",
+   "title_en": "Afghanistan Islamic Calendar 7",
+   "text_fa": "بسم الله. تازه‌ها: 🔎 جستجوی هر مطلب، 📍 لوکیشن بهتر، 🖼️ تصویر خوانای جدول رمضان، 🤲 توبه و بازگشت، 📌 مناسبت‌های من، 🏆 مسابقه با مراحل. همچنین اوقات نماز و اذان، قرآن، اذکار، قبله، جنتری و داستان‌ها. با خانواده و دوستان شریک سازید.",
+   "text_en": "New: search everything, better location, sharper Ramadan image, repentance section, personal occasions, quiz levels. Plus prayer times, adhan, Quran, adhkar, qibla and calendar. Share with family and friends.",
    "btn_fa": "دریافت و شریک‌سازی",
    "url": "https://github.com/hashem5363/Taqvim-ahle-sonat-afghanistan-hanafi/releases/latest/download/TaqvimAfghanistan.apk",
    "img": "https://raw.githubusercontent.com/hashem5363/Taqvim-ahle-sonat-afghanistan-hanafi/main/banner-afghanistan.png"

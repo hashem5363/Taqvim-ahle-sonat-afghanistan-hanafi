@@ -11,6 +11,8 @@ echo "Using $HTML"
 P=android
 mkdir -p $P/app/src/main/java/ir/hashem/taqvim $P/app/src/main/assets $P/app/src/main/res/mipmap-xxhdpi $P/app/src/main/res/drawable $P/app/src/main/res/layout $P/app/src/main/res/xml $P/app/src/main/assets/hadith $P/app/src/main/res/raw
 cp "$HTML" $P/app/src/main/assets/index.html
+if [ -f iran-places.json ]; then cp iran-places.json $P/app/src/main/assets/iran-places.json; fi
+for f in quran-indopak.json quran-font.ttf quran-font-OFL.txt; do cp "$f" $P/app/src/main/assets/; done
 mkdir -p $P/app/src/main/res/mipmap-mdpi
 echo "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" | base64 -d > $P/app/src/main/res/mipmap-mdpi/ic_launcher.png
 mkdir -p $P/app/src/main/res/mipmap-hdpi
@@ -79,6 +81,7 @@ cat > $P/app/src/main/AndroidManifest.xml <<'EOF'
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.SET_WALLPAPER" />
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
     <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
     <uses-feature android:name="android.hardware.microphone" android:required="false" />
@@ -428,11 +431,15 @@ public class AdhanService extends Service {
                 }
             } catch (Exception e) { }
         }
+        boolean rem = alarm && in != null && in.getBooleanExtra("rem", false);
+        String say = in != null ? in.getStringExtra("say") : null;
+        if (say != null && say.length() > 0) sayLater(say);
         java.io.File cf = alarm ? null : customFile();
-        if (cf != null) { rawTried = true; play(Uri.fromFile(cf), false); }
+        if (rem) { java.io.File rf = new java.io.File(getFilesDir(), "adhan_102.bin"); if (rf.exists() && rf.length() > 1000) cf = rf; }
+        if (cf != null) { rawTried = true; play(Uri.fromFile(cf), alarm); }
         else if (!alarm || (url != null && url.length() > 0)) playRaw();
         else playAlarmTone();
-        h.removeCallbacksAndMessages(null);
+        if (say == null || say.length() == 0) h.removeCallbacksAndMessages(null);
         h.postDelayed(this::stopSelf, alarm ? 10 * 60000L : 8 * 60000L);
         return START_NOT_STICKY;
     }
@@ -459,6 +466,26 @@ public class AdhanService extends Service {
     }
 
     static volatile boolean running = false;
+    private android.speech.tts.TextToSpeech sayTts;
+    // speaks the reminder (e.g. birthday wish) three times over a lowered alarm tone; only rings if no Persian voice is installed
+    private void sayLater(final String text) {
+        try {
+            stopSay();
+            sayTts = new android.speech.tts.TextToSpeech(this, st -> {
+                try {
+                    if (st != android.speech.tts.TextToSpeech.SUCCESS || sayTts == null) return;
+                    if (sayTts.setLanguage(new java.util.Locale("fa")) < 0) return;
+                    final android.os.Bundle b = new android.os.Bundle();
+                    b.putInt(android.speech.tts.TextToSpeech.Engine.KEY_PARAM_STREAM, android.media.AudioManager.STREAM_ALARM);
+                    for (int i = 0; i < 3; i++) {
+                        h.postDelayed(() -> { try { if (mp != null) mp.setVolume(0.2f, 0.2f); if (sayTts != null) sayTts.speak(text, android.speech.tts.TextToSpeech.QUEUE_FLUSH, b, "say"); } catch (Exception e) { } }, 1500 + i * 12000L);
+                        h.postDelayed(() -> { try { if (mp != null) mp.setVolume(1f, 1f); } catch (Exception e) { } }, 9000 + i * 12000L);
+                    }
+                } catch (Exception e) { }
+            });
+        } catch (Exception e) { }
+    }
+    private void stopSay() { if (sayTts != null) { try { sayTts.stop(); sayTts.shutdown(); } catch (Exception e) { } sayTts = null; } }
     private boolean rawTried = false;
     private int pidx = -1;
 
@@ -692,7 +719,7 @@ public class AdhanService extends Service {
     }
 
     @Override
-    public void onDestroy() { dead = true;
+    public void onDestroy() { dead = true; stopSay();
         boolean wasAdhan = running && !alarm;
         running = false;
         if (wasAdhan) MainActivity.closeAfterAdhan();
@@ -751,6 +778,8 @@ public class AlarmReceiver extends BroadcastReceiver {
         Intent s = new Intent(c, AdhanService.class);
         s.putExtra("n", in.getStringExtra("n"));
         s.putExtra("u", in.getStringExtra("u"));
+        s.putExtra("say", in.getStringExtra("say"));
+        s.putExtra("rem", in.getBooleanExtra("rem", false));
         s.putExtra("alarm", alarm);
         s.putExtra("pi", in.getIntExtra("pi", -1));
         try {
@@ -792,6 +821,20 @@ import java.net.URL;
 
 public class AppBridge {
     private final MainActivity act;
+
+    @JavascriptInterface
+    public void voice() {
+        act.runOnUiThread(() -> {
+            try {
+                Intent i = new Intent(android.speech.RecognizerIntent.ACTION_RECOGNIZE_SPEECH);
+                i.putExtra(android.speech.RecognizerIntent.EXTRA_LANGUAGE_MODEL, android.speech.RecognizerIntent.LANGUAGE_MODEL_FREE_FORM);
+                i.putExtra(android.speech.RecognizerIntent.EXTRA_LANGUAGE, "fa-IR");
+                act.startActivityForResult(i, 901);
+            } catch (Exception e) {
+                android.widget.Toast.makeText(act, "جستجوی صوتی روی این گوشی موجود نیست (برنامهٔ Google را نصب کنید)", android.widget.Toast.LENGTH_LONG).show();
+            }
+        });
+    }
 
     AppBridge(MainActivity a) { act = a; }
 
@@ -962,6 +1005,40 @@ public class AppBridge {
                 java.io.FileOutputStream o = new java.io.FileOutputStream(new java.io.File(dir, name));
                 o.write(d); o.close();
             }
+            return true;
+        } catch (Exception e) { return false; }
+    }
+
+    @JavascriptInterface
+    public boolean shareImage(String name, String b64) {
+        try {
+            if (android.os.Build.VERSION.SDK_INT < 29) return false;
+            byte[] d = android.util.Base64.decode(b64, android.util.Base64.DEFAULT);
+            android.content.ContentValues v = new android.content.ContentValues();
+            v.put(android.provider.MediaStore.MediaColumns.DISPLAY_NAME, name);
+            v.put(android.provider.MediaStore.MediaColumns.MIME_TYPE, "image/png");
+            v.put(android.provider.MediaStore.MediaColumns.RELATIVE_PATH, "Pictures/Taqvim");
+            android.net.Uri u = act.getContentResolver().insert(android.provider.MediaStore.Images.Media.EXTERNAL_CONTENT_URI, v);
+            if (u == null) return false;
+            java.io.OutputStream o = act.getContentResolver().openOutputStream(u);
+            o.write(d); o.close();
+            android.content.Intent i = new android.content.Intent(android.content.Intent.ACTION_SEND);
+            i.setType("image/png");
+            i.putExtra(android.content.Intent.EXTRA_STREAM, u);
+            i.addFlags(android.content.Intent.FLAG_GRANT_READ_URI_PERMISSION);
+            act.startActivity(android.content.Intent.createChooser(i, null));
+            return true;
+        } catch (Exception e) { return false; }
+    }
+
+    @JavascriptInterface
+    public boolean setWallpaper(String b64, int which) {
+        try {
+            byte[] d = android.util.Base64.decode(b64, android.util.Base64.DEFAULT);
+            android.graphics.Bitmap bm = android.graphics.BitmapFactory.decodeByteArray(d, 0, d.length);
+            android.app.WallpaperManager w = android.app.WallpaperManager.getInstance(act);
+            if (android.os.Build.VERSION.SDK_INT >= 24) w.setBitmap(bm, null, true, which == 2 ? android.app.WallpaperManager.FLAG_LOCK : android.app.WallpaperManager.FLAG_SYSTEM);
+            else { if (which == 2) return false; w.setBitmap(bm); }
             return true;
         } catch (Exception e) { return false; }
     }
@@ -1565,7 +1642,7 @@ public class AdhanActivity extends Activity {
     static void phaseDua(String ar, String tr) {
         final AdhanActivity a = cur; if (a == null) return;
         final android.text.SpannableString s = new android.text.SpannableString(ar + (tr.length() > 0 ? "\n" + tr : ""));
-        if (tr.length() > 0) s.setSpan(new android.text.style.RelativeSizeSpan(0.62f), ar.length(), s.length(), 0);
+        if (tr.length() > 0) s.setSpan(new android.text.style.RelativeSizeSpan(0.55f), ar.length(), s.length(), 0);
         a.runOnUiThread(() -> { try { if (a.phase != null) a.phase.setText(s); } catch (Exception e) { } });
     }
 
@@ -1833,7 +1910,10 @@ public class MainActivity extends Activity implements SensorEventListener {
 
     @Override
     protected void onActivityResult(int req, int res, Intent data) {
-        if (req == FILE_REQ && fileCb != null) {
+        if (req == 901) {
+            java.util.ArrayList<String> r = data == null ? null : data.getStringArrayListExtra(android.speech.RecognizerIntent.EXTRA_RESULTS);
+            if (res == RESULT_OK && r != null && !r.isEmpty()) js("window.onVoice&&onVoice(" + org.json.JSONObject.quote(r.get(0)) + ")");
+        } else if (req == FILE_REQ && fileCb != null) {
             fileCb.onReceiveValue(WebChromeClient.FileChooserParams.parseResult(res, data));
             fileCb = null;
         } else {
@@ -1855,7 +1935,7 @@ public class MainActivity extends Activity implements SensorEventListener {
             closeAfterAdhan();
             return;
         }
-        if (web.canGoBack()) web.goBack(); else super.onBackPressed();
+        web.evaluateJavascript("window.appBack ? appBack() : false", r -> { if (!"true".equals(r)) finish(); });
     }
 }
 EOF
@@ -2197,6 +2277,7 @@ public class Scheduler {
 
     static Notification.Builder builder(Context c, String ch) {
         Notification.Builder b = Build.VERSION.SDK_INT >= 26 ? new Notification.Builder(c, ch) : new Notification.Builder(c);
+        try { b.setLargeIcon(android.graphics.BitmapFactory.decodeResource(c.getResources(), R.drawable.app_icon)); } catch (Exception e) { }
         return b.setSmallIcon(R.drawable.ic_stat);
     }
 
@@ -2271,6 +2352,8 @@ public class Scheduler {
             it.putExtra("t", next.optLong("t"));
             it.putExtra("n", next.optString("n"));
             it.putExtra("u", next.optString("u"));
+            it.putExtra("say", next.optString("say"));
+            it.putExtra("rem", next.optBoolean("rem"));
             it.putExtra("a", next.optBoolean("a"));
             it.putExtra("k", next.optString("k", "p"));
             it.putExtra("pi", next.optInt("pi", -1));

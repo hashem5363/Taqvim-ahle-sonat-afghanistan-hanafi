@@ -6,15 +6,16 @@
  "notes_en": "Version 9: lined Indo-Pak Quran (30 juz, 114 surahs), tafsir, memorization, mosques, family ties, salawat, poets, Luqman, back button.",
  "notices": [
   {
-   "id": "af-promo-9",
    "approved": true,
-   "title_fa": "🌙 جنتری و تقویم اسلامی افغانستان — نسخهٔ ۹",
-   "title_en": "Afghanistan Islamic Calendar 9",
-   "text_fa": "نسخهٔ ۹: قرآن خط‌دار هندوپاک (۳۰ جزء و ۱۱۴ سوره)، تفسیر، حفظ قرآن، مساجد، صلهٔ رحم، صلوات، شاعران، پندهای لقمان و دکمهٔ برگشت. با خانواده و دوستان شریک سازید.",
-   "text_en": "Version 9: lined Indo-Pak Quran (30 juz, 114 surahs), tafsir, memorization, mosques, family ties, salawat, poets, Luqman, back button.",
+   "title_fa": "📿 صلوات و تسبیح",
+   "title_en": "Afghanistan Islamic Calendar",
+   "text_fa": "شمارندهٔ درود شریف با هدف روزانه و احکام آن.\nبرنامه را تازه کنید و برای ثواب، با دوستان و خانواده شریک سازید.",
+   "text_en": "New sections and bug fixes. Update the app and share it.",
    "btn_fa": "دریافت و شریک‌سازی",
    "url": "https://github.com/hashem5363/Taqvim-ahle-sonat-afghanistan-hanafi/releases/latest/download/TaqvimAfghanistan.apk",
-   "img": "https://raw.githubusercontent.com/hashem5363/Taqvim-ahle-sonat-afghanistan-hanafi/main/banner-afghanistan.png"
+   "img": "https://raw.githubusercontent.com/hashem5363/Taqvim-ahle-sonat-afghanistan-hanafi/main/banner-afghanistan.png",
+   "id": "auto-2026-12-28",
+   "until": "2027-01-04"
   }
  ]
 }

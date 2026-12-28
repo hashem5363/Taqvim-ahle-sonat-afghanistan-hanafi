@@ -1,0 +1,24 @@
+name: Auto Promo
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "30 4 */3 * *"
+
+permissions:
+  contents: write
+
+jobs:
+  promo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 .github/scripts/promo.py
+      - name: Commit
+        run: |
+          git config user.name "promo-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add update*.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Auto promo [skip ci]"
+          git push

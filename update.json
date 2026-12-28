@@ -1,17 +1,17 @@
 {
- "version": "8.0",
+ "version": "9.0",
  "approved": true,
  "url": "https://github.com/hashem5363/Taqvim-ahle-sonat-afghanistan-hanafi/releases/latest/download/TaqvimAfghanistan.apk",
- "notes_fa": "نسخهٔ ۸: محیط جدید، دعای تصادفی بعد از اذان، احکام حنفی، داستان‌ها و سوالات تازه.",
- "notes_en": "Version 8: new layout, random du'a after adhan, Hanafi rulings, more stories and quiz questions.",
+ "notes_fa": "نسخهٔ ۹: قرآن خط‌دار هندوپاک (۳۰ جزء و ۱۱۴ سوره)، تفسیر، حفظ قرآن، مساجد، صلهٔ رحم، صلوات، شاعران، پندهای لقمان و دکمهٔ برگشت.",
+ "notes_en": "Version 9: lined Indo-Pak Quran (30 juz, 114 surahs), tafsir, memorization, mosques, family ties, salawat, poets, Luqman, back button.",
  "notices": [
   {
-   "id": "af-promo-3",
+   "id": "af-promo-9",
    "approved": true,
-   "title_fa": "🌙 جنتری و تقویم اسلامی افغانستان — نسخهٔ ۸",
-   "title_en": "Afghanistan Islamic Calendar 8",
-   "text_fa": "تازه‌ها: 🎨 محیط جدید و آسان، 🤲 دعای قرآنی تصادفی بعد از اذان، ⚖️ احکام حنفی، 🌟 داستان‌ها و 🏆 سوالات بیشتر. با خانواده و دوستان شریک سازید.",
-   "text_en": "New: modern layout, random Quranic du'a after adhan, Hanafi rulings, more stories and questions. Share with family and friends.",
+   "title_fa": "🌙 جنتری و تقویم اسلامی افغانستان — نسخهٔ ۹",
+   "title_en": "Afghanistan Islamic Calendar 9",
+   "text_fa": "نسخهٔ ۹: قرآن خط‌دار هندوپاک (۳۰ جزء و ۱۱۴ سوره)، تفسیر، حفظ قرآن، مساجد، صلهٔ رحم، صلوات، شاعران، پندهای لقمان و دکمهٔ برگشت. با خانواده و دوستان شریک سازید.",
+   "text_en": "Version 9: lined Indo-Pak Quran (30 juz, 114 surahs), tafsir, memorization, mosques, family ties, salawat, poets, Luqman, back button.",
    "btn_fa": "دریافت و شریک‌سازی",
    "url": "https://github.com/hashem5363/Taqvim-ahle-sonat-afghanistan-hanafi/releases/latest/download/TaqvimAfghanistan.apk",
    "img": "https://raw.githubusercontent.com/hashem5363/Taqvim-ahle-sonat-afghanistan-hanafi/main/banner-afghanistan.png"

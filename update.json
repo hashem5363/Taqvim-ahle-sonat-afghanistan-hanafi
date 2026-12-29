@@ -1,21 +1,21 @@
 {
- "version": "9.1",
- "approved": true,
- "url": "https://github.com/hashem5363/Taqvim-ahle-sonat-afghanistan-hanafi/releases/latest/download/TaqvimAfghanistan.apk",
- "notes_fa": "نسخهٔ 9.1: قرآن خط‌دار هندوپاک، راهنمای حنفی (فطرانه، مسافر، سهو، وتر، عید، جنازه)، خانهٔ تازه، قبله‌نما با ۵ طرح، حالت ماه و رفع ایرادها.",
- "notes_en": "Version 9.1: lined Indo-Pak Quran, Hanafi guide, new home, qibla skins, moon phase and fixes.",
- "notices": [
-  {
-   "approved": true,
-   "title_fa": "📿 صلوات و تسبیح",
-   "title_en": "Afghanistan Islamic Calendar",
-   "text_fa": "شمارندهٔ درود شریف با هدف روزانه و احکام آن.\nبرنامه را تازه کنید و برای ثواب، با دوستان و خانواده شریک سازید.",
-   "text_en": "New sections and bug fixes. Update the app and share it.",
-   "btn_fa": "دریافت و شریک‌سازی",
-   "url": "https://github.com/hashem5363/Taqvim-ahle-sonat-afghanistan-hanafi/releases/latest/download/TaqvimAfghanistan.apk",
-   "img": "https://raw.githubusercontent.com/hashem5363/Taqvim-ahle-sonat-afghanistan-hanafi/main/banner-afghanistan.png",
-   "id": "auto-2026-12-28",
-   "until": "2027-01-04"
-  }
- ]
+  "version": "9.2",
+  "approved": true,
+  "url": "https://github.com/hashem5363/Taqvim-ahle-sonat-afghanistan-hanafi/releases/latest/download/TaqvimAfghanistan.apk",
+  "notes_fa": "نسخه 9.2: دکمه شناور اطلاعیه (بازشو، جابه‌جایی، یادآوری جای آخر)، ویرایش یادداشت‌ها و خویشاوندان، جستجوی مکان‌ها، قرآن خطی با صوت و ترجمه، پرش جدول رمضان، ابزارهای دسته‌بندی‌شده",
+  "notes_en": "Version 9.1: lined Indo-Pak Quran, Hanafi guide, new home, qibla skins, moon phase and fixes.",
+  "notices": [
+    {
+      "approved": true,
+      "title_fa": "📿 صلوات و تسبیح",
+      "title_en": "Afghanistan Islamic Calendar",
+      "text_fa": "شمارندهٔ درود شریف با هدف روزانه و احکام آن.\nبرنامه را تازه کنید و برای ثواب، با دوستان و خانواده شریک سازید.",
+      "text_en": "New sections and bug fixes. Update the app and share it.",
+      "btn_fa": "دریافت و شریک‌سازی",
+      "url": "https://github.com/hashem5363/Taqvim-ahle-sonat-afghanistan-hanafi/releases/latest/download/TaqvimAfghanistan.apk",
+      "img": "https://raw.githubusercontent.com/hashem5363/Taqvim-ahle-sonat-afghanistan-hanafi/main/banner-afghanistan.png",
+      "id": "auto-2026-12-28",
+      "until": "2027-01-04"
+    }
+  ]
 }

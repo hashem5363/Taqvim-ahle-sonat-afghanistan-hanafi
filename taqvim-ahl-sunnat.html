@@ -3827,7 +3827,7 @@ setTimeout(bismillah,0);
 (function(){const o=adhanPanel;adhanPanel=function(){o();const b=$("apBack");if(b)b.onclick=()=>{const ov=$("overlay");ov.hidden=true;ov.innerHTML="";try{renderView()}catch(e){}}}})();
 
 /* ===== v4.5: notification groups, Google Calendar, calendar sync, stats, story ===== */
-const APP_VER="9.1";
+const APP_VER="9.2";
 /* --- Google Calendar (device calendars incl. Google) --- */
 const GC={map:{},at:0};
 function gcKey(y,m,d){return y+"-"+m+"-"+d}
@@ -5907,11 +5907,18 @@ TOOLS.unshift(["t_assist","🧠","t_assist"]);
 /* ===== v5.7: ابزارها — دسته‌بندی، آیکون‌های رنگی، جستجو، علاقه‌مندی ===== */
 (function(){
 const CATS=[
- ["worship","🕌","عبادت و قرآن","Worship & Quran","#1b8a5a",["t_fast","t_hajj","t_adab","t_eid","t_qada","t_qaida","t_qa","t_lib","t_hadith","t_guide","t_places","t_nasheed","t_zakat","t_alarm"]],
- ["learn","🎓","یادگیری و هوش","Learning & AI","#2e6bd6",["t_rahm","t_wall","t_voice","t_tawba","t_qduas","t_kabair","t_akhlaq","t_nikah","t_arbain","t_ahkam","t_hijab","t_site","t_nav","t_aqeedah","t_kalimas","t_arkan","t_fadail","t_qiyamah","t_names","t_fiqh","t_women","t_assist","t_edu","t_lang","t_aifree","t_ai","t_evsearch"]],
- ["media","📡","ارتباط و رسانه","Media & community","#b9770e",["t_comm","t_chat","t_live","news","t_fb","t_studio","t_rec"]],
- ["daily","🧰","ابزار روزمره","Daily tools","#8e44ad",["t_calc","t_conv","t_weather","t_notes","t_trans","t_search"]],
- ["app","⚙️","برنامه","App","#566573",["t_admin","settings","about"]]];
+ ["quran","📖","قرآن و تلاوت","Qur'an","#0b7a52",["t_mushafs","t_juz30","t_tafsir","t_hifzp","t_hifz","t_qaida","t_qduas","t_salawat","t_nasheed"]],
+ ["worship","🕌","نماز، روزه و عبادت","Worship","#1b8a5a",["t_fast","t_hajj","t_eid","t_qada","t_zakat","t_alarm"]],
+ ["fiqh","⚖️","فقه و احکام","Fiqh & rulings","#2e6bd6",["t_fiqh","t_ahkam","t_women","t_hijab","t_arkan","t_qa"]],
+ ["hadith","📜","حدیث و عقیده","Hadith & creed","#8e5a1b",["t_hadith","t_arbain","t_aqeedah","t_kalimas","t_qiyamah","t_fadail"]],
+ ["ethics","💎","اخلاق و خانواده","Ethics & family","#c0392b",["t_akhlaq","t_nikah","t_tawba","t_kabair","t_rahm","t_lokman","t_adab","t_names"]],
+ ["lib","📚","کتاب، شعر و مکان‌های مقدس","Books, poetry & places","#7d3c98",["t_lib","t_poets","t_places"]],
+ ["edu","🎓","آموزش و زبان","Learning & languages","#16a085",["t_edu","t_lang"]],
+ ["msg","💌","پیام، رسانه و جامعه","Messages & media","#b9770e",["t_wish","t_voice","t_wall","t_comm","t_chat","t_live","news","t_fb","t_studio","t_rec"]],
+ ["geo","📍","مکان و مسیر","Places & routes","#d35400",["t_mosque","t_nav","t_weather"]],
+ ["daily","🧰","ابزار روزمره","Daily tools","#8e44ad",["t_calc","t_conv","t_notes","t_trans","t_search","t_evsearch"]],
+ ["ai","🤖","هوش مصنوعی و ساخت سایت","AI & site builder","#34495e",["t_assist","t_aifree","t_ai","t_site"]],
+ ["app","⚙️","برنامه","App","#566573",["t_admin","t_guide","settings","about"]]];
 S.favTools=S.favTools||[];
 const TQ={q:"",c:"all"};
 const lab=(k,l)=>(typeof TLBL!=="undefined"&&TLBL[l])||(typeof TLBL!=="undefined"&&TLBL[k])||t(l);
@@ -9838,20 +9845,192 @@ reg("t_voice","🎙️","پیام صوتی اسلامی","Voice messages",functi
 (function(){const o=window.v_t_rahm;if(!o)return;
  const RELS=["پدر","مادر","برادر","خواهر","عمو","عمه","دایی","خاله","پدربزرگ","مادربزرگ","فرزند","خویشاوند"];
  window.v_t_rahm=function(v){o.apply(this,arguments);
-  const L=S.rahmC=S.rahmC||[];const w=document.createElement("div");w.className="card";w.style.margin="12px 0";v.appendChild(w);
+  const L=S.rahmC=S.rahmC||[];let E=-1;const w=document.createElement("div");w.className="card";w.style.margin="12px 0";v.appendChild(w);
   const days=c=>c.last?Math.floor((Date.now()-c.last)/864e5):null;
   const digits=p=>String(p||"").replace(/[^\d+]/g,"");
-  const draw=()=>{w.innerHTML=`<h3 style="margin:0 0 6px">📒 ${esc(tx("دفترچهٔ خویشاوندان","Relatives book"))}</h3>`+(L.length?L.map((c,i)=>{const d=days(c),due=c.every&&(d===null||d>=c.every);return `<div class="zk" style="margin:8px 0;display:flex;gap:8px;align-items:center"><div style="width:54px;height:54px;border-radius:50%;background:#2ec4a655 ${c.img?`url(${c.img}) center/cover`:""};display:flex;align-items:center;justify-content:center;font-size:24px;flex:none">${c.img?"":"👤"}</div><div style="flex:1"><b>${esc(c.n)}</b> <small>${esc(c.rel||"")}</small><br><small class="muted">${c.note?esc(c.note)+" · ":""}${d===null?esc(tx("هنوز تماس ثبت نشده","No contact yet")):esc(tx(d+" روز از آخرین تماس","Last contact "+d+"d ago"))}${due?" ⚠️":""}</small><div class="row" style="gap:4px;flex-wrap:wrap;margin-top:4px"><button class="btn sm" data-a="call" data-i="${i}">📞</button><button class="btn sm alt" data-a="sms" data-i="${i}">💬</button><button class="btn sm alt" data-a="wa" data-i="${i}">WhatsApp</button><button class="btn sm alt" data-a="rm" data-i="${i}">⏰</button><button class="btn sm alt" data-a="ok" data-i="${i}">✅</button><button class="btn sm alt" data-a="del" data-i="${i}">🗑️</button></div></div></div>`}).join(""):`<p class="muted">${esc(tx("هنوز کسی اضافه نشده.","Nobody added yet."))}</p>`)+`<details><summary class="btn alt sm">➕ ${esc(tx("افزودن خویشاوند","Add relative"))}</summary><div style="margin-top:8px"><input id="rcN" placeholder="${esc(tx("نام","Name"))}" style="width:100%;margin:3px 0"><select id="rcR" style="margin:3px 0">${RELS.map(r=>`<option>${r}</option>`).join("")}</select><input id="rcP" type="tel" placeholder="${esc(tx("شماره تلفن","Phone"))}" style="width:100%;margin:3px 0"><input id="rcNt" placeholder="${esc(tx("یادداشت (مثلاً تولد، مناسبت…)","Note"))}" style="width:100%;margin:3px 0"><label class="muted">${esc(tx("هر چند روز تماس؟","Call every (days)"))} <input id="rcE" type="number" value="14" style="width:70px"></label><br><input id="rcI" type="file" accept="image/*" style="margin:4px 0"><button class="btn" id="rcAdd">${esc(tx("ذخیره","Save"))}</button></div></details>`;
+  const draw=()=>{w.innerHTML=`<h3 style="margin:0 0 6px">📒 ${esc(tx("دفترچهٔ خویشاوندان","Relatives book"))}</h3>`+(L.length?L.map((c,i)=>{const d=days(c),due=c.every&&(d===null||d>=c.every);return `<div class="zk" style="margin:8px 0;display:flex;gap:8px;align-items:center"><div style="width:64px;height:64px;border-radius:50%;background:#2ec4a655 ${c.img?`url(${c.img}) center/cover`:""};display:flex;align-items:center;justify-content:center;font-size:24px;flex:none">${c.img?"":"👤"}</div><div style="flex:1"><b>${esc(c.n)}</b> <small>${esc(c.rel||"")}</small><br><small class="muted">${c.note?esc(c.note)+" · ":""}${d===null?esc(tx("هنوز تماس ثبت نشده","No contact yet")):esc(tx(d+" روز از آخرین تماس","Last contact "+d+"d ago"))}${due?" ⚠️":""}</small><div class="row" style="gap:4px;flex-wrap:wrap;margin-top:4px"><button class="btn sm" data-a="call" data-i="${i}">📞</button><button class="btn sm alt" data-a="sms" data-i="${i}">💬</button><button class="btn sm alt" data-a="wa" data-i="${i}">WhatsApp</button><button class="btn sm alt" data-a="rm" data-i="${i}">⏰</button><button class="btn sm alt" data-a="ok" data-i="${i}">✅</button><button class="btn sm alt" data-a="ed" data-i="${i}">✏️</button><button class="btn sm alt" data-a="del" data-i="${i}">🗑️</button></div></div></div>`}).join(""):`<p class="muted">${esc(tx("هنوز کسی اضافه نشده.","Nobody added yet."))}</p>`)+`<details id="rcDet"><summary class="btn alt sm" id="rcSum">➕ ${esc(tx("افزودن خویشاوند","Add relative"))}</summary><div style="margin-top:8px"><input id="rcN" placeholder="${esc(tx("نام","Name"))}" style="width:100%;margin:3px 0"><select id="rcR" style="margin:3px 0">${RELS.map(r=>`<option>${r}</option>`).join("")}</select><input id="rcP" type="tel" placeholder="${esc(tx("شماره تلفن","Phone"))}" style="width:100%;margin:3px 0"><textarea id="rcNt" rows="3" placeholder="${esc(tx("یادداشت (مناسبت، علاقه‌ها، نشانی…)","Note"))}" style="width:100%;margin:3px 0;font:inherit"></textarea><label class="muted">🎂 ${esc(tx("تاریخ تولد","Birthday"))} <input id="rcB" type="date"></label><br><label class="muted">${esc(tx("هر چند روز تماس؟","Call every (days)"))} <input id="rcE" type="number" value="14" style="width:70px"></label><br><input id="rcI" type="file" accept="image/*" style="margin:4px 0"> <label class="muted"><input id="rcX" type="checkbox"> ${esc(tx("حذف عکس","Remove photo"))}</label><br><button class="btn" id="rcAdd">${esc(tx("ذخیره","Save"))}</button></div></details>`;
    w.querySelectorAll("[data-a]").forEach(b=>b.onclick=()=>{const c=L[+b.dataset.i],a=b.dataset.a;
      if(a==="call"){c.last=Date.now();saveS();openUrl("tel:"+digits(c.ph))}else if(a==="sms")openUrl("sms:"+digits(c.ph));else if(a==="wa")openUrl("https://wa.me/"+digits(c.ph).replace(/^\+/,"").replace(/^0/,"98"));
-     else if(a==="ok"){c.last=Date.now();saveS();draw()}else if(a==="del"){if(confirm(tx("حذف شود؟","Delete?"))){L.splice(+b.dataset.i,1);saveS();draw()}}
+     else if(a==="ed"){E=+b.dataset.i;$("rcDet").open=true;$("rcN").value=c.n;$("rcR").value=c.rel||RELS[0];$("rcP").value=c.ph||"";$("rcNt").value=c.note||"";$("rcE").value=c.every||0;$("rcB").value=c.bd||"";$("rcX").checked=false;$("rcAdd").textContent=tx("ذخیرهٔ تغییرات","Save changes");$("rcSum").scrollIntoView({behavior:"smooth",block:"center"})}else if(a==="ok"){c.last=Date.now();saveS();draw()}else if(a==="del"){if(confirm(tx("حذف شود؟","Delete?"))){L.splice(+b.dataset.i,1);saveS();draw()}}
      else if(a==="rm"){const tm=prompt(tx("ساعت یادآوری (مثلاً 18:30) برای امروز یا فردا:","Reminder time HH:MM"),"18:00");if(!tm||!/^\d{1,2}:\d{2}$/.test(tm))return;const d=new Date();const [h,m]=tm.split(":").map(Number);if(h*60+m<=d.getHours()*60+d.getMinutes())d.setDate(d.getDate()+1);addItem(d,{s:tx("تماس با ","Call ")+c.n,tm:tm.padStart(5,"0"),k:"rm",rem:true,r:"0"});toast("⏰ "+tx("یادآوری ثبت شد","Reminder set"))}});
-   const ad=$("rcAdd");if(ad)ad.onclick=async()=>{const n=$("rcN").value.trim();if(!n)return;let img="";const f=$("rcI").files[0];if(f){img=await new Promise(res=>{const im=new Image();im.onload=()=>{const c=document.createElement("canvas");c.width=c.height=96;const x=c.getContext("2d"),m=Math.min(im.width,im.height);x.drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,96,96);res(c.toDataURL("image/jpeg",.7))};im.onerror=()=>res("");im.src=URL.createObjectURL(f)})}
-     L.push({n,rel:$("rcR").value,ph:$("rcP").value.trim(),note:$("rcNt").value.trim(),every:+$("rcE").value||0,img,last:0});saveS();draw()}};
+   const ad=$("rcAdd");if(ad)ad.onclick=async()=>{const n=$("rcN").value.trim();if(!n)return;let img="";const f=$("rcI").files[0];if(f){img=await new Promise(res=>{const im=new Image();im.onload=()=>{const c=document.createElement("canvas");c.width=c.height=192;const x=c.getContext("2d"),m=Math.min(im.width,im.height);x.drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,192,192);res(c.toDataURL("image/jpeg",.7))};im.onerror=()=>res("");im.src=URL.createObjectURL(f)})}
+     const bd=$("rcB").value;if(E>=0&&L[E]){const c=L[E];if(!img&&!$("rcX").checked)img=c.img||"";if($("rcX").checked)img="";Object.assign(c,{n,rel:$("rcR").value,ph:$("rcP").value.trim(),note:$("rcNt").value.trim(),every:+$("rcE").value||0,img,bd});E=-1}else L.push({n,rel:$("rcR").value,ph:$("rcP").value.trim(),note:$("rcNt").value.trim(),every:+$("rcE").value||0,img,last:0,bd});const cc=E>=0?L[E]:L[L.length-1];const cx=L.find(q=>q.n===n&&q.bd===bd);if(bd&&cx&&!cx.bdSet){try{const [yy,mm,dd]=bd.split("-").map(Number);addItem(dayUTC(new Date().getFullYear(),mm,dd),{s:"🎂 "+tx("تولد ","Birthday: ")+n,tm:"09:00",k:"bd",rem:true,r:"y"});cx.bdSet=1}catch(e){}}saveS();draw()}};
   draw()}})();
 }catch(e){console.warn("rel",e)}})();
 
 /*AFPORT2_END*/
+/*MZ3_BEGIN*/
+(function(){
+const EDS=[["","بدون ترجمه"],["fa.makarem","فارسی — مکارم شیرازی"],["fa.fooladvand","فارسی — فولادوند"],["ps.abdulwali","پښتو — عبدالولي"],["ur.jalandhry","اردو — جالندھری"],["en.sahih","English — Sahih International"],["tr.diyanet","Türkçe — Diyanet"],["fr.hamidullah","Français — Hamidullah"],["id.indonesian","Indonesia"],["ru.kuliev","Русский — Кулиев"],["uz.sodik","Oʻzbekcha — Sodiq"]];
+const RC=[["Alafasy_128kbps","مشاری العفاسی"],["Abdul_Basit_Murattal_192kbps","عبدالباسط (مرتل)"],["Husary_128kbps","الحصری"],["Minshawy_Murattal_128kbps","المنشاوی (مرتل)"],["Maher_AlMuaiqly_64kbps","ماهر المعیقلی"],["Abdurrahmaan_As-Sudais_192kbps","السدیس"],["Saood_ash-Shuraym_128kbps","الشریم"]];
+const get=(k,d)=>{try{const v=localStorage.getItem("mz3_"+k);return v===null?d:JSON.parse(v)}catch(e){return d}};
+const put=(k,v)=>{try{localStorage.setItem("mz3_"+k,JSON.stringify(v))}catch(e){}};
+const cfg={rc:get("rc",RC[0][0]),ed:get("ed","fa.makarem"),cap:get("cap",true),scr:get("scr",true),rep:get("rep",1),spd:get("spd",1)};
+const sv=()=>Object.keys(cfg).forEach(k=>put(k,cfg[k]));
+const TR={};
+async function trFor(s){if(!cfg.ed)return null;const k=cfg.ed+":"+s;if(TR[k])return TR[k];
+ try{const ck="mz3t_"+k;const c=localStorage.getItem(ck);if(c){TR[k]=JSON.parse(c);return TR[k]}}catch(e){}
+ try{const r=await fetch("https://api.alquran.cloud/v1/surah/"+s+"/"+cfg.ed);const j=await r.json();const a=(j.data&&j.data.ayahs||[]).map(x=>x.text);if(a.length){TR[k]=a;try{localStorage.setItem("mz3t_"+k,JSON.stringify(a))}catch(e){}return a}}catch(e){}return null}
+// only one audio at a time
+(function(){const P=HTMLMediaElement.prototype.play;window.__mzMedia=window.__mzMedia||new Set();HTMLMediaElement.prototype.play=function(){window.__mzMedia.forEach(m=>{if(m!==this&&!m.paused)try{m.pause()}catch(e){}});window.__mzMedia.add(this);return P.apply(this,arguments)}})();
+function setup(root,host){
+ const $=id=>root.getElementById(id),bar=root.querySelector(".bar");if(!bar||$("mzPlay"))return;
+ const st=document.createElement("style");st.textContent=`#mzPlay,#mzSet{background:#0f7a4a;color:#fff}#mzCap{position:fixed;left:0;right:0;bottom:0;z-index:30;display:none;background:#000d;color:#fff;padding:10px 14px 14px;font:15px/1.9 Tahoma,sans-serif;text-align:center;max-height:32vh;overflow:auto}#mzSheet{position:fixed;inset:0;z-index:40;display:none;background:#0008;align-items:flex-end}#mzSheet>div{background:#fff;color:#12332a;width:100%;border-radius:20px 20px 0 0;padding:16px;font:15px/2 Tahoma,sans-serif;max-height:80vh;overflow:auto}#mzSheet select,#mzSheet input[type=number]{width:100%;padding:8px;font:inherit;margin:2px 0 8px;border-radius:10px}#mzSheet label{display:flex;gap:8px;align-items:center}#mzSheet button.ok{width:100%;padding:12px;border:0;border-radius:12px;background:#0f7a4a;color:#fff;font:inherit;margin-top:8px}`;root.appendChild(st);
+ const play=document.createElement("button");play.id="mzPlay";play.textContent="🔊 پخش";const set=document.createElement("button");set.id="mzSet";set.textContent="⚙️";bar.appendChild(play);bar.appendChild(set);
+ const cap=document.createElement("div");cap.id="mzCap";root.appendChild(cap);
+ const sh=document.createElement("div");sh.id="mzSheet";sh.innerHTML=`<div><h3 style="margin:0 0 6px">⚙️ تنظیمات تلاوت و ترجمه</h3><label>قاری</label><select id="mzRc">${RC.map(r=>`<option value="${r[0]}">${r[1]}</option>`).join("")}</select><label>ترجمه (نیاز به اینترنت)</label><select id="mzEd">${EDS.map(r=>`<option value="${r[0]}">${r[1]}</option>`).join("")}</select><label><input type="checkbox" id="mzCp"> نمایش ترجمهٔ آیه در پایین صفحه</label><label><input type="checkbox" id="mzSc"> اسکرول خودکار با تلاوت</label><label>تکرار هر آیه (۱ تا ۱۰ بار)</label><input type="number" id="mzRp" min="1" max="10"><label>سرعت صوت</label><select id="mzSp"><option>0.75</option><option>1</option><option>1.25</option><option>1.5</option></select><button class="ok" id="mzOk">ذخیره</button></div>`;root.appendChild(sh);
+ const fill=()=>{$("mzRc").value=cfg.rc;$("mzEd").value=cfg.ed;$("mzCp").checked=cfg.cap;$("mzSc").checked=cfg.scr;$("mzRp").value=cfg.rep;$("mzSp").value=String(cfg.spd)};
+ set.onclick=()=>{fill();sh.style.display="flex"};
+ $("mzOk").onclick=()=>{cfg.rc=$("mzRc").value;cfg.ed=$("mzEd").value;cfg.cap=$("mzCp").checked;cfg.scr=$("mzSc").checked;cfg.rep=Math.max(1,Math.min(10,+$("mzRp").value||1));cfg.spd=+$("mzSp").value||1;sv();sh.style.display="none";if(au)au.playbackRate=cfg.spd;if(cur)showCap(cur)};
+ sh.onclick=e=>{if(e.target===sh)sh.style.display="none"};
+ let au=null,list=[],idx=-1,cur=null,rep=0,on=false;
+ const p3=x=>String(x).padStart(3,"0");
+ const spans=()=>{const seen=new Set(),o=[];root.querySelectorAll("[data-v]").forEach(e=>{const v=e.dataset.v;if(!seen.has(v)){seen.add(v);o.push(e)}});return o};
+ async function showCap(e){if(!cfg.cap||!cfg.ed){cap.style.display="none";return}const [s,a]=e.dataset.v.split(":").map(Number);const t=await trFor(s);cap.style.display="block";cap.dir=/^(fa|ps|ur)/.test(cfg.ed)?"rtl":"ltr";cap.textContent=t&&t[a-1]?t[a-1]+"  ["+s+":"+a+"]":"ترجمه بارگیری نشد (اینترنت لازم است)"}
+ function stop(){on=false;if(au){try{au.pause()}catch(e){}au=null}play.textContent="🔊 پخش";cap.style.display="none";root.querySelectorAll(".mzP").forEach(x=>x.classList.remove("mzP"))}
+ function go(i){if(!on||i>=list.length){stop();return}idx=i;const e=list[i];cur=e;rep=0;
+  root.querySelectorAll(".sel").forEach(x=>x.classList.remove("sel"));root.querySelectorAll("[data-v='"+e.dataset.v+"']").forEach(x=>x.classList.add("sel"));
+  if(cfg.scr)e.scrollIntoView({block:"center",behavior:"smooth"});showCap(e);once(e,i)}
+ function once(e,i){const [s,a]=e.dataset.v.split(":").map(Number);if(au){try{au.pause()}catch(x){}}
+  au=new Audio("https://everyayah.com/data/"+cfg.rc+"/"+p3(s)+p3(a)+".mp3");au.playbackRate=cfg.spd;
+  au.onended=()=>{if(!on)return;rep++;if(rep<cfg.rep)once(e,i);else go(i+1)};
+  au.onerror=()=>{if(on){stop();alert("برای تلاوت اینترنت لازم است")}};au.play().catch(()=>{});}
+ play.onclick=()=>{if(on){stop();return}list=spans();if(!list.length)return;let i=list.findIndex(e=>e.classList.contains("sel"));if(i<0)i=0;on=true;play.textContent="⏹ توقف";go(i)};
+ root.addEventListener("click",e=>{if(e.target&&e.target.id==="bk")stop()},true);
+ new MutationObserver(()=>{if(!document.getElementById("mzOv"))stop()}).observe(document.body,{childList:true});
+ root.__mz3={stop:()=>stop(),play:()=>play.click(),cfg};
+}
+new MutationObserver(()=>{const h=document.getElementById("mzOv");if(h&&h.shadowRoot&&!h._mz3){h._mz3=1;setup(h.shadowRoot,h)}}).observe(document.documentElement,{childList:true,subtree:true});
+})();
+/*MZ3_END*/
+/*V91_BEGIN*/
+(function(){
+if(typeof itemRow!=="function"||typeof bindDayPlanner!=="function")return;
+const pad=n=>String(n).padStart(2,"0");
+function dstr(k){const [y,m,d]=k.split("-").map(Number);return y+"-"+pad(m)+"-"+pad(d)}
+function openEdit(ref,again){
+ const [a,b]=ref.split("|");let x,isRep=a==="r";
+ if(isRep)x=REPS.find(r=>r.id===b);else x=(TASKS[a]||[])[+b];
+ if(!x)return;
+ const old=document.getElementById("edOv");if(old)old.remove();
+ const o=document.createElement("div");o.id="edOv";o.style.cssText="position:fixed;inset:0;z-index:99999;background:#0009;display:flex;align-items:flex-end";
+ const kn=TKN(),start=isRep?(x.st||key(dayUTC(...ymd(localNow(loc()))))):a;
+ o.innerHTML=`<div style="background:var(--surface,#fff);color:inherit;width:100%;border-radius:20px 20px 0 0;padding:16px;max-height:85vh;overflow:auto;box-sizing:border-box"><h3 style="margin:0 0 8px">✏️ ${esc(tx("ویرایش","Edit"))}</h3>
+ <label>${esc(tx("متن / یادداشت","Text / note"))}</label><textarea id="edS" rows="4" style="width:100%;box-sizing:border-box;font:inherit;padding:8px;border-radius:10px">${esc(x.s)}</textarea>
+ <label>${esc(tx("نوع","Type"))}</label><select id="edK" style="width:100%;padding:8px;border-radius:10px;font:inherit">${TKIND.slice(0,6).map(([c,i])=>`<option value="${c}" ${c===(x.k||"t")?"selected":""}>${i} ${esc(kn[c])}</option>`).join("")}</select>
+ <label>${esc(tx("تاریخ","Date"))}</label><input id="edD" type="date" value="${dstr(start)}" style="width:100%;padding:8px;border-radius:10px;font:inherit">
+ <label>${esc(tx("ساعت","Time"))}</label><input id="edT" type="time" value="${esc(x.tm||"")}" style="width:100%;padding:8px;border-radius:10px;font:inherit">
+ ${isRep?`<label>${esc(tx("تکرار","Repeat"))}</label><select id="edR" style="width:100%;padding:8px;border-radius:10px;font:inherit">${RPN().map(r=>`<option value="${r[0]}" ${r[0]===x.r?"selected":""}>${esc(r[1])}</option>`).join("")}</select><label>${esc(tx("تعداد دفعات (۰ = همیشه)","Count (0 = forever)"))}</label><input id="edN" type="number" min="0" value="${+x.n||0}" style="width:100%;padding:8px;border-radius:10px;font:inherit">`:""}
+ <label style="display:flex;gap:8px;align-items:center;margin-top:6px"><input id="edM" type="checkbox" ${x.rem!==false?"checked":""}> 🔔 ${esc(tx("یادآوری با اعلان/صدا","Reminder alert"))}</label>
+ <div style="display:flex;gap:8px;margin-top:12px"><button class="btn" id="edOk" style="flex:1">${esc(tx("ذخیره","Save"))}</button><button class="btn alt" id="edNo" style="flex:1">${esc(tx("انصراف","Cancel"))}</button></div></div>`;
+ document.body.appendChild(o);
+ o.onclick=e=>{if(e.target===o)o.remove()};document.getElementById("edNo").onclick=()=>o.remove();
+ document.getElementById("edOk").onclick=()=>{
+  const s=document.getElementById("edS").value.trim();if(!s){toast(tx("متن خالی است","Empty"));return}
+  const k=document.getElementById("edK").value,tm=document.getElementById("edT").value,rem=document.getElementById("edM").checked&&k!=="nt";
+  const dv=document.getElementById("edD").value.split("-").map(Number);const nk=dv.length===3&&dv[0]?key(dayUTC(dv[0],dv[1],dv[2])):start;
+  if(isRep){x.s=s;x.k=k;x.tm=tm;x.rem=rem;x.r=document.getElementById("edR").value;x.n=+document.getElementById("edN").value||0;x.st=nk;save("sc_rep",REPS)}
+  else{x.s=s;x.k=k;x.tm=tm;x.rem=rem;if(nk!==a){TASKS[a].splice(+b,1);if(!TASKS[a].length)delete TASKS[a];(TASKS[nk]=TASKS[nk]||[]).push(x)}
+   TASKS[nk].sort((p,q)=>(p.tm||"99").localeCompare(q.tm||"99"));save("sc_tasks",TASKS)}
+  try{syncNative()}catch(e){}o.remove();toast("✅ "+tx("ذخیره شد","Saved"));again&&again()}}
+window.__openEdit=openEdit;
+const oi=itemRow;itemRow=function(it){let h=oi(it);return h.replace('<button class="btn sm alt" data-di=','<button class="btn sm alt" data-ei="'+esc(it.ref)+'" aria-label="edit">✏️</button><button class="btn sm alt" data-di=')};
+const ob=bindDayPlanner;bindDayPlanner=function(v,dt,again){ob(v,dt,again);v.querySelectorAll("[data-ei]").forEach(b=>b.onclick=()=>openEdit(b.dataset.ei,again))};
+if(typeof vTasks==="function"){const ov=vTasks;vTasks=function(v){ov(v);const k=key(dayUTC(...ymd(localNow(loc()))));v.querySelectorAll("[data-del]").forEach(b=>{const e=document.createElement("button");e.className="x";e.textContent="✏️";e.setAttribute("aria-label","edit");e.onclick=()=>openEdit(k+"|"+b.dataset.del,()=>renderView());b.parentNode.insertBefore(e,b)})}}
+})();
+/*V91_END*/
+/*V92_BEGIN*/
+(function(){
+if(typeof plSearch!=="function"||typeof plSet!=="function")return;
+const hook=()=>{const ov=document.getElementById("gsOv");if(!ov||ov.dataset.pl)return;ov.dataset.pl="1";
+ const inp=ov.querySelector("#gsQ"),box=ov.querySelector("#gsR");if(!inp||!box)return;let tm=null,seq=0;
+ const draw=(L,q)=>{let g=box.querySelector("#gsPl");if(!g){g=document.createElement("div");g.id="gsPl";box.prepend(g)}
+  g.innerHTML=L.length?`<small class="muted" style="padding:0 6px">📍 ${esc(tx("مکان‌ها (شهر، شهرستان، روستا، ولایت، ولسوالی، قریه) — برای تنظیم لمس کنید","Places — tap to set as your location"))}</small>`+L.slice(0,8).map((r,i)=>`<button class="gsItem" data-pl="${i}"><span class="gsIc">📍</span><span class="gsTx"><b>${esc(r.n)}</b><small class="muted"> · ${esc(tx("تنظیم به‌عنوان مکان من","Set as my location"))}</small><span class="gsSn">${(+r.lat).toFixed(3)}, ${(+r.lng).toFixed(3)}</span></span></button>`).join(""):"";
+  g.querySelectorAll("[data-pl]").forEach(b=>b.onclick=()=>{const r=L[+b.dataset.pl];if(!confirm(tx("این مکان برای اوقات نماز و قبله تنظیم شود؟\n","Use this place for prayer times and qibla?\n")+r.n))return;
+   const x=ov.querySelector("#gsX");if(x)x.click();setTimeout(()=>plSet(r.lat,r.lng,r.n),200)})};
+ inp.addEventListener("input",()=>{clearTimeout(tm);const q=inp.value.trim();if(q.length<2){const g=box.querySelector("#gsPl");if(g)g.remove();return}
+  tm=setTimeout(async()=>{const my=++seq;let r;try{r=await plSearch(q)}catch(e){return}if(my!==seq)return;const L=(r&&r.res)||[];draw(L,q)},450)});
+};
+new MutationObserver(hook).observe(document.body,{childList:true});
+})();
+/*V92_END*/
+/*V93_BEGIN*/
+(function(){
+const $=id=>document.getElementById(id);
+const css=document.createElement("style");css.textContent=`#noticeBn{display:none!important}
+#ntFab{position:fixed;inset-inline-end:10px;top:46%;z-index:60;width:48px;height:48px;border-radius:50%;border:1px solid #ffffff66;background:rgba(15,122,74,.78);color:#fff;font-size:22px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 4px 14px #0005;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+#ntFab i{position:absolute;top:3px;inset-inline-end:3px;width:11px;height:11px;border-radius:50%;background:#e53935;border:2px solid #fff}
+#ntTab{position:fixed;inset-inline-end:0;top:46%;z-index:60;width:16px;height:52px;border:0;border-radius:10px 0 0 10px;background:rgba(15,122,74,.7);color:#fff;font-size:12px;padding:0;cursor:pointer}
+[dir=rtl] #ntTab{border-radius:0 10px 10px 0}
+#ntPanel{position:fixed;inset-inline:10px;bottom:84px;z-index:61;max-width:520px;margin:auto;background:var(--surface,#fff);color:var(--fg,#111);border:2px solid var(--gold,#c9a24a);border-radius:18px;box-shadow:0 10px 36px #0006;overflow:hidden}`;
+document.head.appendChild(css);
+function pos(e){const y=(typeof S!=="undefined"&&typeof S.ntY==="number")?S.ntY:46;const side=(typeof S!=="undefined"&&S.ntSide)||"e";
+ e.style.top=y+"%";e.style.insetInlineStart=e.style.insetInlineEnd="auto";
+ if(side==="s")e.style.insetInlineStart=(e.id==="ntTab"?0:10)+"px";else e.style.insetInlineEnd=(e.id==="ntTab"?0:10)+"px";
+ if(e.id==="ntTab"){const r=getComputedStyle(document.documentElement).direction==="rtl";const left=(side==="s")!==r;e.style.borderRadius=left?"0 10px 10px 0":"10px 0 0 10px"}}
+function rm(i){const e=$(i);if(e)e.remove()}
+function sync(){
+ const n=(typeof S!=="undefined")&&S.noticeCur;
+ if(!n||S.noticeOff||(S.noticeSeen&&S.noticeSeen[n.id])){rm("ntFab");rm("ntTab");rm("ntPanel");return}
+ if(S.ntHideId!==n.id&&S.ntHide){S.ntHide=false}
+ if(S.ntHide){rm("ntFab");rm("ntPanel");if(!$("ntTab")){const t=document.createElement("button");t.id="ntTab";t.textContent="📢";t.setAttribute("aria-label","notice");t.onclick=()=>{S.ntHide=false;saveS();sync()};document.body.appendChild(t)}pos($("ntTab"));return}
+ rm("ntTab");
+ if(!$("ntFab")){const f=document.createElement("button");f.id="ntFab";f.setAttribute("aria-label","notice");f.innerHTML="📢<i></i>";
+  f.onclick=()=>{S.ntOpen=!S.ntOpen;saveS();sync()};
+  f.onclick=null;let sx=0,sy=0,mv=false;
+  f.addEventListener("touchstart",e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY;mv=false},{passive:true});
+  f.addEventListener("touchmove",e=>{const t=e.touches[0];if(Math.abs(t.clientX-sx)+Math.abs(t.clientY-sy)>10)mv=true;if(mv){f.style.top=Math.max(8,Math.min(88,t.clientY/innerHeight*100))+"%";f.style.insetInlineEnd=f.style.insetInlineStart="auto";f.style.left=(t.clientX-24)+"px"}},{passive:true});
+  f.addEventListener("touchend",e=>{if(!mv)return;const t=e.changedTouches[0];f.style.left="";S.ntY=Math.max(8,Math.min(88,t.clientY/innerHeight*100));const left=t.clientX<innerWidth/2;const rtl=getComputedStyle(document.documentElement).direction==="rtl";S.ntSide=(left!==rtl)?"s":"e";saveS();pos(f);f.dataset.mv=1;setTimeout(()=>{delete f.dataset.mv},300)},{passive:true});
+  f.onclick=()=>{if(f.dataset.mv)return;S.ntOpen=!S.ntOpen;saveS();sync()};
+  f.addEventListener("mousedown",()=>{});
+  document.body.appendChild(f)}
+ if($("ntFab"))pos($("ntFab"));
+ const old=$("ntPanel");
+ if(!S.ntOpen){if(old)old.remove();return}
+ if(old&&old.dataset.id===n.id)return;if(old)old.remove();
+ const p=document.createElement("div");p.id="ntPanel";p.dataset.id=n.id;
+ const img=n.img&&/^https:\/\//.test(n.img)?`<img src="${esc(n.img)}" alt="" style="width:100%;display:block;max-height:180px;object-fit:cover">`:"";
+ p.innerHTML=`${img}<div style="padding:12px"><b style="font-size:15px">${esc(tx(n.title_fa||"",n.title_en||n.title_fa||""))}</b><div class="muted" style="font-size:13px;margin:5px 0 8px;line-height:1.8">${esc(tx(n.text_fa||"",n.text_en||n.text_fa||""))}</div><div class="row" style="gap:6px;flex-wrap:wrap">${n.url?`<button class="btn sm" id="ntG">${esc(tx(n.btn_fa||"مشاهده","Open"))}</button>`:""}<button class="btn sm alt" id="ntC">▾ ${esc(tx("بستن","Close"))}</button><button class="btn sm alt" id="ntH">🙈 ${esc(tx("مخفی کردن دکمه","Hide button"))}</button><button class="btn sm alt" id="ntX">⛔ ${esc(tx("دیگر نشان نده","Don't show again"))}</button></div></div>`;
+ document.body.appendChild(p);
+ if($("ntG"))$("ntG").onclick=()=>openUrl(n.url);
+ $("ntC").onclick=()=>{S.ntOpen=false;saveS();sync()};
+ $("ntH").onclick=()=>{S.ntHide=true;S.ntHideId=n.id;S.ntOpen=false;saveS();sync()};
+ $("ntX").onclick=()=>{S.noticeSeen=S.noticeSeen||{};S.noticeSeen[n.id]=1;S.noticeCur=null;S.ntOpen=false;saveS();try{AppBridge.clearNotice()}catch(e){}sync()};
+}
+setInterval(sync,1500);setTimeout(sync,2500);
+})();
+/*V93_END*/
+/*V94_BEGIN*/
+(function(){
+const d=document.getElementById("dates");if(!d)return;
+const css=document.createElement("style");css.textContent="#dates>div{cursor:pointer;-webkit-tap-highlight-color:transparent}#dates>div:active{transform:scale(.96);filter:brightness(1.15)}";document.head.appendChild(css);
+const tag=()=>{const k=["solar","hijri","greg"];[...d.children].forEach((e,i)=>{if(k[i]&&!e.dataset.cal){e.dataset.cal=k[i];e.setAttribute("role","button");e.setAttribute("tabindex","0")}})};
+new MutationObserver(tag).observe(d,{childList:true});tag();
+d.addEventListener("click",ev=>{const e=ev.target.closest("[data-cal]");if(!e)return;
+ S.calBase=e.dataset.cal;try{calCursor=null;calSel=null}catch(x){}saveS();go("cal");try{window.scrollTo(0,0)}catch(x){}});
+})();
+/*V94_END*/
+/*V95_BEGIN*/
+(function(){
+if(typeof vRamadan!=="function")return;
+const o=vRamadan;
+vRamadan=function(v){o.apply(this,arguments);
+ try{
+  const hs=[...v.querySelectorAll("h2")].filter(h=>h.textContent.trim().length>1);if(hs.length<2)return;
+  if(v.querySelector("#rmJump"))return;
+  const bar=document.createElement("div");bar.id="rmJump";bar.style.cssText="position:sticky;top:0;z-index:20;display:flex;gap:6px;overflow-x:auto;padding:8px 4px;background:var(--bg,#fff);border-bottom:1px solid var(--line,#ddd);-webkit-overflow-scrolling:touch";
+  document.querySelectorAll("#view table,#view h2,#view tr").forEach(e=>e.style.scrollMarginTop="58px");const mk=(label,fn)=>{const b=document.createElement("button");b.className="chip";b.style.whiteSpace="nowrap";b.textContent=label;b.onclick=fn;bar.appendChild(b)};
+  const tbl=v.querySelector("table");
+  if(tbl)mk("📋 "+tx("پرش به جدول","Jump to table"),()=>tbl.scrollIntoView({behavior:"smooth",block:"start"}));
+  const today=tbl&&(tbl.querySelector("tr.today,tr.cur,tr.now,tr[aria-current],tr.sel"));
+  if(today)mk("📍 "+tx("امروز","Today"),()=>today.scrollIntoView({behavior:"smooth",block:"center"}));
+  hs.forEach(h=>{const t=h.textContent.replace(/\s+/g," ").trim().slice(0,22);mk(t,()=>h.scrollIntoView({behavior:"smooth",block:"start"}))});
+  mk("⬆️ "+tx("بالا","Top"),()=>window.scrollTo({top:0,behavior:"smooth"}));
+  v.insertBefore(bar,v.firstChild);
+ }catch(e){}
+};
+})();
+/*V95_END*/
 applySkin();applyFont();applyBg();applyDir();if(S.ui)loadDyn(S.ui);renderTabs();renderHeader();renderView();loadAdhanFiles();
 try{if(!sessionStorage.getItem("sp")){sessionStorage.setItem("sp",1);const sp=document.createElement("div");sp.id="splash";sp.style.cssText="background:radial-gradient(circle,#0d5c41,#04180f);align-items:center;padding:0";sp.innerHTML=`<img src="${LOGO}" alt="${esc(t("brand"))}" style="width:min(86vw,380px);border-radius:28px">`;document.body.appendChild(sp);sp.onclick=()=>sp.remove();setTimeout(()=>{sp.style.opacity=0;setTimeout(()=>sp.remove(),650)},1700)}}catch(e){}
 setInterval(tick,1000);

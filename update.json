@@ -1,8 +1,8 @@
 {
-  "version": "9.2",
+  "version": "9.3",
   "approved": true,
   "url": "https://github.com/hashem5363/Taqvim-ahle-sonat-afghanistan-hanafi/releases/latest/download/TaqvimAfghanistan.apk",
-  "notes_fa": "نسخه 9.2: دکمه شناور اطلاعیه (بازشو، جابه‌جایی، یادآوری جای آخر)، ویرایش یادداشت‌ها و خویشاوندان، جستجوی مکان‌ها، قرآن خطی با صوت و ترجمه، پرش جدول رمضان، ابزارهای دسته‌بندی‌شده",
+  "notes_fa": "نسخه 9.3: رفع مشکل افزودن شماره (اعداد فارسی) و عکس در صله رحم، حفظ اطلاعات فرم هنگام انتخاب عکس",
   "notes_en": "Version 9.1: lined Indo-Pak Quran, Hanafi guide, new home, qibla skins, moon phase and fixes.",
   "notices": [
     {

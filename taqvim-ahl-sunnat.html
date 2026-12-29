@@ -1380,7 +1380,7 @@ function renderTabs(){
 function go(tab){S.tab=tab;saveS();renderTabs();renderView();window.scrollTo(0,0)}
 function renderView(){
   const v=$("view");if(S.tab!=="qibla")stopCompass();
-  ({home:vHome,cal:vCal,qibla:vQibla,adhkar:vAdhkar,tasks:vTasks,quran:vQuran,fun:vFun,settings:vSettings,about:vAbout,news:vNews,tools:vTools,t_calc:vCalc,t_weather:vWeather,t_rec:vRecorder,t_edu:vEdu,t_dari:vDari,t_notes:vNotes,t_zakat:vZakat,t_chat:vChat,t_studio:vStudio,t_search:vSearch,t_trans:vTrans,t_conv:vConv,t_hadith:vHadith,t_guide:vGuide,t_lang:vLang,t_places:vPlaces,t_live:vLive,t_evsearch:vEvSearch,t_qa:vQA,t_qaida:vQaida,t_assist:vAssist,t_adab:vAdab,t_admin:vAdmin,t_fast:vFast,t_hajj:vHajj,t_women:vWomen,t_fiqh:vFiqh,t_voice:v_t_voice,t_wall:v_t_wall,t_nav:v_t_nav,t_site:v_t_site,t_hijab:v_t_hijab,t_ahkam:v_t_ahkam,t_arbain:v_t_arbain,t_nikah:v_t_nikah,t_akhlaq:v_t_akhlaq,t_kabair:v_t_kabair,t_qduas:v_t_qduas,t_tawba:v_t_tawba,t_rahm:v_t_rahm,t_kalimas:v_t_kalimas,t_aqeedah:v_t_aqeedah,t_names:v_t_names,t_arkan:v_t_arkan,t_fadail:v_t_fadail,t_qiyamah:v_t_qiyamah,t_eid:vEid,t_qada:vQada,t_lib:vLib,t_comm:vComm,t_aifree:vAI,ramadan:vRamadan,t_fb:vFb,t_ai:vAi,t_alarm:vAlarm,t_nasheed:vNasheed}[S.tab]||vHome)(v);
+  ({t_units:v_t_units,t_timer:v_t_timer,t_age:v_t_age,all:(v)=>window.vAll(v),home:vHome,cal:vCal,qibla:vQibla,adhkar:vAdhkar,tasks:vTasks,quran:vQuran,fun:vFun,settings:vSettings,about:vAbout,news:vNews,tools:vTools,t_calc:vCalc,t_weather:vWeather,t_rec:vRecorder,t_edu:vEdu,t_dari:vDari,t_notes:vNotes,t_zakat:vZakat,t_chat:vChat,t_studio:vStudio,t_search:vSearch,t_trans:vTrans,t_conv:vConv,t_hadith:vHadith,t_guide:vGuide,t_lang:vLang,t_places:vPlaces,t_live:vLive,t_evsearch:vEvSearch,t_qa:vQA,t_qaida:vQaida,t_assist:vAssist,t_adab:vAdab,t_admin:vAdmin,t_fast:vFast,t_hajj:vHajj,t_women:vWomen,t_fiqh:vFiqh,t_voice:v_t_voice,t_wall:v_t_wall,t_nav:v_t_nav,t_site:v_t_site,t_hijab:v_t_hijab,t_ahkam:v_t_ahkam,t_arbain:v_t_arbain,t_nikah:v_t_nikah,t_akhlaq:v_t_akhlaq,t_kabair:v_t_kabair,t_qduas:v_t_qduas,t_tawba:v_t_tawba,t_rahm:v_t_rahm,t_kalimas:v_t_kalimas,t_aqeedah:v_t_aqeedah,t_names:v_t_names,t_arkan:v_t_arkan,t_fadail:v_t_fadail,t_qiyamah:v_t_qiyamah,t_eid:vEid,t_qada:vQada,t_lib:vLib,t_comm:vComm,t_aifree:vAI,ramadan:vRamadan,t_fb:vFb,t_ai:vAi,t_alarm:vAlarm,t_nasheed:vNasheed}[S.tab]||vHome)(v);
   tick();
 }
 function prayerRows(dt,isToday){
@@ -5916,7 +5916,7 @@ const CATS=[
  ["edu","🎓","آموزش و زبان","Learning & languages","#16a085",["t_edu","t_lang"]],
  ["msg","💌","پیام، رسانه و جامعه","Messages & media","#b9770e",["t_wish","t_voice","t_wall","t_comm","t_chat","t_live","news","t_fb","t_studio","t_rec"]],
  ["geo","📍","مکان و مسیر","Places & routes","#d35400",["t_mosque","t_nav","t_weather"]],
- ["daily","🧰","ابزار روزمره","Daily tools","#8e44ad",["t_calc","t_conv","t_notes","t_trans","t_search","t_evsearch"]],
+ ["daily","🧰","ابزار روزمره","Daily tools","#8e44ad",["t_units","t_timer","t_age","t_calc","t_conv","t_notes","t_trans","t_search","t_evsearch"]],
  ["ai","🤖","هوش مصنوعی و ساخت سایت","AI & site builder","#34495e",["t_assist","t_aifree","t_ai","t_site"]],
  ["app","⚙️","برنامه","App","#566573",["t_admin","t_guide","settings","about"]]];
 S.favTools=S.favTools||[];
@@ -9974,12 +9974,13 @@ function pos(e){const y=(typeof S!=="undefined"&&typeof S.ntY==="number")?S.ntY:
  if(e.id==="ntTab"){const r=getComputedStyle(document.documentElement).direction==="rtl";const left=(side==="s")!==r;e.style.borderRadius=left?"0 10px 10px 0":"10px 0 0 10px"}}
 function rm(i){const e=$(i);if(e)e.remove()}
 function sync(){
- const n=(typeof S!=="undefined")&&S.noticeCur;
- if(!n||S.noticeOff||(S.noticeSeen&&S.noticeSeen[n.id])){rm("ntFab");rm("ntTab");rm("ntPanel");return}
+ if(typeof S==="undefined")return;
+ let n=S.noticeCur,none=false;
+ if(!n||S.noticeOff||(S.noticeSeen&&S.noticeSeen[n.id])){none=true;n={id:"none",title_fa:"اطلاعیه‌ها",title_en:"Notices",text_fa:"اطلاعیهٔ تازه‌ای نیست. تازه‌ها و امکانات نو را ببینید.",text_en:"No new notices.",btn_fa:"📰 تازه‌ها",url:""}}
  if(S.ntHideId!==n.id&&S.ntHide){S.ntHide=false}
  if(S.ntHide){rm("ntFab");rm("ntPanel");if(!$("ntTab")){const t=document.createElement("button");t.id="ntTab";t.textContent="📢";t.setAttribute("aria-label","notice");t.onclick=()=>{S.ntHide=false;saveS();sync()};document.body.appendChild(t)}pos($("ntTab"));return}
  rm("ntTab");
- if(!$("ntFab")){const f=document.createElement("button");f.id="ntFab";f.setAttribute("aria-label","notice");f.innerHTML="📢<i></i>";
+ if(!$("ntFab")){const f=document.createElement("button");f.id="ntFab";f.setAttribute("aria-label","notice");f.innerHTML="📢"+(none?"":"<i></i>");
   f.onclick=()=>{S.ntOpen=!S.ntOpen;saveS();sync()};
   f.onclick=null;let sx=0,sy=0,mv=false;
   f.addEventListener("touchstart",e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY;mv=false},{passive:true});
@@ -9988,18 +9989,18 @@ function sync(){
   f.onclick=()=>{if(f.dataset.mv)return;S.ntOpen=!S.ntOpen;saveS();sync()};
   f.addEventListener("mousedown",()=>{});
   document.body.appendChild(f)}
- if($("ntFab"))pos($("ntFab"));
+ {const fb=$("ntFab");if(fb){if(!!fb.querySelector("i")===none)fb.innerHTML="📢"+(none?"":"<i></i>");pos(fb)}}
  const old=$("ntPanel");
  if(!S.ntOpen){if(old)old.remove();return}
  if(old&&old.dataset.id===n.id)return;if(old)old.remove();
  const p=document.createElement("div");p.id="ntPanel";p.dataset.id=n.id;
  const img=n.img&&/^https:\/\//.test(n.img)?`<img src="${esc(n.img)}" alt="" style="width:100%;display:block;max-height:180px;object-fit:cover">`:"";
- p.innerHTML=`${img}<div style="padding:12px"><b style="font-size:15px">${esc(tx(n.title_fa||"",n.title_en||n.title_fa||""))}</b><div class="muted" style="font-size:13px;margin:5px 0 8px;line-height:1.8">${esc(tx(n.text_fa||"",n.text_en||n.text_fa||""))}</div><div class="row" style="gap:6px;flex-wrap:wrap">${n.url?`<button class="btn sm" id="ntG">${esc(tx(n.btn_fa||"مشاهده","Open"))}</button>`:""}<button class="btn sm alt" id="ntC">▾ ${esc(tx("بستن","Close"))}</button><button class="btn sm alt" id="ntH">🙈 ${esc(tx("مخفی کردن دکمه","Hide button"))}</button><button class="btn sm alt" id="ntX">⛔ ${esc(tx("دیگر نشان نده","Don't show again"))}</button></div></div>`;
+ p.innerHTML=`${img}<div style="padding:12px"><b style="font-size:15px">${esc(tx(n.title_fa||"",n.title_en||n.title_fa||""))}</b><div class="muted" style="font-size:13px;margin:5px 0 8px;line-height:1.8">${esc(tx(n.text_fa||"",n.text_en||n.text_fa||""))}</div><div class="row" style="gap:6px;flex-wrap:wrap">${n.url||none?`<button class="btn sm" id="ntG">${esc(tx(n.btn_fa||"مشاهده","Open"))}</button>`:""}<button class="btn sm alt" id="ntC">▾ ${esc(tx("بستن","Close"))}</button><button class="btn sm alt" id="ntH">🙈 ${esc(tx("مخفی کردن دکمه","Hide button"))}</button>${none?"":`<button class="btn sm alt" id="ntX">⛔ ${esc(tx("دیگر نشان نده","Don't show again"))}</button>`}</div></div>`;
  document.body.appendChild(p);
- if($("ntG"))$("ntG").onclick=()=>openUrl(n.url);
+ if($("ntG"))$("ntG").onclick=()=>{if(none){S.ntOpen=false;saveS();sync();try{go("news")}catch(e){}}else openUrl(n.url)};
  $("ntC").onclick=()=>{S.ntOpen=false;saveS();sync()};
  $("ntH").onclick=()=>{S.ntHide=true;S.ntHideId=n.id;S.ntOpen=false;saveS();sync()};
- $("ntX").onclick=()=>{S.noticeSeen=S.noticeSeen||{};S.noticeSeen[n.id]=1;S.noticeCur=null;S.ntOpen=false;saveS();try{AppBridge.clearNotice()}catch(e){}sync()};
+ if($("ntX"))$("ntX").onclick=()=>{S.noticeSeen=S.noticeSeen||{};S.noticeSeen[n.id]=1;S.noticeCur=null;S.ntOpen=false;saveS();try{AppBridge.clearNotice()}catch(e){}sync()};
 }
 setInterval(sync,1500);setTimeout(sync,2500);
 })();
@@ -10053,6 +10054,348 @@ const ot=timesFor;
 timesFor=function(dt){const r=ot.apply(this,arguments),a=(typeof S!=="undefined"&&S.padj)||[];return r.map((m,i)=>m+(+a[i]||0))};
 })();
 /*V96_END*/
+/*V97_BEGIN*/
+(function(){
+if(typeof genQuiz!=="function"||typeof vFun!=="function")return;
+const RAW=[
+["هجرت پیامبر ﷺ از مکه به مدینه در چه سال میلادی بود؟","In which CE year did the Prophet ﷺ migrate to Madinah?","۶۲۲|622","۶۱۰|610","۶۳۲|632","۶۳۰|630"],
+["نخستین جنگ بزرگ مسلمانان با مشرکان کدام است؟","Which was the first major battle of the Muslims?","بدر|Badr","احد|Uhud","خندق|Trench","حنین|Hunayn"],
+["غزوهٔ احد در چه سال هجری رخ داد؟","In which Hijri year was Uhud?","۳|3","۲|2","۵|5","۸|8"],
+["فتح مکه در چه سال هجری بود؟","In which Hijri year was the conquest of Makkah?","۸|8","۶|6","۱۰|10","۴|4"],
+["حجة الوداع در چه سال هجری انجام شد؟","In which Hijri year was the Farewell Hajj?","۱۰|10","۹|9","۸|8","۱۱|11"],
+["نخستین مسجدی که پیامبر ﷺ در مدینه بنا کرد کدام است؟","Which was the first mosque built by the Prophet ﷺ near Madinah?","قبا|Quba","نبوی|Nabawi","اقصی|Al-Aqsa","قبلتین|Qiblatayn"],
+["نخستین مؤذن اسلام که بود؟","Who was the first muezzin of Islam?","بلال حبشی|Bilal al-Habashi","ابوذر|Abu Dharr","سلمان فارسی|Salman al-Farisi","عمار|Ammar"],
+["نخستین خلیفهٔ راشدین کیست؟","Who was the first Rightly-Guided Caliph?","ابوبکر صدیق|Abu Bakr","عمر|Umar","عثمان|Uthman","علی|Ali"],
+["خلیفهٔ دوم کیست؟","Who was the second caliph?","عمر بن خطاب|Umar ibn al-Khattab","عثمان|Uthman","ابوبکر|Abu Bakr","علی|Ali"],
+["تکثیر و ارسال مصحف‌های یکسان به شهرها در زمان کدام خلیفه بود؟","Under which caliph were standard copies of the Mushaf sent to the cities?","عثمان|Uthman","ابوبکر|Abu Bakr","عمر|Umar","علی|Ali"],
+["خلیفهٔ چهارم کیست؟","Who was the fourth caliph?","علی بن ابی‌طالب|Ali ibn Abi Talib","عثمان|Uthman","عمر|Umar","حسن|Hasan"],
+["قسطنطنیه در چه سالی به دست سلطان محمد فاتح فتح شد؟","In which year did Sultan Mehmed II conquer Constantinople?","۱۴۵۳ م|1453","۱۲۵۳ م|1253","۱۵۵۳ م|1553","۱۳۵۳ م|1353"],
+["صلاح‌الدین ایوبی در کدام نبرد صلیبیان را شکست داد و راه فتح بیت‌المقدس را گشود؟","In which battle did Saladin defeat the Crusaders?","حطین|Hattin","عین جالوت|Ain Jalut","قادسیه|Qadisiyyah","یرموک|Yarmouk"],
+["فرماندهٔ فتح اندلس چه کسی بود؟","Who led the conquest of Andalus?","طارق بن زیاد|Tariq ibn Ziyad","خالد بن ولید|Khalid ibn al-Walid","موسی بن نصیر|Musa ibn Nusayr","عقبه بن نافع|Uqba ibn Nafi"],
+["پایتخت خلافت عباسی کجا بود؟","Where was the Abbasid capital?","بغداد|Baghdad","دمشق|Damascus","قاهره|Cairo","قرطبه|Cordoba"],
+["پایتخت خلافت اموی کجا بود؟","Where was the Umayyad capital?","دمشق|Damascus","بغداد|Baghdad","مدینه|Madinah","کوفه|Kufa"],
+["کتاب «القانون فی الطب» نوشتهٔ کیست؟","Who wrote «Al-Qanun fi al-Tibb»?","ابن‌سینا|Ibn Sina","رازی|Al-Razi","فارابی|Al-Farabi","ابن‌رشد|Ibn Rushd"],
+["واژهٔ «الجبر» از نام کتاب کدام دانشمند مسلمان آمده است؟","Algebra comes from the book of which Muslim scholar?","خوارزمی|Al-Khwarizmi","بیرونی|Al-Biruni","ابن هیثم|Ibn al-Haytham","خیام|Khayyam"],
+["مؤلف «الجامع الصحیح» معروف به صحیح بخاری کیست؟","Who compiled Sahih al-Bukhari?","محمد بن اسماعیل بخاری|Muhammad ibn Ismail al-Bukhari","مسلم نیشابوری|Muslim an-Naysaburi","ترمذی|At-Tirmidhi","ابوداود|Abu Dawud"],
+["نام اصلی امام ابوحنیفه چیست؟","What was Imam Abu Hanifa's real name?","نعمان بن ثابت|Numan ibn Thabit","احمد بن حنبل|Ahmad ibn Hanbal","مالک بن انس|Malik ibn Anas","محمد بن ادریس|Muhammad ibn Idris"],
+["کتاب «الموطأ» از کدام امام است؟","Which imam wrote «Al-Muwatta»?","امام مالک|Imam Malik","امام شافعی|Imam Shafi'i","امام ابوحنیفه|Imam Abu Hanifa","امام احمد|Imam Ahmad"],
+["کتاب «المسند» از کدام امام است؟","Which imam compiled «Al-Musnad»?","احمد بن حنبل|Ahmad ibn Hanbal","مالک|Malik","شافعی|Shafi'i","ابوحنیفه|Abu Hanifa"],
+["ارکان اسلام چندتاست؟","How many pillars does Islam have?","۵|5","۴|4","۶|6","۷|7"],
+["ارکان ایمان چندتاست؟","How many articles of faith are there?","۶|6","۵|5","۴|4","۷|7"],
+["نخستین وحی در کدام غار نازل شد؟","In which cave was the first revelation?","حرا|Hira","ثور|Thawr","کهف|Kahf","اُحد|Uhud"],
+["غار حرا در کدام کوه است؟","On which mountain is the cave of Hira?","جبل النور|Jabal an-Nur","احد|Uhud","ثور|Thawr","عرفات|Arafat"],
+["نخستین همسر پیامبر ﷺ کیست؟","Who was the first wife of the Prophet ﷺ?","خدیجه|Khadijah","عایشه|Aisha","حفصه|Hafsa","سوده|Sawda"],
+["نخستین شهید زن در اسلام کیست؟","Who was the first female martyr in Islam?","سمیه|Sumayyah","خدیجه|Khadijah","فاطمه|Fatimah","اسماء|Asma"],
+["اسراء از مسجدالحرام به کدام مسجد بود؟","The Night Journey went from Al-Masjid al-Haram to which mosque?","مسجد الاقصی|Al-Aqsa","قبا|Quba","نبوی|Nabawi","قبلتین|Qiblatayn"],
+["شمار پیامبران اولوالعزم چندتاست؟","How many are the Ulul-Azm prophets?","۵|5","۳|3","۷|7","۱۰|10"],
+["کدام پیامبر در شکم ماهی بود؟","Which prophet was in the belly of the fish?","یونس|Yunus","ایوب|Ayyub","یوسف|Yusuf","هود|Hud"],
+["بزرگ‌ترین آیهٔ قرآن در کدام سوره است؟","In which surah is the longest verse?","بقره|Al-Baqarah","آل‌عمران|Al Imran","نساء|An-Nisa","مائده|Al-Ma'idah"],
+["آیة الکرسی در کدام سوره است؟","In which surah is Ayat al-Kursi?","بقره|Al-Baqarah","آل‌عمران|Al Imran","نساء|An-Nisa","یس|Ya-Sin"],
+["کدام سوره با «بسم الله» آغاز نمی‌شود؟","Which surah does not begin with Bismillah?","توبه|At-Tawbah","انفال|Al-Anfal","یونس|Yunus","هود|Hud"],
+["کدام سوره دو بار «بسم الله» دارد (یکی در آیهٔ ۳۰)؟","Which surah contains Bismillah within a verse (verse 30)?","نمل|An-Naml","نحل|An-Nahl","نور|An-Nur","نوح|Nuh"],
+["روزهٔ ماه رمضان در چه سال هجری واجب شد؟","In which Hijri year was Ramadan fasting made obligatory?","۲|2","۱|1","۳|3","۶|6"],
+["نصاب زکات پول و دارایی (ربع عشر) چند درصد است؟","What percentage is the zakat rate on wealth?","۲٫۵٪|2.5%","۵٪|5%","۱۰٪|10%","۲۰٪|20%"],
+["شب قدر در قرآن در کدام سوره آمده است؟","Which surah is about Laylat al-Qadr?","قدر|Al-Qadr","دخان|Ad-Dukhan","بقره|Al-Baqarah","علق|Al-Alaq"],
+["در غزوهٔ احزاب به پیشنهاد چه کسی خندق کنده شد؟","Whose suggestion was the trench at the Battle of the Trench?","سلمان فارسی|Salman al-Farisi","ابوبکر|Abu Bakr","عمر|Umar","خالد|Khalid"],
+["صلح حدیبیه در چه سال هجری بود؟","In which Hijri year was the Treaty of Hudaybiyyah?","۶|6","۴|4","۸|8","۲|2"],
+["کوتاه‌ترین سورهٔ قرآن کدام است؟","Which is the shortest surah?","کوثر|Al-Kawthar","اخلاص|Al-Ikhlas","عصر|Al-Asr","ناس|An-Nas"],
+["کدام سوره نام یک جانور است؟","Which surah is named after an animal?","عنکبوت|Al-Ankabut","طه|Ta-Ha","یس|Ya-Sin","ص|Sad"],
+["قبلهٔ نخست مسلمانان کجا بود؟","What was the first qiblah of the Muslims?","بیت‌المقدس|Jerusalem","مکه|Makkah","مدینه|Madinah","طور|Mount Tur"],
+["قبله در چه سال هجری به سوی کعبه تغییر یافت؟","In which Hijri year was the qiblah changed to the Kaaba?","۲|2","۱|1","۴|4","۶|6"],
+["نهمین ماه قمری کدام است؟","Which is the 9th lunar month?","رمضان|Ramadan","شعبان|Sha'ban","شوال|Shawwal","رجب|Rajab"],
+["روز عرفه چندم ذی‌الحجه است؟","Which day of Dhul-Hijjah is Arafah?","۹|9","۸|8","۱۰|10","۱۲|12"],
+["عید قربان چندم ذی‌الحجه است؟","Which day of Dhul-Hijjah is Eid al-Adha?","۱۰|10","۹|9","۱۱|11","۸|8"],
+["پایتخت سلطان محمود غزنوی کجا بود؟","Where was Sultan Mahmud's capital?","غزنه|Ghazni","هرات|Herat","کابل|Kabul","بلخ|Balkh"],
+["بنیان‌گذار دولت درانی افغانستان کیست؟","Who founded the Durrani state of Afghanistan?","احمدشاه ابدالی|Ahmad Shah Abdali","میرویس هوتک|Mirwais Hotak","امیر دوست‌محمد|Dost Mohammad","نادرشاه|Nadir Shah"],
+["میرویس خان هوتک در کدام شهر قیام کرد؟","In which city did Mirwais Hotak rise?","قندهار|Kandahar","هرات|Herat","کابل|Kabul","غزنی|Ghazni"],
+["مولانا جلال‌الدین رومی در کدام شهر زاده شد؟","In which city was Rumi born?","بلخ|Balkh","قونیه|Konya","نیشابور|Nishapur","بخارا|Bukhara"],
+["تعداد رکعات نماز وتر در مذهب حنفی چندتاست؟","How many rak'ahs is Witr in the Hanafi school?","۳|3","۱|1","۵|5","۷|7"],
+["نماز جمعه در وقت کدام نماز خوانده می‌شود؟","In whose time is Jumu'ah prayed?","ظهر|Dhuhr","عصر|Asr","مغرب|Maghrib","صبح|Fajr"],
+["نماز عید چند رکعت است؟","How many rak'ahs is the Eid prayer?","۲|2","۳|3","۴|4","۱|1"],
+["شمار رکعات فرض نماز صبح چندتاست؟","How many fard rak'ahs is Fajr?","۲|2","۳|3","۴|4","۱|1"],
+["نخستین آیه‌های نازل‌شده از کدام سوره‌اند؟","The first revealed verses are from which surah?","علق|Al-Alaq","مدثر|Al-Muddaththir","مزمل|Al-Muzzammil","فاتحه|Al-Fatihah"],
+["پیامبر ﷺ در چه شهری متولد شد؟","In which city was the Prophet ﷺ born?","مکه|Makkah","مدینه|Madinah","طائف|Ta'if","یثرب|Yathrib"],
+["پیامبر ﷺ در چه سنی وفات یافت؟","At what age did the Prophet ﷺ pass away?","۶۳|63","۶۰|60","۶۵|65","۷۰|70"],
+["مسجد الحرام در کدام شهر است؟","In which city is Al-Masjid al-Haram?","مکه|Makkah","مدینه|Madinah","قدس|Jerusalem","جده|Jeddah"],
+["وقوف در عرفه در چه تاریخی انجام می‌شود؟","The standing at Arafah takes place on which date?","۹ ذی‌الحجه|9 Dhul-Hijjah","۱۰ ذی‌الحجه|10 Dhul-Hijjah","۸ ذی‌الحجه|8 Dhul-Hijjah","۱۲ ذی‌الحجه|12 Dhul-Hijjah"]
+];
+function addPack(g){if(g.__x)return g;g.__x=1;
+ RAW.forEach(r=>{const o=r.slice(2).map(x=>x.split("|"));const s=o.map((x,i)=>[x,i]).sort(()=>Math.random()-.5);
+  g.push([r[0],r[1],s.map(a=>a[0][0]),s.map(a=>a[0][1]),s.findIndex(a=>a[1]===0),"x"])});
+ return g}
+const _g=genQuiz;genQuiz=function(){return addPack(_g.apply(this,arguments))};
+/* آمار پاسخ‌ها */
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-o]");if(!b||typeof qz==="undefined"||!qz||qz.ans!=null)return;
+ try{const q=genQuiz()[qz.idx[qz.pos]];const ok=+b.dataset.o===q[4];const st=S.qx=S.qx||{n:0,ok:0,best:0,days:{},streak:0,last:""};st.n++;if(ok)st.ok++;
+  const d=new Date().toISOString().slice(0,10);st.days[d]=(st.days[d]||0)+1;
+  if(st.last!==d){const y=new Date(Date.now()-864e5).toISOString().slice(0,10);st.streak=st.last===y?st.streak+1:1;st.last=d}
+  const cs=S.qxc=ok?(S.qxc||0)+1:0;st.best=Math.max(st.best||0,cs);saveS()}catch(_){}},true);
+const BAD=[[10,"🥉",["برنزی","Bronze"],"n"],[50,"🥈",["نقره‌ای","Silver"],"n"],[200,"🥇",["طلایی","Gold"],"n"],[1000,"💎",["الماس","Diamond"],"n"]];
+function prog(){
+ const st=S.qx||{n:0,ok:0,best:0,days:{},streak:0},d=new Date().toISOString().slice(0,10),today=st.days[d]||0,acc=st.n?Math.round(st.ok*100/st.n):0;
+ let i={lv:1,ic:"⭐",name:"",x:0};try{i=xpInfo()}catch(e){}
+ const goal=10,pct=Math.min(100,today*100/goal);
+ const bd=BAD.map(([n,ic,nm])=>`<div style="text-align:center;opacity:${st.n>=n?1:.3};min-width:70px"><div style="font-size:28px">${ic}</div><small>${esc(tx(nm[0],nm[1]))}</small><br><small class="muted">${N(n)}</small></div>`).join("");
+ const ex=[[st.streak>=3,"🔥",tx("۳ روز پیاپی","3-day streak")],[st.streak>=7,"🏅",tx("۷ روز پیاپی","7-day streak")],[acc>=80&&st.n>=30,"🎯",tx("دقت ۸۰٪","80% accuracy")],[st.best>=10,"⚡",tx("۱۰ پاسخ درست پشت‌سرهم","10 correct in a row")]]
+  .map(([o,ic,t2])=>`<div style="text-align:center;opacity:${o?1:.3};min-width:70px"><div style="font-size:28px">${ic}</div><small>${esc(t2)}</small></div>`).join("");
+ return `<div style="display:flex;flex-direction:column;gap:10px">
+ <div class="zk"><b>${i.ic||"⭐"} ${esc(tx("سطح","Level"))} ${N(i.lv)} · ${N(S.xp||0)} XP</b></div>
+ <div class="zk"><b>🎯 ${esc(tx("هدف امروز","Today's goal"))}: ${N(today)} / ${N(goal)}</b><div style="height:10px;background:var(--surface2);border-radius:6px;margin-top:6px;overflow:hidden"><div style="height:100%;width:${pct}%;background:var(--turq,#0d7a52)"></div></div></div>
+ <div class="zk" style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px;text-align:center"><div><b style="font-size:22px">${N(st.n)}</b><br><small class="muted">${esc(tx("پاسخ داده‌شده","Answered"))}</small></div><div><b style="font-size:22px">${N(acc)}٪</b><br><small class="muted">${esc(tx("دقت","Accuracy"))}</small></div><div><b style="font-size:22px">${N(st.streak||0)}</b><br><small class="muted">${esc(tx("روز پیاپی","Day streak"))}</small></div><div><b style="font-size:22px">${N(st.best||0)}</b><br><small class="muted">${esc(tx("بهترین پشت‌سرهم","Best run"))}</small></div></div>
+ <div class="zk"><b>🏆 ${esc(tx("مدال‌ها","Badges"))}</b><div class="row" style="gap:8px;flex-wrap:wrap;justify-content:space-around;margin-top:8px">${bd}${ex}</div></div>
+ <div class="zk muted" style="font-size:12px">${esc(tx("بانک سؤال: ","Question bank: "))}${N(genQuiz().length)} ${esc(tx("سؤال قرآنی، اسماء‌الحسنی، تاریخ و سیرت و فقه","questions"))}</div>
+ <button class="btn sm alt" id="qstReset">↺ ${esc(tx("بازنشانی آمار","Reset stats"))}</button></div>`}
+const _f=vFun;
+vFun=function(v){_f.apply(this,arguments);
+ try{const ch=v.querySelector(".chips");if(ch&&!ch.querySelector('[data-f="prog"]')){const b=document.createElement("button");b.className="chip";b.dataset.f="prog";b.setAttribute("aria-pressed",String(fTab==="prog"));b.textContent="🏆 "+tx("پیشرفت","Progress");b.onclick=()=>{fTab="prog";renderView()};ch.appendChild(b);
+  if(fTab==="prog"){ch.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));const c=v.querySelector("section.card");[...c.children].forEach(x=>{if(x!==ch&&!x.classList.contains("evlist"))x.remove()});const w=document.createElement("div");w.innerHTML=prog();c.appendChild(w.firstChild);const r=$("qstReset");if(r)r.onclick=()=>{if(confirm(tx("آمار پاک شود؟","Reset stats?"))){S.qx=null;saveS();renderView()}}}}}catch(e){console.log("V97",e)}};
+})();
+/*V97_END*/
+/*V98_BEGIN*/
+(function(){
+const $=id=>document.getElementById(id);
+/* ===== کارها: فهرست همه ===== */
+if(typeof vTasks==="function"&&typeof TASKS!=="undefined"){
+const ot=vTasks;let flt="all",q="",open=false;
+function rows(){
+ const all=[];Object.keys(TASKS).forEach(k=>TASKS[k].forEach((x,j)=>all.push({k,x,ref:k+"|"+j,rep:false})));
+ (typeof REPS!=="undefined"?REPS:[]).forEach(r=>all.push({k:r.st||"",x:r,ref:"r|"+r.id,rep:true}));
+ return all.filter(o=>(flt==="all"||(o.x.k||"t")===flt)&&(!q||(o.x.s||"").includes(q))).sort((a,b)=>String(a.k).localeCompare(String(b.k)));
+}
+function card(again){
+ const kn=TKN(),list=rows(),tot=list.length;
+ const c=document.createElement("div");c.className="card";c.id="tAll";c.style.margin="0 0 12px";
+ const chips=[["all",tx("همه","All")]].concat(TKIND.slice(0,6).map(([k,ic])=>[k,ic+" "+kn[k]]));
+ c.innerHTML=`<div class="row" style="justify-content:space-between;align-items:center"><b>🗂️ ${esc(tx("همهٔ کارها و یادداشت‌ها","All tasks & notes"))} <small class="muted">(${N(tot)})</small></b><button class="btn sm alt" id="tAllT">${open?"▲":"▼"}</button></div>`+(open?`<input id="tAllQ" placeholder="🔍 ${esc(tx("جستجو در یادداشت‌ها","Search"))}" value="${esc(q)}" style="width:100%;margin:8px 0;box-sizing:border-box"><div class="chips" style="margin-bottom:8px">${chips.map(([k,n])=>`<button class="chip" data-tf="${k}" aria-pressed="${flt===k}">${esc(n)}</button>`).join("")}</div>`+
+  (list.length?`<ul class="tasks">${list.slice(0,300).map(o=>{const d=o.k&&o.k.includes("-")?(()=>{try{const [y,m,dd]=o.k.split("-").map(Number);return dateLine(S.calBase,dayUTC(y,m,dd))}catch(e){return o.k}})():"";return `<div class="muted" style="font-size:11px;margin-top:6px">${o.rep?"🔁 ":"📅 "}${esc(d)}</div>`+itemRow({x:o.x,ref:o.ref,rep:o.rep})}).join("")}</ul>`:`<p class="muted">${esc(tx("موردی نیست","Nothing"))}</p>`)+`<button class="btn sm alt" id="tAllN" style="margin-top:8px">📝 ${esc(tx("دفتر یادداشت‌های متنی","Notes book"))}</button>`:"");
+ c.querySelector("#tAllT").onclick=()=>{open=!open;again()};
+ if(open){const qi=c.querySelector("#tAllQ");qi.oninput=()=>{q=qi.value;const p=qi.selectionStart;again(true);const n=$("tAllQ");if(n){n.focus();n.setSelectionRange(p,p)}};
+  c.querySelectorAll("[data-tf]").forEach(b=>b.onclick=()=>{flt=b.dataset.tf;again()});
+  c.querySelectorAll("[data-di]").forEach(b=>b.onclick=()=>{delItem(b.dataset.di);again()});
+  c.querySelectorAll("[data-ei]").forEach(b=>b.onclick=()=>window.__openEdit&&window.__openEdit(b.dataset.ei,again));
+  c.querySelectorAll("[data-ti]").forEach(b=>b.onclick=()=>{});
+  const nb=c.querySelector("#tAllN");if(nb)nb.onclick=()=>go("t_notes")}
+ return c}
+vTasks=function(v){ot.apply(this,arguments);
+ const again=()=>{const y=window.scrollY;renderView();setTimeout(()=>window.scrollTo(0,y),30)};
+ const c=card(again);const first=v.querySelector(".card,section")||v.firstChild;v.insertBefore(c,first)};
+}
+/* ===== رمضان: ابزارهای کاربردی ===== */
+if(typeof vRamadan==="function"){
+const orm=vRamadan;
+function ry(){try{const h=hijri(dayUTC(...ymd(localNow(loc()))));return h[1]>9?h[0]+1:h[0]}catch(e){return 1448}}
+function st(){S.rmx=S.rmx||{};const y=ry();S.rmx[y]=S.rmx[y]||{f:[],w:{},tr:{},j:{}};return S.rmx[y]}
+function hijriDay(){try{const h=hijri(dayUTC(...ymd(localNow(loc()))));return h[1]===9?h[2]:0}catch(e){return 0}}
+let iv=null;
+vRamadan=function(v){orm.apply(this,arguments);
+ const D=st(),hd=hijriDay(),tk=String(hd||0);
+ const c=document.createElement("div");c.className="card";c.id="rmTools";c.style.margin="12px 0";
+ const FS=[["",""],["✅",tx("روزه","Fasted")],["🟠",tx("قضا","Missed")],["🤒",tx("عذر","Excused")]];
+ const cnt=s=>D.f.filter(x=>x===s).length;
+ const water=+D.w[tk]||0,tr=+D.tr[tk]||0;
+ c.innerHTML=`<h3 style="margin:0 0 8px">🧰 ${esc(tx("ابزارهای کاربردی رمضان","Ramadan toolkit"))}</h3>
+ <div class="zk" style="text-align:center"><div class="muted" style="font-size:12px">${esc(tx("زمان باقی‌مانده تا","Time left until"))} <b id="rmNxN"></b></div><div id="rmNxT" style="font-size:30px;font-weight:700;letter-spacing:1px">--:--:--</div><small class="muted" id="rmNxS"></small></div>
+ <details class="zk" open><summary><b>📅 ${esc(tx("جدول روزه‌های من","My fasting tracker"))}</b> <small class="muted">✅${N(cnt("✅"))} · 🟠${N(cnt("🟠"))} · 🤒${N(cnt("🤒"))}</small></summary>
+  <p class="muted" style="font-size:12px;margin:6px 0">${esc(tx("روی هر روز بزنید: روزه ← قضا ← عذر ← خالی","Tap a day to cycle: fasted → missed → excused → empty"))}</p>
+  <div id="rmGrid" style="display:grid;grid-template-columns:repeat(6,1fr);gap:6px">${Array.from({length:30},(_,i)=>{const s=D.f[i]||"";return `<button class="btn sm alt" data-fd="${i}" style="padding:6px 0;${hd===i+1?"outline:2px solid var(--turq,#0d7a52)":""}">${N(i+1)}<br>${s||"·"}</button>`}).join("")}</div>
+  <p class="muted" style="font-size:12px;margin:6px 0 0">${esc(tx("تعداد روزهای قضا: ","Qaza days: "))}<b>${N(cnt("🟠"))}</b> ${cnt("🟠")?"· "+esc(tx("بعد از رمضان قضا کنید.","make up after Ramadan.")):""}</p></details>
+ <details class="zk"><summary><b>💧 ${esc(tx("آب شب (۸ لیوان)","Night water (8 glasses)"))}</b> <small class="muted">${N(water)}/8</small></summary><div class="row" style="gap:6px;flex-wrap:wrap;margin-top:8px">${Array.from({length:8},(_,i)=>`<button class="btn sm ${i<water?"":"alt"}" data-wt="${i+1}">💧</button>`).join("")}<button class="btn sm alt" data-wt="0">↺</button></div></details>
+ <details class="zk"><summary><b>🕌 ${esc(tx("شمارندهٔ تراویح","Taraweeh counter"))}</b> <small class="muted">${N(tr)} ${esc(tx("رکعت","rak'ah"))}</small></summary><div class="row" style="gap:6px;margin-top:8px;align-items:center"><button class="btn" id="rmTr">+۲ ${esc(tx("رکعت","rak'ah"))}</button><button class="btn sm alt" id="rmTr0">↺</button><small class="muted">${esc(tx("هدف: ۸ یا ۲۰ رکعت","Goal: 8 or 20"))}</small></div></details>
+ <details class="zk"><summary><b>📓 ${esc(tx("دفتر رمضان من (امروز)","My Ramadan journal (today)"))}</b></summary><textarea id="rmJ" rows="4" style="width:100%;box-sizing:border-box;font:inherit;margin-top:8px" placeholder="${esc(tx("کارهای خوب، دعاها، اهداف…","Good deeds, duas, goals…"))}">${esc(D.j[tk]||"")}</textarea></details>
+ <details class="zk"><summary><b>🧮 ${esc(tx("محاسبهٔ فدیه","Fidya calculator"))}</b></summary><div class="row" style="gap:8px;margin-top:8px;flex-wrap:wrap"><label class="muted">${esc(tx("تعداد روز","Days"))} <input id="fdD" type="number" min="0" value="${cnt("🟠")}" style="width:70px"></label><label class="muted">${esc(tx("قیمت یک وعدهٔ غذا","Price per meal"))} <input id="fdP" type="number" min="0" value="${+S.fdP||0}" style="width:100px"></label></div><div style="margin-top:6px"><b id="fdR">0</b></div><small class="muted">${esc(tx("برای کسی که توان روزه ندارد؛ هر روز یک مسکین. مقدار را از عالم محلی بپرسید.","For those unable to fast: one poor person per day. Ask a local scholar."))}</small></details>`;
+ const jb=v.querySelector("#rmJump");(jb?jb.nextSibling:v.firstChild)?v.insertBefore(c,jb?jb.nextSibling:v.firstChild):v.appendChild(c);
+ c.querySelectorAll("[data-fd]").forEach(b=>b.onclick=()=>{const i=+b.dataset.fd,cur=D.f[i]||"",nx=FS[(FS.findIndex(a=>a[0]===cur)+1)%FS.length][0];D.f[i]=nx;saveS();const o=c.querySelector("details");const op=o.open;renderView();setTimeout(()=>{const d=$("rmTools").querySelector("details");if(d)d.open=true},50)});
+ c.querySelectorAll("[data-wt]").forEach(b=>b.onclick=()=>{D.w[tk]=+b.dataset.wt;saveS();renderView()});
+ $("rmTr").onclick=()=>{D.tr[tk]=Math.min(40,(+D.tr[tk]||0)+2);saveS();toast("🕌 "+N(D.tr[tk]));renderView()};
+ $("rmTr0").onclick=()=>{D.tr[tk]=0;saveS();renderView()};
+ $("rmJ").oninput=e=>{D.j[tk]=e.target.value;saveS()};
+ const fr=()=>{const d=+$("fdD").value||0,p=+$("fdP").value||0;S.fdP=p;saveS();$("fdR").textContent=N(d*p)+" "+tx("(مجموع)","(total)")};
+ $("fdD").oninput=fr;$("fdP").oninput=fr;fr();
+ if(iv)clearInterval(iv);
+ const tick=()=>{const e=$("rmNxT");if(!e){clearInterval(iv);iv=null;return}
+  try{const L0=loc(),now=localNow(L0),today=dayUTC(...ymd(now)),t=timesFor(today),nm=now.getUTCHours()*60+now.getUTCMinutes()+now.getUTCSeconds()/60;
+   let tg,nme;if(nm<t[0]){tg=t[0];nme=tx("اذان صبح (پایان سحر)","Fajr (end of suhoor)")}else if(nm<t[4]){tg=t[4];nme=tx("افطار (اذان شام)","Iftar (Maghrib)")}else{tg=timesFor(addDays(today,1))[0]+1440;nme=tx("سحر فردا","Tomorrow's suhoor end")}
+   const d=Math.max(0,Math.round((tg-nm)*60));const h=Math.floor(d/3600),m=Math.floor(d%3600/60),s=d%60;
+   $("rmNxN").textContent=nme;e.textContent=N(String(h).padStart(2,"0")+":"+String(m).padStart(2,"0")+":"+String(s).padStart(2,"0"));$("rmNxS").textContent=hd?tx("روز ","Day ")+N(hd)+tx(" رمضان",""):tx("رمضان هنوز آغاز نشده؛ این شمارنده اوقات امروز را نشان می‌دهد","Ramadan not started — showing today's times")}catch(_){}};
+ tick();iv=setInterval(tick,1000);
+};
+}
+})();
+/*V98_END*/
+/*V99_BEGIN*/
+(function(){
+const $=id=>document.getElementById(id);
+const reg=(id,ic,fa,en,fn)=>{TLBL[id]=tx(fa,en);if(!TOOLS.find(t=>t[0]===id))TOOLS.unshift([id,ic,id]);window["v_"+id]=fn};
+/* ---- مبدل واحد ---- */
+const U={
+ w:[tx("وزن","Weight"),[["g",tx("گرم","gram"),1],["kg",tx("کیلوگرم","kg"),1000],["mi",tx("مثقال","mithqal"),4.608],["to",tx("تولهٔ طلا","tola"),11.6638],["oz",tx("اونس","ounce"),28.3495],["lb",tx("پوند","pound"),453.592],["t",tx("تُن","ton"),1e6]]],
+ l:[tx("طول","Length"),[["mm",tx("میلی‌متر","mm"),.001],["cm",tx("سانتی‌متر","cm"),.01],["m",tx("متر","m"),1],["km",tx("کیلومتر","km"),1000],["in",tx("اینچ","inch"),.0254],["ft",tx("فوت","foot"),.3048],["yd",tx("یارد","yard"),.9144],["mi",tx("مایل","mile"),1609.344]]],
+ a:[tx("مساحت","Area"),[["m2",tx("متر مربع","m²"),1],["ha",tx("هکتار","hectare"),1e4],["je",tx("جریب افغانی (۲۰۰۰ م²)","Afghan jerib"),2000],["km2",tx("کیلومتر مربع","km²"),1e6],["ac",tx("ایکر","acre"),4046.856],["ft2",tx("فوت مربع","ft²"),.092903]]],
+ v:[tx("حجم","Volume"),[["ml",tx("میلی‌لیتر","ml"),.001],["l",tx("لیتر","litre"),1],["m3",tx("متر مکعب","m³"),1000],["ga",tx("گالن آمریکا","US gallon"),3.78541],["cu",tx("فنجان","cup"),.2365882]]],
+ t:[tx("دما","Temperature"),[["c","°C",0],["f","°F",0],["k","K",0]]]};
+let uc="w";
+reg("t_units","⚖️","مبدل واحد (وزن، طول، مساحت…)","Unit converter",function(v){
+ const [nm,list]=U[uc];
+ const opt=s=>list.map(a=>`<option value="${a[0]}" ${a[0]===s?"selected":""}>${esc(a[1])}</option>`).join("");
+ const body=`<div class="chips" style="margin-bottom:10px">${Object.keys(U).map(k=>`<button class="chip" data-uc="${k}" aria-pressed="${uc===k}">${esc(U[k][0])}</button>`).join("")}</div>
+ <input id="uV" type="number" inputmode="decimal" value="1" style="width:100%;box-sizing:border-box;font-size:20px;margin-bottom:8px">
+ <div class="row" style="gap:8px"><select id="uA" style="flex:1">${opt(list[0][0])}</select><span>⇄</span><select id="uB" style="flex:1">${opt(list[1][0])}</select></div>
+ <div class="zk" style="text-align:center;margin-top:12px"><div id="uR" style="font-size:26px;font-weight:700">—</div></div>
+ ${uc==="w"?`<p class="muted" style="font-size:12px">${esc(tx("مثقال = ۴٫۶۰۸ گرم؛ تولهٔ طلا = ۱۱٫۶۶۳۸ گرم.","Mithqal = 4.608 g; tola = 11.6638 g."))}</p>`:""}`;
+ sub(v,tx("مبدل واحد","Unit converter"),body);
+ const calc=()=>{const x=parseFloat($("uV").value),a=$("uA").value,b=$("uB").value;if(isNaN(x)){$("uR").textContent="—";return}
+  let r;if(uc==="t"){let c=a==="c"?x:a==="f"?(x-32)*5/9:x-273.15;r=b==="c"?c:b==="f"?c*9/5+32:c+273.15}
+  else{const fa=list.find(i=>i[0]===a)[2],fb=list.find(i=>i[0]===b)[2];r=x*fa/fb}
+  $("uR").textContent=N(String(+r.toPrecision(8)))+" "+list.find(i=>i[0]===b)[1]};
+ ["uV","uA","uB"].forEach(i=>$(i).oninput=$(i).onchange=calc);calc();
+ v.querySelectorAll("[data-uc]").forEach(b=>b.onclick=()=>{uc=b.dataset.uc;renderView()})});
+/* ---- زمان‌سنج ---- */
+let T={mode:"sw",run:false,t0:0,acc:0,left:0,end:0,iv:null};
+reg("t_timer","⏱️","زمان‌سنج و شمارندهٔ معکوس","Timer & stopwatch",function(v){
+ const fm=ms=>{ms=Math.max(0,ms);const s=Math.floor(ms/1000),h=Math.floor(s/3600),m=Math.floor(s%3600/60),c=Math.floor(ms%1000/10);return N(String(h).padStart(2,"0")+":"+String(m).padStart(2,"0")+":"+String(s%60).padStart(2,"0"))+(T.mode==="sw"?"."+N(String(c).padStart(2,"0")):"")};
+ const cur=()=>T.mode==="sw"?T.acc+(T.run?Date.now()-T.t0:0):(T.run?T.end-Date.now():T.left);
+ const body=`<div class="chips" style="margin-bottom:10px"><button class="chip" data-tm="sw" aria-pressed="${T.mode==="sw"}">⏱️ ${esc(tx("کرنومتر","Stopwatch"))}</button><button class="chip" data-tm="cd" aria-pressed="${T.mode==="cd"}">⏳ ${esc(tx("معکوس","Countdown"))}</button></div>
+ <div class="zk" style="text-align:center"><div id="tmD" style="font-size:40px;font-weight:700;direction:ltr">00:00:00</div></div>
+ ${T.mode==="cd"?`<div class="row" style="gap:6px;flex-wrap:wrap;margin:10px 0;justify-content:center">${[1,5,10,15,30,60].map(m=>`<button class="btn sm alt" data-pm="${m}">${N(m)} ${esc(tx("دقیقه","min"))}</button>`).join("")}</div>`:""}
+ <div class="row" style="gap:8px;justify-content:center;margin-top:10px"><button class="btn" id="tmG">${T.run?"⏸":"▶"}</button><button class="btn alt" id="tmR">↺</button></div>`;
+ sub(v,tx("زمان‌سنج","Timer"),body);
+ const upd=()=>{const e=$("tmD");if(!e){clearInterval(T.iv);return}const c=cur();e.textContent=fm(c);if(T.mode==="cd"&&T.run&&c<=0){T.run=false;T.left=0;clearInterval(T.iv);try{navigator.vibrate&&navigator.vibrate([400,200,400])}catch(_){}toast("⏳ "+tx("زمان تمام شد","Time is up"));renderView()}};
+ clearInterval(T.iv);T.iv=setInterval(upd,T.mode==="sw"?50:250);upd();
+ $("tmG").onclick=()=>{if(T.mode==="sw"){if(T.run){T.acc+=Date.now()-T.t0;T.run=false}else{T.t0=Date.now();T.run=true}}else{if(T.run){T.left=T.end-Date.now();T.run=false}else if(T.left>0){T.end=Date.now()+T.left;T.run=true}}renderView()};
+ $("tmR").onclick=()=>{T.run=false;T.acc=0;T.left=0;renderView()};
+ v.querySelectorAll("[data-tm]").forEach(b=>b.onclick=()=>{T={mode:b.dataset.tm,run:false,t0:0,acc:0,left:0,end:0,iv:T.iv};renderView()});
+ v.querySelectorAll("[data-pm]").forEach(b=>b.onclick=()=>{T.run=false;T.left=+b.dataset.pm*60000;renderView()})});
+/* ---- سن‌سنج ---- */
+reg("t_age","🎂","محاسبهٔ سن و روز تولد","Age calculator",function(v){
+ const body=`<label class="muted">${esc(tx("تاریخ تولد (میلادی)","Birth date (Gregorian)"))}</label><input id="agD" type="date" value="${esc(S.agBd||"")}" style="width:100%;box-sizing:border-box;margin:6px 0"><div id="agR"></div>`;
+ sub(v,tx("محاسبهٔ سن","Age calculator"),body);
+ const go2=()=>{const s=$("agD").value;S.agBd=s;saveS();const el=$("agR");if(!s){el.innerHTML="";return}
+  const b=new Date(s+"T00:00:00"),n=new Date();if(b>n){el.innerHTML=`<p class="muted">${esc(tx("تاریخ آینده است","Future date"))}</p>`;return}
+  let y=n.getFullYear()-b.getFullYear(),m=n.getMonth()-b.getMonth(),d=n.getDate()-b.getDate();
+  if(d<0){m--;d+=new Date(n.getFullYear(),n.getMonth(),0).getDate()}if(m<0){y--;m+=12}
+  const days=Math.floor((n-b)/864e5);let nb=new Date(n.getFullYear(),b.getMonth(),b.getDate());if(nb<new Date(n.getFullYear(),n.getMonth(),n.getDate()))nb=new Date(n.getFullYear()+1,b.getMonth(),b.getDate());
+  const left=Math.round((nb-new Date(n.getFullYear(),n.getMonth(),n.getDate()))/864e5),hy=days/354.36707;
+  el.innerHTML=`<div class="zk"><b style="font-size:22px">${N(y)} ${esc(tx("سال","y"))} ${N(m)} ${esc(tx("ماه","m"))} ${N(d)} ${esc(tx("روز","d"))}</b></div><div class="zk">${esc(tx("مجموع روزهای زندگی: ","Total days: "))}<b>${N(days)}</b></div><div class="zk">${esc(tx("سن قمری (هجری) تقریبی: ","Approx. lunar age: "))}<b>${N(hy.toFixed(1))}</b> ${esc(tx("سال","years"))}</div><div class="zk">🎂 ${esc(tx("تا تولد بعدی: ","Until next birthday: "))}<b>${N(left)}</b> ${esc(tx("روز","days"))}</div>`};
+ $("agD").oninput=$("agD").onchange=go2;go2()});
+/* ---- تب «همه» ---- */
+const NEWS=[
+ ["📢",["دکمهٔ شناور اطلاعیه‌ها (بازشو، قابل جابه‌جایی)","Floating notices button"],"home"],
+ ["🗂️",["فهرست همهٔ کارها و یادداشت‌ها با ویرایش","All tasks & notes list, editable"],"tasks"],
+ ["🧰",["ابزارهای کاربردی رمضان: جدول روزه، شمارندهٔ افطار، تراویح، فدیه","Ramadan toolkit"],"ramadan"],
+ ["🏆",["سرگرمی: ۶۰ سؤال تازه اسلامی و تاریخی + برگهٔ پیشرفت و مدال","Fun: new questions + progress & badges"],"fun"],
+ ["⏱️",["ابزارهای تازه: مبدل واحد، زمان‌سنج، محاسبهٔ سن","New tools: units, timer, age"],"t_units"],
+ ["📖",["قرآن خطی ۳۰ جزء با پخش صوت، ترجمه و تنظیمات","Lined Quran with audio & translation"],"t_mushafs"],
+ ["📒",["دفترچهٔ خویشاوندان: ویرایش، عکس، شماره و تولد","Relatives book"],"t_rahm"],
+ ["⏱️",["تنظیم دستی دقیقه برای هر وعدهٔ نماز","Manual prayer-time tuning"],"settings"],
+ ["📅",["با زدن تاریخ‌های بالای صفحه، همان تقویم باز می‌شود","Tap header dates to open each calendar"],"cal"],
+ ["📍",["جستجوی ولایت، ولسوالی و قریه در جستجوی همگانی","Place search in global search"],"home"]];
+const MAIN=[["home","🏠",["اوقات","Times"]],["cal","📅",["تقویم","Calendar"]],["qibla","🧭",["قبله","Qibla"]],["adhkar","📿",["تسبیح","Tasbih"]],["tasks","✅",["کارها","Tasks"]],["quran","📖",["قرآن","Quran"]],["ramadan","🌙",["رمضان","Ramadan"]],["fun","⭐",["سرگرمی","Fun"]],["tools","🧰",["ابزارها","Tools"]],["settings","⚙️",["تنظیمات","Settings"]],["about","👤",["دربارهٔ برنامه","About"]]];
+const GROUPS=[["📖",["قرآن و تلاوت","Quran"],["t_mushafs","t_juz30","t_tafsir","t_hifzp","t_hifz","t_qaida","t_qduas","t_salawat","t_nasheed"]],["🕌",["نماز، روزه و عبادت","Worship"],["t_fast","t_hajj","t_eid","t_qada","t_zakat","t_alarm"]],["⚖️",["فقه و احکام","Fiqh"],["t_fiqh","t_ahkam","t_women","t_hijab","t_arkan","t_qa"]],["📜",["حدیث و عقیده","Hadith"],["t_hadith","t_arbain","t_aqeedah","t_kalimas","t_qiyamah","t_fadail"]],["💎",["اخلاق و خانواده","Ethics"],["t_akhlaq","t_nikah","t_tawba","t_kabair","t_rahm","t_lokman","t_adab","t_names"]],["📚",["کتاب و شعر","Books"],["t_lib","t_poets","t_places"]],["🎓",["آموزش و زبان","Learning"],["t_edu","t_lang"]],["💌",["پیام و رسانه","Media"],["t_wish","t_voice","t_wall","t_comm","t_chat","t_live","news","t_fb","t_studio","t_rec"]],["📍",["مکان و مسیر","Places"],["t_mosque","t_nav","t_weather"]],["🧰",["ابزار روزمره","Daily tools"],["t_units","t_timer","t_age","t_calc","t_conv","t_notes","t_trans","t_search","t_evsearch"]],["🤖",["هوش مصنوعی","AI"],["t_assist","t_aifree","t_ai","t_site"]],["⚙️",["برنامه","App"],["t_admin","t_guide"]]];
+let aq="";
+window.vAll=function(v){
+ const used=new Set();
+ const lbl=id=>TLBL[id]||id;
+ const tool=id=>{const t=TOOLS.find(x=>x[0]===id);return t?t[1]:"🔹"};
+ const match=s=>!aq||String(s).toLowerCase().includes(aq.toLowerCase());
+ let grp=GROUPS.map(([ic,nm,ids])=>[ic,nm,ids.filter(i=>TOOLS.find(t=>t[0]===i)||i==="news")]);
+ grp.forEach(g=>g[2].forEach(i=>used.add(i)));
+ const rest=TOOLS.map(t=>t[0]).filter(i=>!used.has(i)&&!["settings","about"].includes(i));if(rest.length)grp.push(["🧩",["سایر","Other"],rest]);
+ const nw=NEWS.filter(n=>match(tx(n[1][0],n[1][1]))).map(n=>`<button class="zk" data-g="${n[2]}" style="display:flex;gap:10px;align-items:center;width:100%;text-align:inherit;border:1px solid var(--line)"><span style="font-size:22px">${n[0]}</span><span style="flex:1">${esc(tx(n[1][0],n[1][1]))}</span><small style="background:#e53935;color:#fff;border-radius:8px;padding:1px 6px">${esc(tx("نو","NEW"))}</small></button>`).join("");
+ const mn=MAIN.filter(m=>match(tx(m[2][0],m[2][1]))).map(m=>`<button class="btn alt" data-g="${m[0]}" style="display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 2px"><span style="font-size:22px">${m[1]}</span><small>${esc(tx(m[2][0],m[2][1]))}</small></button>`).join("");
+ const tl=grp.map(([ic,nm,ids])=>{const l=ids.filter(i=>match(lbl(i))||match(tx(nm[0],nm[1])));return l.length?`<details class="zk" ${aq?"open":""}><summary><b>${ic} ${esc(tx(nm[0],nm[1]))}</b> <small class="muted">${N(l.length)}</small></summary><div style="display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-top:8px">${l.map(i=>`<button class="btn sm alt" data-g="${i}" style="text-align:start;display:flex;gap:6px;align-items:center"><span>${i==="news"?"📰":tool(i)}</span><span style="flex:1;font-size:12px">${esc(lbl(i))}</span></button>`).join("")}</div></details>`:""}).join("");
+ v.innerHTML=`<section class="card"><h2 style="margin:0 0 8px">🧭 ${esc(tx("همهٔ بخش‌ها و تازه‌ها","All sections & what's new"))}</h2>
+ <input id="alQ" placeholder="🔍 ${esc(tx("جستجو در همهٔ بخش‌ها…","Search all sections…"))}" value="${esc(aq)}" style="width:100%;box-sizing:border-box;margin-bottom:10px">
+ ${nw?`<h3 style="margin:8px 0">🆕 ${esc(tx("بروزترین‌ها و امکانات نو","Latest & new features"))}</h3><div style="display:flex;flex-direction:column;gap:6px">${nw}</div>`:""}
+ ${mn?`<h3 style="margin:14px 0 8px">🏠 ${esc(tx("بخش‌های اصلی","Main sections"))}</h3><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px">${mn}</div>`:""}
+ ${tl?`<h3 style="margin:14px 0 8px">🧰 ${esc(tx("همهٔ ابزارها و مطالب","All tools & content"))}</h3>${tl}`:""}</section>`;
+ const q=$("alQ");q.oninput=()=>{aq=q.value;const p=q.selectionStart;vAll_r();const n=$("alQ");if(n){n.focus();n.setSelectionRange(p,p)}};
+ v.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>go(b.dataset.g));
+ function vAll_r(){window.vAll(v)}
+};
+if(!TABS.find(t=>t[0]==="all")){const i=TABS.findIndex(t=>t[0]==="tools");TABS.splice(i<0?TABS.length:i,0,["all",'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>'])}
+const G_="#f6c85f",Gd="#b98a1c",E="#0d7a52";
+const ICO=`<svg class="dic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="${E}" stroke="${G_}" stroke-width="1.4"/><path d="M12 5l1.7 4.3 4.6.4-3.5 3 1.1 4.5L12 14.700 8.100 17.200l1.100-4.500-3.500-3 4.600-.4z" fill="${G_}"/></svg>`;
+const ort=renderTabs;renderTabs=function(){ort.apply(this,arguments);const b=document.querySelector('#tabs [data-tab="all"]');if(b){const s=b.querySelector("svg");if(s)s.outerHTML=ICO;const sp=b.querySelector("span");if(sp)sp.textContent=tx("همه","All")}};
+window.__vAllTab=1;
+})();
+/*V99_END*/
+/*V100_BEGIN*/
+(function(){
+if(typeof vQuran!=="function"||typeof vFun!=="function")return;
+const $=id=>document.getElementById(id);
+/* سرگرمی: حذف دو برگه */
+const of=vFun;
+vFun=function(v){if(fTab==="names"||fTab==="ayah"){if(!window.__qMoving)fTab="quiz"}
+ of.apply(this,arguments);
+ if(!window.__qMoving)v.querySelectorAll('[data-f="names"],[data-f="ayah"]').forEach(b=>b.remove())};
+/* قرآن: دو بخش تازه */
+const oq=vQuran;
+vQuran=function(v){oq.apply(this,arguments);
+ const sub=S.qSub||"";
+ const bar=document.createElement("div");bar.className="chips";bar.style.cssText="margin:0 0 10px;display:flex;gap:6px;flex-wrap:wrap";
+ bar.innerHTML=[["names","📿 "+tx("اسماء الحسنی","Names of Allah")],["ayah","🌟 "+tx("آیهٔ روز","Verse of the day")]].map(([k,n])=>`<button class="chip" data-qs="${k}" aria-pressed="${sub===k}">${esc(n)}</button>`).join("");
+ const first=v.querySelector("#swBar");(first?first.nextSibling:v.firstChild)?v.insertBefore(bar,first?first.nextSibling:v.firstChild):v.appendChild(bar);
+ bar.querySelectorAll("[data-qs]").forEach(b=>b.onclick=()=>{S.qSub=S.qSub===b.dataset.qs?"":b.dataset.qs;saveS();renderView()});
+ if(!sub)return;
+ const old=fTab;window.__qMoving=1;fTab=sub;const tmp=document.createElement("div");
+ try{vFun(tmp)}catch(e){console.log("V100",e)}
+ fTab=old;window.__qMoving=0;
+ const sec=tmp.querySelector("section.card");if(!sec)return;
+ sec.querySelectorAll(".chips,.evlist").forEach(x=>x.remove());
+ const h=document.createElement("h3");h.style.margin="0 0 8px";h.textContent=sub==="names"?"📿 "+tx("اسماء الحسنی — نام‌های نیکوی خداوند","99 Names of Allah"):"🌟 "+tx("آیه‌های برگزیده","Selected verses");sec.insertBefore(h,sec.firstChild);
+ bar.after(sec);
+};
+})();
+/*V100_END*/
+/*V101_BEGIN*/
+(function(){
+if(typeof vFun!=="function")return;
+const $=id=>document.getElementById(id);
+const rnd=n=>Math.floor(Math.random()*n),shuf=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
+const xp=n=>{try{xpAdd(n)}catch(e){}};
+const G=[["mem","🃏",["حافظه","Memory"]],["tf","✅",["درست یا غلط","True/False"]],["rid","🕵️",["معما: پیامبر کیست؟","Prophet riddle"]],["hang","🔤",["حدس نام پیامبر","Guess the name"]],["chr","⏳",["کدام زودتر؟","Which first?"]]];
+/* --- داده‌ها --- */
+const TF=[["قرآن ۱۱۴ سوره دارد.",1],["حج در ماه رمضان انجام می‌شود.",0,"حج در ذی‌الحجه است."],["نماز مغرب ۴ رکعت است.",0,"مغرب ۳ رکعت فرض است."],["نخستین وحی با «اقرأ» آغاز شد.",1],["پیامبر ﷺ در مدینه متولد شد.",0,"در مکه متولد شد."],["سورهٔ فاتحه ۷ آیه دارد.",1],["کعبه در مدینه است.",0,"کعبه در مکه است."],["روزهٔ رمضان در سال دوم هجری واجب شد.",1],["بقره طولانی‌ترین سورهٔ قرآن است.",1],["کوثر کوتاه‌ترین سورهٔ قرآن است.",1],["خلیفهٔ اول مسلمانان عمر بود.",0,"ابوبکر صدیق خلیفهٔ اول بود."],["بلال حبشی مؤذن پیامبر ﷺ بود.",1],["تیمم با آب انجام می‌شود.",0,"تیمم با خاک پاک است."],["شب قدر در ماه رمضان است.",1],["ارکان اسلام شش‌تاست.",0,"ارکان اسلام پنج‌تاست."],["چاه زمزم در مکه است.",1],["ابراهیم و اسماعیل علیهماالسلام کعبه را بنا کردند.",1],["حضرت موسی علیه‌السلام در شکم ماهی بود.",0,"این داستان حضرت یونس علیه‌السلام است."],["روزهٔ روز عید فطر جایز نیست.",1],["بیت‌المقدس قبلهٔ نخست مسلمانان بود.",1],["قرآن در حدود ۲۳ سال نازل شد.",1],["جبرئیل علیه‌السلام فرشتهٔ وحی است.",1],["سورهٔ توبه با بسم‌الله آغاز می‌شود.",0,"تنها سوره‌ای است که بسم‌الله ندارد."],["عید قربان ۱۰ ذی‌الحجه است.",1],["صدقهٔ فطر پیش از نماز عید پرداخت می‌شود.",1],["نماز جمعه ۲ رکعت فرض است.",1],["زکات مال (ربع عشر) ۲٫۵ درصد است.",1],["پیامبر ﷺ پس از ۲۳ سال نبوت در مدینه وفات یافت.",1],["نماز صبح ۴ رکعت فرض است.",0,"صبح ۲ رکعت فرض است."]];
+const PR=["آدم","ادریس","نوح","هود","صالح","ابراهیم","لوط","اسماعیل","اسحاق","یعقوب","یوسف","ایوب","شعیب","موسی","هارون","داود","سلیمان","یونس","زکریا","یحیی","عیسی","محمد"];
+const RID=[["کشتی ساخت و طوفان قوم او را غرق کرد.","نوح"],["بت‌ها را شکست و آتش بر او سرد و سلامت شد.","ابراهیم"],["با عصا دریا را شکافت و با فرعون روبه‌رو شد.","موسی"],["در گهواره سخن گفت و بدون پدر به دنیا آمد.","عیسی"],["در چاه افتاد و سپس عزیز مصر شد.","یوسف"],["در شکم ماهی دعای «لا إله إلا أنت سبحانک» خواند.","یونس"],["سال‌ها بیماری را با صبر تحمل کرد.","ایوب"],["زبور بر او نازل شد و آهن در دستش نرم می‌شد.","داود"],["بر باد و جنیان فرمانروایی داشت و زبان پرندگان را می‌دانست.","سلیمان"],["به سوی قوم عاد فرستاده شد.","هود"],["ناقهٔ خدا معجزهٔ او برای قوم ثمود بود.","صالح"],["قوم مدین را به عدالت در ترازو دعوت کرد.","شعیب"],["نخستین انسان و نخستین پیامبر.","آدم"],["آخرین پیامبر و قرآن بر او نازل شد.","محمد"],["برادر موسی و همراه او در دعوت فرعون بود.","هارون"],["پدر یوسف و لقبش «اسرائیل» بود.","یعقوب"],["فرزندی که ابراهیم برای ذبح او آماده شد (قول مشهور) و در مکه ساکن شد.","اسماعیل"]];
+const HW=["آدم","نوح","هود","صالح","ابراهیم","اسماعیل","اسحاق","یعقوب","یوسف","ایوب","شعیب","موسی","هارون","داود","سلیمان","یونس","زکریا","یحیی","عیسی","محمد","لوط","ادریس"];
+const EV=[["ولادت پیامبر ﷺ (عام‌الفیل)",570],["هجرت به مدینه",622],["غزوهٔ بدر",624],["غزوهٔ احد",625],["غزوهٔ خندق",627],["صلح حدیبیه",628],["فتح مکه",630],["حجة الوداع",632],["فتح بیت‌المقدس در زمان عمر",637],["فتح اندلس",711],["تأسیس بغداد",762],["نبرد حطین",1187],["سقوط بغداد",1258],["نبرد عین جالوت",1260],["فتح قسطنطنیه",1453],["تأسیس دولت درانی",1747]];
+const ST={mem:null,tf:null,rid:null,hang:null,chr:null};
+const sc=k=>{S.fnSc=S.fnSc||{};return S.fnSc[k]=S.fnSc[k]||{p:0,w:0}};
+const scLine=k=>{const s=sc(k);return `<div class="muted" style="font-size:12px;margin:6px 0">🏅 ${esc(tx("درست","Right"))}: ${N(s.p)} · ${esc(tx("غلط","Wrong"))}: ${N(s.w)}</div>`};
+const mark=(k,ok)=>{const s=sc(k);ok?s.p++:s.w++;saveS();if(ok)xp(5)};
+function opts4(correct,pool){const s=new Set([correct]);while(s.size<4)s.add(pool[rnd(pool.length)]);return shuf([...s])}
+/* --- رندرها --- */
+function rTF(){let q=ST.tf;if(!q||q.done){q=ST.tf={i:rnd(TF.length),a:null}}
+ const t=TF[q.i];return `<div class="zk" style="font-size:17px;line-height:2">${esc(t[0])}</div>`+(q.a==null?`<div class="row" style="gap:8px;margin-top:10px"><button class="btn" data-tf="1" style="flex:1">✅ ${esc(tx("درست","True"))}</button><button class="btn alt" data-tf="0" style="flex:1">❌ ${esc(tx("غلط","False"))}</button></div>`:`<div class="zk" style="margin-top:10px"><b>${q.a===t[1]?"✅ "+esc(tx("آفرین!","Correct!")):"❌ "+esc(tx("نادرست","Wrong"))}</b>${t[2]?`<div class="muted">${esc(t[2])}</div>`:""}</div><button class="btn" id="fnNx" style="margin-top:8px">${esc(tx("بعدی","Next"))}</button>`)+scLine("tf")}
+function bTF(){document.querySelectorAll("[data-tf]").forEach(b=>b.onclick=()=>{const q=ST.tf;q.a=+b.dataset.tf;mark("tf",q.a===TF[q.i][1]);rer()});const n=$("fnNx");if(n)n.onclick=()=>{ST.tf.done=1;rer()}}
+function rRid(){let q=ST.rid;if(!q||q.done){const r=RID[rnd(RID.length)];q=ST.rid={r,o:opts4(r[1],PR),a:null}}
+ return `<div class="zk" style="font-size:16px;line-height:2">🕵️ ${esc(q.r[0])}</div><div class="opts" style="margin-top:8px">${q.o.map((o,i)=>`<button class="opt ${q.a!=null?(o===q.r[1]?"ok":o===q.a?"no":""):""}" data-ro="${i}" ${q.a!=null?"disabled":""}>${esc(o)}</button>`).join("")}</div>`+(q.a!=null?`<button class="btn" id="fnNx" style="margin-top:8px">${esc(tx("بعدی","Next"))}</button>`:"")+scLine("rid")}
+function bRid(){document.querySelectorAll("[data-ro]").forEach(b=>b.onclick=()=>{const q=ST.rid;q.a=q.o[+b.dataset.ro];mark("rid",q.a===q.r[1]);rer()});const n=$("fnNx");if(n)n.onclick=()=>{ST.rid.done=1;rer()}}
+const nrm=s=>s.replace(/[آأإ]/g,"ا").replace(/ي/g,"ی").replace(/ك/g,"ک");
+const KB="ابپتثجچحخدذرزژسشصضطظعغفقکگلمنوهی".split("");
+function rHang(){let q=ST.hang;if(!q||q.done){q=ST.hang={w:HW[rnd(HW.length)],g:[],bad:0}}
+ const w=q.w,nw=nrm(w),win=[...nw].every(c=>q.g.includes(c)),lose=q.bad>=7;
+ const show=[...w].map((c,i)=>q.g.includes(nw[i])||win||lose?c:"＿").join(" ");
+ return `<div class="zk" style="text-align:center"><div style="font-size:30px;letter-spacing:4px;direction:rtl">${esc(show)}</div><div class="muted">${esc(tx("اشتباه","Wrong"))}: ${N(q.bad)} / ${N(7)} ${"❤️".repeat(7-q.bad)}</div></div>`+(win||lose?`<div class="zk" style="margin-top:8px"><b>${win?"🎉 "+esc(tx("درست حدس زدید!","You got it!")):"😔 "+esc(tx("پیامبر:","It was:"))+" "+esc(w)}</b></div><button class="btn" id="fnNx" style="margin-top:8px">${esc(tx("دوباره","Again"))}</button>`:`<div style="display:flex;flex-wrap:wrap;gap:4px;justify-content:center;margin-top:10px;direction:rtl">${KB.map(c=>`<button class="btn sm ${q.g.includes(c)?"":"alt"}" data-hk="${c}" ${q.g.includes(c)?"disabled":""} style="min-width:34px">${c}</button>`).join("")}</div>`)+scLine("hang")}
+function bHang(){document.querySelectorAll("[data-hk]").forEach(b=>b.onclick=()=>{const q=ST.hang,c=b.dataset.hk;q.g.push(c);const nw=nrm(q.w);if(!nw.includes(c))q.bad++;const win=[...nw].every(x=>q.g.includes(x));if(win&&!q.sc){q.sc=1;mark("hang",true)}else if(q.bad>=7&&!q.sc){q.sc=1;mark("hang",false)}rer()});const n=$("fnNx");if(n)n.onclick=()=>{ST.hang.done=1;rer()}}
+function rChr(){let q=ST.chr;if(!q||q.done){const L=[];const used=new Set();shuf(EV).forEach(e=>{if(L.length<4&&!used.has(e[1])){used.add(e[1]);L.push(e)}});q=ST.chr={L,a:null,c:L.reduce((m,e)=>e[1]<m[1]?e:m)}}
+ return `<div class="zk" style="font-size:16px">⏳ ${esc(tx("کدام رویداد زودتر رخ داده است؟","Which event happened first?"))}</div><div class="opts" style="margin-top:8px">${q.L.map((e,i)=>`<button class="opt ${q.a!=null?(e===q.c?"ok":e===q.a?"no":""):""}" data-co="${i}" ${q.a!=null?"disabled":""}>${esc(e[0])}${q.a!=null?` <small>(${N(e[1])} ${esc(tx("م","CE"))})</small>`:""}</button>`).join("")}</div>`+(q.a!=null?`<button class="btn" id="fnNx" style="margin-top:8px">${esc(tx("بعدی","Next"))}</button>`:"")+scLine("chr")}
+function bChr(){document.querySelectorAll("[data-co]").forEach(b=>b.onclick=()=>{const q=ST.chr;q.a=q.L[+b.dataset.co];mark("chr",q.a===q.c);rer()});const n=$("fnNx");if(n)n.onclick=()=>{ST.chr.done=1;rer()}}
+function rMem(){let q=ST.mem;if(!q||q.done){const idx=shuf([...Array(99).keys()]).slice(0,8);let cards=[];idx.forEach(i=>{cards.push({k:i,t:NAMES[i],ar:1},{k:i,t:NAMES_FA[i],ar:0})});q=ST.mem={c:shuf(cards),open:[],matched:[],moves:0,lock:false}}
+ const win=q.matched.length===8;
+ return `<div class="muted" style="margin-bottom:8px">🃏 ${esc(tx("اسم عربی را با معنی‌اش جفت کنید","Match each name with its meaning"))} · ${esc(tx("حرکت","Moves"))}: ${N(q.moves)}</div><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px">${q.c.map((c,i)=>{const sh=q.open.includes(i)||q.matched.includes(c.k);return `<button class="btn ${sh?"":"alt"}" data-mc="${i}" ${sh?"disabled":""} style="min-height:64px;padding:4px;font-size:${c.ar?18:11}px;${q.matched.includes(c.k)?"background:#0d7a52;color:#fff":""}">${sh?esc(c.t):"❓"}</button>`}).join("")}</div>`+(win?`<div class="zk" style="margin-top:10px"><b>🎉 ${esc(tx("تمام شد! ","Done! "))}${N(q.moves)} ${esc(tx("حرکت","moves"))}</b></div><button class="btn" id="fnNx" style="margin-top:8px">${esc(tx("دوباره","Again"))}</button>`:"")}
+function bMem(){const q=ST.mem;document.querySelectorAll("[data-mc]").forEach(b=>b.onclick=()=>{if(q.lock)return;const i=+b.dataset.mc;q.open.push(i);if(q.open.length===2){q.moves++;const [a,c]=q.open;if(q.c[a].k===q.c[c].k&&q.c[a].ar!==q.c[c].ar){q.matched.push(q.c[a].k);q.open=[];if(q.matched.length===8){xp(20);mark("mem",true)}rer()}else{q.lock=true;rer();setTimeout(()=>{q.open=[];q.lock=false;rer()},800)}}else rer()});const n=$("fnNx");if(n)n.onclick=()=>{ST.mem.done=1;rer()}}
+const R={mem:[rMem,bMem],tf:[rTF,bTF],rid:[rRid,bRid],hang:[rHang,bHang],chr:[rChr,bChr]};
+let cur="";
+function rer(){renderView()}
+const of=vFun;
+vFun=function(v){of.apply(this,arguments);
+ try{const ch=v.querySelector(".chips");if(!ch||window.__qMoving)return;
+  G.forEach(([k,ic,nm])=>{if(ch.querySelector(`[data-f="${k}"]`))return;const b=document.createElement("button");b.className="chip";b.dataset.f=k;b.setAttribute("aria-pressed",String(fTab===k));b.textContent=ic+" "+tx(nm[0],nm[1]);b.onclick=()=>{fTab=k;renderView()};ch.appendChild(b)});
+  if(R[fTab]){ch.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.f===fTab)));const c=v.querySelector("section.card");[...c.children].forEach(x=>{if(x!==ch&&!x.classList.contains("evlist"))x.remove()});const w=document.createElement("div");w.innerHTML=R[fTab][0]();c.appendChild(w);R[fTab][1]()}}catch(e){console.log("V101",e)}};
+})();
+/*V101_END*/
 applySkin();applyFont();applyBg();applyDir();if(S.ui)loadDyn(S.ui);renderTabs();renderHeader();renderView();loadAdhanFiles();
 try{if(!sessionStorage.getItem("sp")){sessionStorage.setItem("sp",1);const sp=document.createElement("div");sp.id="splash";sp.style.cssText="background:radial-gradient(circle,#0d5c41,#04180f);align-items:center;padding:0";sp.innerHTML=`<img src="${LOGO}" alt="${esc(t("brand"))}" style="width:min(86vw,380px);border-radius:28px">`;document.body.appendChild(sp);sp.onclick=()=>sp.remove();setTimeout(()=>{sp.style.opacity=0;setTimeout(()=>sp.remove(),650)},1700)}}catch(e){}
 setInterval(tick,1000);
@@ -11533,7 +11876,7 @@ qibla:`<circle cx="12" cy="12" r="10" fill="#fff3cf" stroke="${Gd}" stroke-width
 quran:`<path d="M12 7C9 4.500 5 4 2 5v13c4-1 7 0 10 2 3-2 6-3 10-2V5c-3-1-7-.5-10 2z" fill="#fff3cf" stroke="${Gd}" stroke-width="1.4"/><path d="M12 7v13" stroke="${E}" stroke-width="1.8"/>`,
 cal:`<rect x="3" y="4" width="18" height="17" rx="3" fill="${E}" stroke="${G_}" stroke-width="1.4"/><path d="M3 9h18" stroke="${G_}" stroke-width="1.6"/><path d="M8 2v4M16 2v4" stroke="${G_}" stroke-width="2"/><path d="M14.500 11.500a4 4 0 1 0 1 7 3.200 3.200 0 0 1-1-7z" fill="${G_}"/>`,
 adhkar:[...Array(12)].map((_,i)=>{const a=i*Math.PI/6;return `<circle cx="${(12+7.5*Math.sin(a)).toFixed(1)}" cy="${(10-7.5*Math.cos(a)).toFixed(1)}" r="2" fill="${E}" stroke="${G_}" stroke-width=".7"/>`}).join("")+`<path d="M12 19v4M10 23h4" stroke="${G_}" stroke-width="2"/>`,
-tools:`<rect x="3" y="3" width="8" height="8" rx="2" fill="${E}" stroke="${G_}"/><rect x="13" y="3" width="8" height="8" rx="2" fill="${G_}"/><rect x="3" y="13" width="8" height="8" rx="2" fill="${G_}"/><rect x="13" y="13" width="8" height="8" rx="2" fill="${E}" stroke="${G_}"/>`,
+tools:`<rect x="2.5" y="8" width="19" height="13" rx="2.5" fill="${E}" stroke="${G_}" stroke-width="1.4"/><path d="M8.5 8V6a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v2" fill="none" stroke="${G_}" stroke-width="1.8"/><path d="M2.5 14h19" stroke="${G_}" stroke-width="1.4"/><rect x="10" y="12" width="4" height="4" rx="1" fill="${G_}" stroke="#b98a1c"/>`,
 tasks:`<rect x="4" y="3" width="16" height="19" rx="3" fill="#fff3cf" stroke="${Gd}" stroke-width="1.4"/><rect x="8.500" y="1.500" width="7" height="4" rx="1.500" fill="${E}" stroke="${G_}"/><path d="M7.500 10.500l1.500 1.500 2.500-3M7.500 16.500l1.500 1.500 2.500-3" fill="none" stroke="${E}" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"/><path d="M13.500 11h3.500M13.500 17h3.500" stroke="${Gd}" stroke-width="1.800" stroke-linecap="round"/>`,
 ramadan:`<circle cx="12" cy="12" r="10" fill="${E}" stroke="${G_}" stroke-width="1.400"/><path d="M14.500 5.500a7 7 0 1 0 0 13 5.600 5.600 0 0 1 0-13z" fill="${G_}"/><path d="M17.500 7.500l.7 1.600 1.600.7-1.600.7-.7 1.600-.7-1.600-1.600-.7 1.600-.7z" fill="#fff3cf"/>`,
 fun:`<path d="M12 2l2.900 6.200 6.800.8-5 4.700 1.300 6.700L12 17l-6 3.400 1.300-6.700-5-4.700 6.800-.8z" fill="${G_}" stroke="${Gd}" stroke-width="1.400" stroke-linejoin="round"/><circle cx="12" cy="12" r="3" fill="${E}" stroke="${Ed}"/>`,

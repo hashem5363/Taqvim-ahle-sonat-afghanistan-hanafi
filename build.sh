@@ -2236,7 +2236,7 @@ import org.json.JSONObject;
 
 public class Scheduler {
     static final String PREFS = "taqvim";
-    static final String CH_STATUS = "status";
+    static final String CH_STATUS = "status2";
     static final String CH_INFO = "info";
     static final String CH_ADHAN = "adhan3";
     static final String CH_REMIND = "remind";
@@ -2263,7 +2263,9 @@ public class Scheduler {
         if (nm == null) return;
         NotificationChannel st = new NotificationChannel(CH_STATUS, "تاریخ و نماز بعدی (نوار وضعیت)", NotificationManager.IMPORTANCE_LOW);
         st.setShowBadge(false);
-        nm.createNotificationChannel(st);
+                  st.setLockscreenVisibility(Notification.VISIBILITY_PUBLIC);
+        try { nm.deleteNotificationChannel("status"); } catch (Exception e) {}
+                  nm.createNotificationChannel(st);
         NotificationChannel inf = new NotificationChannel(CH_INFO, "اوقات و مناسبت‌ها", NotificationManager.IMPORTANCE_MIN);
         inf.setShowBadge(false);
         nm.createNotificationChannel(inf);

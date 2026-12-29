@@ -3827,7 +3827,7 @@ setTimeout(bismillah,0);
 (function(){const o=adhanPanel;adhanPanel=function(){o();const b=$("apBack");if(b)b.onclick=()=>{const ov=$("overlay");ov.hidden=true;ov.innerHTML="";try{renderView()}catch(e){}}}})();
 
 /* ===== v4.5: notification groups, Google Calendar, calendar sync, stats, story ===== */
-const APP_VER="9.3";
+const APP_VER="9.4";
 /* --- Google Calendar (device calendars incl. Google) --- */
 const GC={map:{},at:0};
 function gcKey(y,m,d){return y+"-"+m+"-"+d}
@@ -10035,6 +10035,24 @@ vRamadan=function(v){o.apply(this,arguments);
 };
 })();
 /*V95_END*/
+/*V96_BEGIN*/
+(function(){
+const o=window.vSettings||(typeof vSettings==="function"?vSettings:null);if(!o)return;
+const NM=["صبح (فجر)","طلوع","پیشین (ظهر)","دیگر (عصر)","شام (مغرب)","خفتن (عشا)"];
+const w=function(v){o.apply(this,arguments);
+ S.padj=Array.isArray(S.padj)?S.padj:[0,0,0,0,0,0];
+ const c=document.createElement("div");c.className="card";c.style.margin="12px 0";
+ const opts=i=>{let h="";for(let n=-30;n<=30;n++)h+=`<option value="${n}" ${(+S.padj[i]||0)===n?"selected":""}>${n>0?"+":""}${n}</option>`;return h};
+ c.innerHTML=`<h3 style="margin:0 0 6px">⏱️ ${esc(tx("تنظیم دستی اوقات نماز","Manual prayer-time tuning"))}</h3><p class="muted" style="font-size:12px;line-height:1.8;margin:0 0 8px">${esc(tx("اگر اوقات محلی (مسجد، اداره اوقاف یا سایت رسمی ولایت شما) با برنامه چند دقیقه فرق دارد، برای هر وعده دقیقه کم یا زیاد کنید. اثر آن روی صفحه اصلی، اعلان‌ها و اذان هم اعمال می‌شود.","If your local times differ by a few minutes, adjust each prayer in minutes."))}</p>`+NM.map((n,i)=>`<label class="f" style="display:flex;justify-content:space-between;align-items:center;margin:4px 0"><span>${esc(n)}</span><select data-pa="${i}">${opts(i)}</select></label>`).join("")+`<div class="row" style="gap:6px;margin-top:8px"><button class="btn sm alt" id="paR">↺ ${esc(tx("بازنشانی","Reset"))}</button></div><p class="muted" style="font-size:11px;margin:8px 0 0">${esc(tx("روش پیش‌فرض: کراچی (فجر ۱۸°، عشا ۱۸°) و عصر حنفی (سایه دو برابر) که برای افغانستان رایج است.","Default: Karachi method, Hanafi Asr."))}</p>`;
+ v.appendChild(c);
+ c.querySelectorAll("[data-pa]").forEach(s=>s.onchange=()=>{S.padj[+s.dataset.pa]=+s.value;saveS();try{syncNative()}catch(e){}toast("✅ "+tx("ذخیره شد","Saved"))});
+ $("paR").onclick=()=>{S.padj=[0,0,0,0,0,0];saveS();try{syncNative()}catch(e){}c.querySelectorAll("[data-pa]").forEach(s=>s.value=0);toast(tx("بازنشانی شد","Reset"))};
+};
+vSettings=w;window.vSettings=w;
+const ot=timesFor;
+timesFor=function(dt){const r=ot.apply(this,arguments),a=(typeof S!=="undefined"&&S.padj)||[];return r.map((m,i)=>m+(+a[i]||0))};
+})();
+/*V96_END*/
 applySkin();applyFont();applyBg();applyDir();if(S.ui)loadDyn(S.ui);renderTabs();renderHeader();renderView();loadAdhanFiles();
 try{if(!sessionStorage.getItem("sp")){sessionStorage.setItem("sp",1);const sp=document.createElement("div");sp.id="splash";sp.style.cssText="background:radial-gradient(circle,#0d5c41,#04180f);align-items:center;padding:0";sp.innerHTML=`<img src="${LOGO}" alt="${esc(t("brand"))}" style="width:min(86vw,380px);border-radius:28px">`;document.body.appendChild(sp);sp.onclick=()=>sp.remove();setTimeout(()=>{sp.style.opacity=0;setTimeout(()=>sp.remove(),650)},1700)}}catch(e){}
 setInterval(tick,1000);

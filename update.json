@@ -1,8 +1,8 @@
 {
-  "version": "9.8",
+  "version": "9.9",
   "approved": true,
   "url": "https://github.com/hashem5363/Taqvim-ahle-sonat-afghanistan-hanafi/releases/latest/download/TaqvimAfghanistan.apk",
-  "notes_fa": "نسخه 9.8: نوار پایین تک‌خطی و کشیدنی چپ و راست، دکمهٔ کوچک‌کردن نوار",
+  "notes_fa": "نسخه 9.9: دکمهٔ شناور و متحرک «ادامه از آخرین جا» همیشه روی صفحه، بالای نوار تب‌ها (قابل جابه‌جایی)",
   "notes_en": "Version 9.1: lined Indo-Pak Quran, Hanafi guide, new home, qibla skins, moon phase and fixes.",
   "notices": [
     {

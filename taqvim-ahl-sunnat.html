@@ -3827,7 +3827,7 @@ setTimeout(bismillah,0);
 (function(){const o=adhanPanel;adhanPanel=function(){o();const b=$("apBack");if(b)b.onclick=()=>{const ov=$("overlay");ov.hidden=true;ov.innerHTML="";try{renderView()}catch(e){}}}})();
 
 /* ===== v4.5: notification groups, Google Calendar, calendar sync, stats, story ===== */
-const APP_VER="9.8";
+const APP_VER="9.9";
 /* --- Google Calendar (device calendars incl. Google) --- */
 const GC={map:{},at:0};
 function gcKey(y,m,d){return y+"-"+m+"-"+d}
@@ -10479,6 +10479,42 @@ const o=renderTabs;renderTabs=function(){o.apply(this,arguments);apply();setTime
 apply();setTimeout(cur,300);
 })();
 /*V103_END*/
+/*V104_BEGIN*/
+(function(){
+const css=document.createElement("style");css.textContent=`
+#resBtn,#resPill{display:none!important}
+#rsFab{position:fixed;z-index:57;left:10px;display:flex;align-items:center;gap:6px;height:38px;padding:0 14px 0 10px;border:2px solid #fff8;border-radius:999px;background:linear-gradient(135deg,#f59e0b,#d97706);color:#fff;font:800 12.5px inherit;font-family:inherit;box-shadow:0 6px 16px #0006,0 0 0 0 #f59e0b88;animation:rsBob 2.6s ease-in-out infinite,rsRing 2.6s ease-out infinite;touch-action:none;-webkit-tap-highlight-color:transparent}
+#rsFab i{font-style:normal;display:inline-flex;width:22px;height:22px;border-radius:50%;background:#fff;color:#d97706;align-items:center;justify-content:center;font-size:11px;animation:rsPl 1.3s ease-in-out infinite}
+#rsFab small{display:block;max-width:34vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:10px;font-weight:500;opacity:.92}
+#rsFab span{display:flex;flex-direction:column;line-height:1.25;text-align:start}
+#rsFab.mn{padding:0;width:40px;justify-content:center;border-radius:50%}#rsFab.mn span{display:none}#rsFab.mn i{background:none;color:#fff;font-size:16px;animation:none}
+@keyframes rsBob{50%{transform:translateY(-5px)}}
+@keyframes rsRing{to{box-shadow:0 6px 16px #0006,0 0 0 12px #f59e0b00}}
+@keyframes rsPl{50%{transform:scale(1.18)}}`;document.head.appendChild(css);
+let f=null,drag=false;
+const nmv=t=>{try{return String(TLBL[t]||t).replace(/<[^>]*>/g,"")}catch(e){return t}};
+const TN={home:["اوقات","Times"],cal:["تقویم","Calendar"],qibla:["قبله","Qibla"],adhkar:["تسبیح","Tasbih"],tasks:["کارها","Tasks"],quran:["قرآن","Quran"],ramadan:["رمضان","Ramadan"],fun:["سرگرمی","Fun"],tools:["ابزارها","Tools"],all:["همه","All"],settings:["تنظیمات","Settings"]};
+const tn=t=>TN[t]?tx(TN[t][0],TN[t][1]):nmv(t);
+function last(){const L=S.last||(S.resH&&S.resH[0]);return L&&L.tab?L:null}
+function place(){if(!f)return;const nav=document.querySelector("nav.tabs");const nh=nav?nav.getBoundingClientRect().height:56;
+ const y=typeof S.rsY==="number"?S.rsY:null;f.style.bottom=y==null?(nh+14)+"px":"auto";f.style.top=y==null?"auto":y+"px";f.style.left=(S.rsX!=null?S.rsX:10)+"px"}
+function label(){const L=last();f.querySelector("span").innerHTML=`<b>${esc(tx("ادامه از آخرین جا","Continue"))}</b><small>${L?esc(tn(L.tab)+(L.h||L.tt?" · "+(L.h||L.tt):"")):esc(tx("هنوز جایی ذخیره نشده","Nothing saved yet"))}</small>`}
+function restore(L){go(L.tab);if(L.rp&&L.tab==="ramadan"){try{S.rmPage=L.rp;if(typeof rmPage!=="undefined")rmPage=L.rp;renderView()}catch(e){}}
+ [250,700,1400].forEach(ms=>setTimeout(()=>window.scrollTo(0,L.y||0),ms));toast("▶ "+tx("ادامه از ","Resumed: ")+tn(L.tab))}
+function mk(){if(f||typeof S==="undefined")return;f=document.createElement("button");f.id="rsFab";f.innerHTML=`<i>▶</i><span></span>`;document.body.appendChild(f);label();place();
+ let sx=0,sy=0,ox=0,oy=0,mv=false;
+ f.addEventListener("touchstart",e=>{const t=e.touches[0];sx=t.clientX;sy=t.clientY;const r=f.getBoundingClientRect();ox=r.left;oy=r.top;mv=false},{passive:true});
+ f.addEventListener("touchmove",e=>{const t=e.touches[0];if(Math.abs(t.clientX-sx)+Math.abs(t.clientY-sy)>10)mv=true;if(mv){S.rsX=Math.max(4,Math.min(innerWidth-60,ox+t.clientX-sx));S.rsY=Math.max(8,Math.min(innerHeight-110,oy+t.clientY-sy));place()}},{passive:true});
+ f.addEventListener("touchend",()=>{if(mv){saveS();f.dataset.mv=1;setTimeout(()=>{delete f.dataset.mv},300)}},{passive:true});
+ let lp=0;f.addEventListener("touchstart",()=>{lp=setTimeout(()=>{if(!mv){S.rsMn=!S.rsMn;saveS();f.classList.toggle("mn",!!S.rsMn);f.dataset.mv=1;setTimeout(()=>{delete f.dataset.mv},400)}},650)},{passive:true});
+ f.addEventListener("touchend",()=>clearTimeout(lp),{passive:true});f.addEventListener("touchmove",()=>clearTimeout(lp),{passive:true});
+ f.onclick=()=>{if(f.dataset.mv)return;const L=last();if(L)restore(L);else toast(tx("هنوز جایی ذخیره نشده؛ در بخش‌ها بگردید","Nothing saved yet"))};
+ f.classList.toggle("mn",!!S.rsMn)}
+mk();
+setInterval(()=>{if(!f)return;label();if(S.rsY==null)place()},1500);
+addEventListener("resize",place);
+})();
+/*V104_END*/
 applySkin();applyFont();applyBg();applyDir();if(S.ui)loadDyn(S.ui);renderTabs();renderHeader();renderView();loadAdhanFiles();
 try{if(!sessionStorage.getItem("sp")){sessionStorage.setItem("sp",1);const sp=document.createElement("div");sp.id="splash";sp.style.cssText="background:radial-gradient(circle,#0d5c41,#04180f);align-items:center;padding:0";sp.innerHTML=`<img src="${LOGO}" alt="${esc(t("brand"))}" style="width:min(86vw,380px);border-radius:28px">`;document.body.appendChild(sp);sp.onclick=()=>sp.remove();setTimeout(()=>{sp.style.opacity=0;setTimeout(()=>sp.remove(),650)},1700)}}catch(e){}
 setInterval(tick,1000);

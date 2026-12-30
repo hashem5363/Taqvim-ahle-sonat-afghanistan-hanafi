@@ -3827,7 +3827,7 @@ setTimeout(bismillah,0);
 (function(){const o=adhanPanel;adhanPanel=function(){o();const b=$("apBack");if(b)b.onclick=()=>{const ov=$("overlay");ov.hidden=true;ov.innerHTML="";try{renderView()}catch(e){}}}})();
 
 /* ===== v4.5: notification groups, Google Calendar, calendar sync, stats, story ===== */
-const APP_VER="9.7";
+const APP_VER="9.8";
 /* --- Google Calendar (device calendars incl. Google) --- */
 const GC={map:{},at:0};
 function gcKey(y,m,d){return y+"-"+m+"-"+d}
@@ -10456,6 +10456,29 @@ function place(){
 new MutationObserver(place).observe(view,{childList:true,subtree:true});place();
 })();
 /*V102_END*/
+/*V103_BEGIN*/
+(function(){
+const nav=document.querySelector("nav.tabs");if(!nav)return;
+const st=document.createElement("style");st.textContent=`
+nav.tabs .in{display:flex!important;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity;padding:0 2px}
+nav.tabs .in::-webkit-scrollbar{display:none}
+nav.tabs .in button{flex:0 0 auto;min-width:58px;padding:6px 5px 5px!important;scroll-snap-align:center;font-size:9.5px!important}
+nav.tabs .in button svg{width:22px!important;height:22px!important}
+nav.tabs.cmp .in button{min-width:44px;padding:7px 4px!important}
+nav.tabs.cmp .in button span{display:none}
+nav.tabs.cmp .in button svg{width:24px!important;height:24px!important}
+#tbH{position:absolute;left:50%;top:-11px;transform:translateX(-50%);width:44px;height:14px;border:0;border-radius:10px 10px 0 0;background:var(--surface);color:var(--muted);font-size:10px;line-height:12px;padding:0;box-shadow:0 -2px 5px #0002;border-top:1px solid var(--line)}
+nav.tabs::before,nav.tabs::after{content:"";position:absolute;top:0;bottom:0;width:14px;pointer-events:none;z-index:2}
+nav.tabs::before{left:0;background:linear-gradient(90deg,var(--surface),transparent)}
+nav.tabs::after{right:0;background:linear-gradient(270deg,var(--surface),transparent)}`;
+document.head.appendChild(st);
+const apply=()=>{nav.classList.toggle("cmp",!!(typeof S!=="undefined"&&S.tbCmp));const h=document.getElementById("tbH");if(h)h.textContent=(typeof S!=="undefined"&&S.tbCmp)?"⌃":"⌄"};
+if(!document.getElementById("tbH")){const h=document.createElement("button");h.id="tbH";h.setAttribute("aria-label","toggle tabs size");h.onclick=()=>{S.tbCmp=!S.tbCmp;saveS();apply();cur()};nav.appendChild(h)}
+const cur=()=>{const a=nav.querySelector('[aria-current="page"]');if(a&&a.scrollIntoView)try{a.scrollIntoView({inline:"center",block:"nearest",behavior:"smooth"})}catch(e){}};
+const o=renderTabs;renderTabs=function(){o.apply(this,arguments);apply();setTimeout(cur,60)};
+apply();setTimeout(cur,300);
+})();
+/*V103_END*/
 applySkin();applyFont();applyBg();applyDir();if(S.ui)loadDyn(S.ui);renderTabs();renderHeader();renderView();loadAdhanFiles();
 try{if(!sessionStorage.getItem("sp")){sessionStorage.setItem("sp",1);const sp=document.createElement("div");sp.id="splash";sp.style.cssText="background:radial-gradient(circle,#0d5c41,#04180f);align-items:center;padding:0";sp.innerHTML=`<img src="${LOGO}" alt="${esc(t("brand"))}" style="width:min(86vw,380px);border-radius:28px">`;document.body.appendChild(sp);sp.onclick=()=>sp.remove();setTimeout(()=>{sp.style.opacity=0;setTimeout(()=>sp.remove(),650)},1700)}}catch(e){}
 setInterval(tick,1000);

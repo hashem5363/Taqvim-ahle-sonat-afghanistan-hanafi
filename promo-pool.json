@@ -1,6 +1,76 @@
 [
  {
   "approved": true,
+  "title_fa": "🕌 خانهٔ اسلامی چرخان «اسلام نوین»",
+  "title_en": "🕌 خانهٔ اسلامی چرخان «اسلام نوین»",
+  "text_fa": "همهٔ بخش‌ها روی مدارهای گردان با آیکون‌های گرد طلایی؛ با یک لمس به هر بخش بروید. برنامه را تازه کنید و با دوستان شریک سازید.",
+  "text_en": "همهٔ بخش‌ها روی مدارهای گردان با آیکون‌های گرد طلایی؛ با یک لمس به هر بخش بروید. برنامه را تازه کنید و با دوستان شریک سازید.",
+  "btn_fa": "دانلود و معرفی به دوستان",
+  "url": "https://github.com/hashem5363/Taqvim-ahle-sonat-afghanistan-hanafi/releases/latest/download/TaqvimAfghanistan.apk",
+  "img": "https://raw.githubusercontent.com/hashem5363/taqvim-ahle-sonat-afghanistan-hanafi/main/promo/orbit.png"
+ },
+ {
+  "approved": true,
+  "title_fa": "🌙 ابزارهای کامل رمضان",
+  "title_en": "🌙 ابزارهای کامل رمضان",
+  "text_fa": "شمارندهٔ افطار و سحر، جدول روزهٔ ۳۰ روزه، شمارندهٔ تراویح، آب، دفتر رمضان و محاسبهٔ فدیه.",
+  "text_en": "شمارندهٔ افطار و سحر، جدول روزهٔ ۳۰ روزه، شمارندهٔ تراویح، آب، دفتر رمضان و محاسبهٔ فدیه.",
+  "btn_fa": "دانلود و معرفی به دوستان",
+  "url": "https://github.com/hashem5363/Taqvim-ahle-sonat-afghanistan-hanafi/releases/latest/download/TaqvimAfghanistan.apk",
+  "img": "https://raw.githubusercontent.com/hashem5363/taqvim-ahle-sonat-afghanistan-hanafi/main/promo/ramadan.png"
+ },
+ {
+  "approved": true,
+  "title_fa": "🏆 سرگرمی اسلامی تازه",
+  "title_en": "🏆 سرگرمی اسلامی تازه",
+  "text_fa": "۵ بازی و ۶۰ سؤال نو: حافظه، درست یا غلط، معمای پیامبران، حدس نام و کدام زودتر؛ همراه با مدال و پیشرفت.",
+  "text_en": "۵ بازی و ۶۰ سؤال نو: حافظه، درست یا غلط، معمای پیامبران، حدس نام و کدام زودتر؛ همراه با مدال و پیشرفت.",
+  "btn_fa": "دانلود و معرفی به دوستان",
+  "url": "https://github.com/hashem5363/Taqvim-ahle-sonat-afghanistan-hanafi/releases/latest/download/TaqvimAfghanistan.apk",
+  "img": "https://raw.githubusercontent.com/hashem5363/taqvim-ahle-sonat-afghanistan-hanafi/main/promo/games.png"
+ },
+ {
+  "approved": true,
+  "title_fa": "🧭 همهٔ بخش‌ها در یک تب",
+  "title_en": "🧭 همهٔ بخش‌ها در یک تب",
+  "text_fa": "جستجو در همهٔ امکانات؛ مبدل واحد، زمان‌سنج، محاسبهٔ سن و ده‌ها بخش دیگر.",
+  "text_en": "جستجو در همهٔ امکانات؛ مبدل واحد، زمان‌سنج، محاسبهٔ سن و ده‌ها بخش دیگر.",
+  "btn_fa": "دانلود و معرفی به دوستان",
+  "url": "https://github.com/hashem5363/Taqvim-ahle-sonat-afghanistan-hanafi/releases/latest/download/TaqvimAfghanistan.apk",
+  "img": "https://raw.githubusercontent.com/hashem5363/taqvim-ahle-sonat-afghanistan-hanafi/main/promo/all.png"
+ },
+ {
+  "approved": true,
+  "title_fa": "🗂️ کارها و یادداشت‌ها",
+  "title_en": "🗂️ کارها و یادداشت‌ها",
+  "text_fa": "همهٔ کارها، یادآوری‌ها و تولدها در یک فهرست با جستجو، فیلتر و ویرایش.",
+  "text_en": "همهٔ کارها، یادآوری‌ها و تولدها در یک فهرست با جستجو، فیلتر و ویرایش.",
+  "btn_fa": "دانلود و معرفی به دوستان",
+  "url": "https://github.com/hashem5363/Taqvim-ahle-sonat-afghanistan-hanafi/releases/latest/download/TaqvimAfghanistan.apk",
+  "img": "https://raw.githubusercontent.com/hashem5363/taqvim-ahle-sonat-afghanistan-hanafi/main/promo/tasks.png"
+ },
+ {
+  "approved": true,
+  "title_fa": "📖 قرآن خط‌دار ۳۰ جزء",
+  "title_en": "📖 قرآن خط‌دار ۳۰ جزء",
+  "text_fa": "هر آیه بالای خط خودش با پخش پیوستهٔ صوت، تکرار و ترجمهٔ دلخواه.",
+  "text_en": "هر آیه بالای خط خودش با پخش پیوستهٔ صوت، تکرار و ترجمهٔ دلخواه.",
+  "btn_fa": "دانلود و معرفی به دوستان",
+  "url": "https://github.com/hashem5363/Taqvim-ahle-sonat-afghanistan-hanafi/releases/latest/download/TaqvimAfghanistan.apk",
+  "img": "https://raw.githubusercontent.com/hashem5363/taqvim-ahle-sonat-afghanistan-hanafi/main/promo/quran.png"
+ },
+ {
+  "approved": true,
+  "title_fa": "🌍 مناسبت‌های دینی، تاریخی و جهانی",
+  "title_en": "🌍 مناسبت‌های دینی، تاریخی و جهانی",
+  "text_fa": "بیش از ۱۰۰ مناسبت تازه: روزهای جهانی، رویدادهای تاریخی و دینی در تقویم.",
+  "text_en": "بیش از ۱۰۰ مناسبت تازه: روزهای جهانی، رویدادهای تاریخی و دینی در تقویم.",
+  "btn_fa": "دانلود و معرفی به دوستان",
+  "url": "https://github.com/hashem5363/Taqvim-ahle-sonat-afghanistan-hanafi/releases/latest/download/TaqvimAfghanistan.apk",
+  "img": "https://raw.githubusercontent.com/hashem5363/taqvim-ahle-sonat-afghanistan-hanafi/main/promo/events.png"
+ },
+ {
+  "approved": true,
   "title_fa": "🌙 جنتری و تقویم اسلامی افغانستان — نسخهٔ ۹",
   "title_en": "Afghanistan Islamic Calendar 9",
   "text_fa": "نسخهٔ ۹: قرآن خط‌دار هندوپاک (۳۰ جزء و ۱۱۴ سوره)، تفسیر، حفظ قرآن، مساجد، صلهٔ رحم، صلوات، شاعران، پندهای لقمان و دکمهٔ برگشت. با خانواده و دوستان شریک سازید.",

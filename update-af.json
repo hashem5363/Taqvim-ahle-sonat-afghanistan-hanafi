@@ -7,15 +7,15 @@
  "notices": [
   {
    "approved": true,
-   "title_fa": "📿 صلوات و تسبیح",
-   "title_en": "Afghanistan Islamic Calendar",
-   "text_fa": "شمارندهٔ درود شریف با هدف روزانه و احکام آن.\nبرنامه را تازه کنید و برای ثواب، با دوستان و خانواده شریک سازید.",
-   "text_en": "New sections and bug fixes. Update the app and share it.",
-   "btn_fa": "دریافت و شریک‌سازی",
+   "title_fa": "🕌 خانهٔ اسلامی چرخان «اسلام نوین»",
+   "title_en": "🕌 خانهٔ اسلامی چرخان «اسلام نوین»",
+   "text_fa": "همهٔ بخش‌ها روی مدارهای گردان با آیکون‌های گرد طلایی؛ با یک لمس به هر بخش بروید. برنامه را تازه کنید و با دوستان شریک سازید.",
+   "text_en": "همهٔ بخش‌ها روی مدارهای گردان با آیکون‌های گرد طلایی؛ با یک لمس به هر بخش بروید. برنامه را تازه کنید و با دوستان شریک سازید.",
+   "btn_fa": "دانلود و معرفی به دوستان",
    "url": "https://github.com/hashem5363/Taqvim-ahle-sonat-afghanistan-hanafi/releases/latest/download/TaqvimAfghanistan.apk",
-   "img": "https://raw.githubusercontent.com/hashem5363/Taqvim-ahle-sonat-afghanistan-hanafi/main/banner-afghanistan.png",
-   "id": "auto-2026-12-28",
-   "until": "2027-01-04"
+   "img": "https://raw.githubusercontent.com/hashem5363/taqvim-ahle-sonat-afghanistan-hanafi/main/promo/orbit.png",
+   "id": "promo-2026-12-30",
+   "until": "2027-01-06"
   }
  ]
 }

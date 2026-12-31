@@ -11240,35 +11240,74 @@ const PO={
  takS:{h:[110,34],s:[110,58],p:[112,112],k:[112,148],f:[110,180],e:[100,78],a:[94,58]},
  takE:{h:[110,34],s:[110,58],p:[112,112],k:[112,148],f:[110,180],e:[102,62],a:[96,34]},
  ruku:{h:[38,92],s:[60,96],p:[118,100],k:[118,142],f:[116,180],e:[84,122],a:[112,138]},
- sajda:{h:[40,172],s:[76,152],p:[128,126],k:[142,174],f:[172,176],e:[92,162],a:[58,177]},
+ sajda:{h:[40,172],s:[78,150],p:[130,124],k:[144,174],f:[174,176],e:[88,170],a:[54,179]},
  jalsa:{h:[98,56],s:[102,82],p:[118,150],k:[70,160],f:[124,176],e:[92,118],a:[76,150]},
  tawar:{h:[98,56],s:[102,82],p:[128,160],k:[74,162],f:[48,178],e:[92,118],a:[78,152]},
- salam:{h:[92,56],s:[102,82],p:[118,150],k:[70,160],f:[124,176],e:[92,118],a:[76,150]}};
+ salam0:{h:[92,56],s:[102,82],p:[118,150],k:[70,160],f:[124,176],e:[92,118],a:[76,150]}};
 const ln=(a,b,w,c)=>`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
-function fig(pose,fem,finger){const J=PO[pose]||PO.stand,cl=fem?"#efe3f7":SK.c,cs=fem?"#b9a2cf":SK.cs;let o=`<svg viewBox="0 0 220 200" class="slF"><rect width="220" height="200" rx="14" fill="${SK.bg}"/><polygon points="14,186 206,186 214,196 6,196" fill="${SK.rug}"/><polygon points="22,186 198,186 204,192 16,192" fill="${SK.rugl}" opacity=".55"/>`;
-  const leg=fem?20:15;o+=ln(J.p,J.k,leg+2,cs)+ln(J.k,J.f,leg+2,cs)+ln(J.p,J.k,leg,cl)+ln(J.k,J.f,leg,cl);
-  if(fem&&(pose==="stand"||pose==="standC"||pose==="standS"||pose==="takS"||pose==="takE"))o+=`<path d="M${J.p[0]-16} ${J.p[1]} L${J.f[0]-18} ${J.f[1]} L${J.f[0]+18} ${J.f[1]} L${J.p[0]+16} ${J.p[1]}Z" fill="${cl}" stroke="${cs}"/>`;
-  if(pose==="sajda"||pose==="ruku"||pose==="jalsa"||pose==="tawar"||pose==="salam")o+=`<ellipse cx="${J.f[0]}" cy="${J.f[1]+2}" rx="9" ry="5" fill="${SK.m}"/>`;else o+=`<ellipse cx="${J.f[0]-6}" cy="${J.f[1]+1}" rx="11" ry="5" fill="${SK.m}"/>`;
-  o+=ln(J.s,J.p,fem?32:28,cs)+ln(J.s,J.p,fem?30:26,cl);
-  o+=ln(J.s,J.e,11,cs)+ln(J.e,J.a,10,cs)+ln(J.s,J.e,9,cl)+ln(J.e,J.a,8,cl)+`<circle cx="${J.a[0]}" cy="${J.a[1]}" r="6" fill="${SK.m}"/>`;
-  if(finger)o+=ln(J.a,[J.a[0]-3,J.a[1]-16],4,SK.m);
-  o+=`<circle cx="${J.h[0]}" cy="${J.h[1]}" r="15" fill="${SK.m}"/>`;
-  if(fem){o+=`<path d="M${J.h[0]-19} ${J.h[1]+4} A19 19 0 1 1 ${J.h[0]+19} ${J.h[1]+4} L${J.s[0]+16} ${J.s[1]+16} L${J.s[0]-16} ${J.s[1]+16}Z" fill="${SK.hj}"/><ellipse cx="${J.h[0]-4}" cy="${J.h[1]+1}" rx="9" ry="11" fill="${SK.m}"/><circle cx="${J.h[0]-8}" cy="${J.h[1]-1}" r="1.5" fill="#222"/>`}
-  else o+=`<path d="M${J.h[0]-15} ${J.h[1]-2} A15 15 0 0 1 ${J.h[0]+15} ${J.h[1]-2}Z" fill="#fff" stroke="#bbb"/><circle cx="${J.h[0]-6}" cy="${J.h[1]+1}" r="1.6" fill="#222"/><path d="M${J.h[0]-10} ${J.h[1]+8} q4 10 12 6" fill="none" stroke="#4a3322" stroke-width="3"/>`;
-  return o+`</svg>`}
-// ---- front figure for wudu ----
-function wfig(part,fem){const hl=(ids)=>ids.includes(part)?`stroke="#1ea7e8" stroke-width="3.5" class="slP"`:`stroke="#0002" stroke-width="1"`;const dr=[[100,0],[120,10],[110,22]].map((d,i)=>`<text x="${d[0]+(part==="feet"?-20:0)}" y="${[40,170,110,60,80,20,100,150][ {hands:2,mouth:3,nose:3,face:3,arms:4,head:0,ears:0,feet:7,start:1,done:1}[part]||0 ]+d[1]*0}" class="slD" style="animation-delay:${i*.3}s">💧</text>`).join("");
-  let o=`<svg viewBox="0 0 220 200" class="slF"><rect width="220" height="200" rx="14" fill="#e6f3fa"/>`;
-  o+=`<rect x="84" y="150" width="20" height="40" rx="9" fill="${SK.m}" ${hl(["feet"])}/><rect x="116" y="150" width="20" height="40" rx="9" fill="${SK.m}" ${hl(["feet"])}/><rect x="86" y="100" width="48" height="60" rx="6" fill="${fem?"#efe3f7":SK.c}" stroke="#0002"/>`;
-  o+=`<rect x="58" y="74" width="16" height="62" rx="8" fill="${SK.m}" ${hl(["arms","hands"])}/><rect x="146" y="74" width="16" height="62" rx="8" fill="${SK.m}" ${hl(["arms","hands"])}/><circle cx="66" cy="140" r="9" fill="${SK.m}" ${hl(["hands"])}/><circle cx="154" cy="140" r="9" fill="${SK.m}" ${hl(["hands"])}/>`;
-  o+=`<rect x="80" y="62" width="60" height="50" rx="14" fill="${fem?"#efe3f7":SK.c}" stroke="#0002"/>`;
-  o+=`<circle cx="110" cy="38" r="26" fill="${SK.m}" ${hl(["face"])}/>`;
-  o+=fem?`<path d="M80 40 A30 30 0 1 1 140 40 L146 76 L74 76Z" fill="${SK.hj}" opacity=".95"/><ellipse cx="110" cy="42" rx="19" ry="23" fill="${SK.m}" ${hl(["face"])}/>`:`<path d="M84 30 A26 26 0 0 1 136 30Z" fill="#fff" stroke="#bbb" ${hl(["head"])}/>`;
-  o+=`<circle cx="102" cy="40" r="2.4" fill="#222"/><circle cx="118" cy="40" r="2.4" fill="#222"/><ellipse cx="110" cy="48" rx="3" ry="4" fill="#d79e78" ${hl(["nose"])}/><ellipse cx="110" cy="58" rx="7" ry="3" fill="#c0504d" ${hl(["mouth"])}/><ellipse cx="83" cy="44" rx="4" ry="7" fill="${SK.m}" ${hl(["ears"])}/><ellipse cx="137" cy="44" rx="4" ry="7" fill="${SK.m}" ${hl(["ears"])}/>`;
-  return o+dr+`</svg>`}
+const FRONT=["nya","stand","standC","standS","takS","takE","salam","wHands","wMouth","wNose","wFace","wArms","wHead","wEars","wFeet","wStart"];
+function ffig(pose,fem,hl){
+ const skin=SK.m,cl=fem?"#9b79cc":"#fbfbf6",cs=fem?"#5e3f8c":"#b3b09e",hj="#7b57ac";
+ const arm=(s,e,h)=>`<path d="M${s} L${e} L${h}" fill="none" stroke="${cs}" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/><path d="M${s} L${e} L${h}" fill="none" stroke="${cl}" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>`;
+ const hnd=(x,y,r=6.5)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${skin}" stroke="#0002"/>`;
+ let A="",H="";
+ const P={nya:[["90,72","84,100","86,128"],["130,72","136,100","134,128"],[[86,130],[134,130]]],
+  standS:[["90,72","84,100","86,128"],["130,72","136,100","134,128"],[[86,130],[134,130]]],
+  salam:[["90,72","84,100","86,128"],["130,72","136,100","134,128"],[[86,130],[134,130]]],
+  stand:[["90,72","78,104","106,120"],["130,72","142,104","116,120"],[[107,120],[115,120]]],
+  standC:[["90,72","78,86","106,94"],["130,72","142,86","116,94"],[[107,94],[115,94]]],
+  takS:[["90,72","70,90","80,64"],["130,72","150,90","140,64"],[[80,60],[140,60]]],
+  takE:[["90,72","70,76","82,46"],["130,72","150,76","138,46"],[[82,44],[138,44]]],
+  wHands:[["90,72","80,104","106,120"],["130,72","140,104","116,120"],[[107,120],[115,120]]],
+  wMouth:[["90,72","84,100","86,128"],["130,72","150,90","118,58"],[[86,130],[118,56]]],
+  wNose:[["90,72","84,100","86,128"],["130,72","150,86","114,50"],[[86,130],[114,48]]],
+  wFace:[["90,72","74,70","100,46"],["130,72","146,70","120,46"],[[100,44],[120,44]]],
+  wArms:[["90,72","84,100","86,128"],["130,72","140,98","104,112"],[[86,130],[100,114]]],
+  wHead:[["90,72","84,100","86,128"],["130,72","150,66","116,24"],[[86,130],[114,22]]],
+  wEars:[["90,72","72,66","84,44"],["130,72","148,66","136,44"],[[84,42],[136,42]]],
+  wFeet:[["90,72","84,100","86,128"],["130,72","136,100","134,128"],[[86,130],[134,130]]],
+  wStart:[["90,72","78,104","106,120"],["130,72","142,104","116,120"],[[107,120],[115,120]]]};
+ const q=P[pose]||P.stand;
+ let o=`<svg viewBox="34 0 186 200" class="slF"><rect x="34" width="186" height="200" rx="14" fill="${SK.bg}"/><polygon points="26,184 194,184 206,196 14,196" fill="#b3342f"/><polygon points="34,186 186,186 194,192 26,192" fill="#e0a43a" opacity=".6"/>`;
+ o+=`<ellipse cx="96" cy="184" rx="12" ry="5" fill="${skin}"/><ellipse cx="124" cy="184" rx="12" ry="5" fill="${skin}"/>`;
+ o+=`<path d="M86 66 Q110 58 134 66 L150 180 L70 180Z" fill="${cl}" stroke="${cs}" stroke-width="2"/>`;
+ if(!fem)o+=`<line x1="110" y1="68" x2="110" y2="110" stroke="${cs}" stroke-width="1.5"/>`;
+ o+=arm(q[0][0],q[0][1],q[0][2])+arm(q[1][0],q[1][1],q[1][2])+hnd(q[2][0][0],q[2][0][1])+hnd(q[2][1][0],q[2][1][1]);
+ const dx=pose==="salam"?7:0;
+ if(fem){o+=`<path d="M110 12 C76 12 72 50 76 84 L144 84 C148 50 144 12 110 12Z" fill="${hj}" stroke="${cs}" stroke-width="1.5"/><ellipse cx="${110+dx}" cy="44" rx="14" ry="18" fill="${skin}"/>`}
+ else{o+=`<circle cx="110" cy="40" r="18" fill="${skin}"/><path d="M92 36 A18 15 0 0 1 128 36 Z" fill="#fff" stroke="#aaa"/><path d="M96 52 Q110 68 124 52 Q110 60 96 52Z" fill="#3b2a1c"/>`}
+ o+=`<circle cx="${103+dx}" cy="42" r="1.9" fill="#222"/><circle cx="${117+dx}" cy="42" r="1.9" fill="#222"/><path d="M${106+dx} ${fem?54:56} q4 3 8 0" fill="none" stroke="#a5452f" stroke-width="1.6"/>`;
+ // insets
+ const ib=(cx,cy,inner)=>`<circle cx="${cx}" cy="${cy}" r="22" fill="#fff" stroke="#d1a63a" stroke-width="2"/>${inner}`;
+ const hands=(cx,cy)=>`<ellipse cx="${cx}" cy="${cy+4}" rx="15" ry="7" fill="${skin}" stroke="#0003"/><ellipse cx="${cx+2}" cy="${cy-3}" rx="13" ry="6" fill="#f4cfae" stroke="#0003"/>`;
+ const palm=(cx,cy)=>`<ellipse cx="${cx}" cy="${cy+4}" rx="8" ry="10" fill="${skin}" stroke="#0003"/>`+[-9,-4,1,6].map(d=>`<rect x="${cx+d-2}" y="${cy-14}" width="4" height="13" rx="2" fill="${skin}" stroke="#0003"/>`).join("");
+ if(pose==="nya")o+=ib(184,40,`<rect x="170" y="28" width="28" height="26" fill="#222"/><rect x="170" y="35" width="28" height="4" fill="#d1a63a"/>`);
+ else if(pose==="takE"||pose==="takS")o+=ib(184,40,palm(184,42));
+ else if(pose==="stand"||pose==="standC"||pose==="wHands"||pose==="wStart")o+=ib(184,40,hands(184,40));
+ if(hl){const M={wHands:[110,120,24],wStart:[110,120,24],wMouth:[110,56,13],wNose:[110,49,9],wFace:[110,42,26],wArms:[90,110,22],wHead:[110,18,20],wEars:[110,42,36],wFeet:[110,184,34]}[hl];
+  if(M){o+=`<ellipse cx="${M[0]}" cy="${M[1]}" rx="${M[2]}" ry="${hl==="wEars"?20:Math.min(M[2],24)}" fill="none" stroke="#1ea7e8" stroke-width="3.5" class="slP"/>`;
+   if(hl!=="wStart")o+=[0,1,2].map(i=>`<text x="${M[0]-12+i*12}" y="${M[1]-4}" class="slD" style="animation-delay:${i*.35}s">💧</text>`).join("")}}
+ return o+`</svg>`}
+function fig(pose,fem,finger){
+ if(FRONT.includes(pose))return ffig(pose,fem);
+ const J=PO[pose]||PO.stand,cl=fem?"#9b79cc":SK.c,cs=fem?"#5e3f8c":SK.cs;let o=`<svg viewBox="0 0 220 200" class="slF"><rect width="220" height="200" rx="14" fill="${SK.bg}"/><polygon points="14,186 206,186 214,196 6,196" fill="#b3342f"/><polygon points="22,186 198,186 204,192 16,192" fill="#e0a43a" opacity=".55"/>`;
+ const leg=fem?20:15;o+=ln(J.p,J.k,leg+2,cs)+ln(J.k,J.f,leg+2,cs)+ln(J.p,J.k,leg,cl)+ln(J.k,J.f,leg,cl);
+ o+=`<ellipse cx="${J.f[0]}" cy="${J.f[1]+2}" rx="9" ry="5" fill="${SK.m}"/>`;
+ o+=ln(J.s,J.p,fem?32:28,cs)+ln(J.s,J.p,fem?30:26,cl);
+ o+=ln(J.s,J.e,12,cs)+ln(J.e,J.a,11,cs)+ln(J.s,J.e,10,cl)+ln(J.e,J.a,9,cl)+`<circle cx="${J.a[0]}" cy="${J.a[1]}" r="6" fill="${SK.m}" stroke="#0002"/>`;
+ if(finger)o+=ln(J.a,[J.a[0]-3,J.a[1]-16],4,SK.m);
+ o+=`<circle cx="${J.h[0]}" cy="${J.h[1]}" r="15" fill="${SK.m}"/>`;
+ if(fem)o+=`<path d="M${J.h[0]-19} ${J.h[1]+4} A19 19 0 1 1 ${J.h[0]+19} ${J.h[1]+4} L${J.s[0]+16} ${J.s[1]+16} L${J.s[0]-16} ${J.s[1]+16}Z" fill="#7b57ac"/><ellipse cx="${J.h[0]-4}" cy="${J.h[1]+1}" rx="9" ry="11" fill="${SK.m}"/><circle cx="${J.h[0]-8}" cy="${J.h[1]-1}" r="1.6" fill="#222"/>`;
+ else o+=`<path d="M${J.h[0]-15} ${J.h[1]-2} A15 15 0 0 1 ${J.h[0]+15} ${J.h[1]-2}Z" fill="#fff" stroke="#bbb"/><circle cx="${J.h[0]-6}" cy="${J.h[1]+1}" r="1.7" fill="#222"/><path d="M${J.h[0]-10} ${J.h[1]+8} q4 10 12 6" fill="none" stroke="#3b2a1c" stroke-width="3"/>`;
+ const ib=(cy,inner)=>`<circle cx="198" cy="${cy}" r="17" fill="#fff" stroke="#d1a63a" stroke-width="2"/>${inner}`;
+ if(pose==="sajda")o+=ib(34,`<circle cx="194" cy="36" r="9" fill="${SK.m}"/><circle cx="190" cy="40" r="2" fill="#a5452f"/><rect x="182" y="45" width="30" height="4" fill="#b3342f"/>`)+ib(76,`<ellipse cx="198" cy="78" rx="11" ry="5" fill="${SK.m}" stroke="#0003"/><ellipse cx="198" cy="72" rx="9" ry="4" fill="#f4cfae" stroke="#0003"/>`)+ib(118,`<path d="M186 124 q6-14 14-8 q6 4 8 8z" fill="${SK.m}" stroke="#0003"/>`);
+ if(pose==="ruku")o+=ib(34,`<ellipse cx="198" cy="40" rx="11" ry="6" fill="${SK.m}" stroke="#0003"/>`+[-8,-3,2,7].map(d=>`<rect x="${196+d-1}" y="42" width="3" height="10" rx="1.5" fill="${SK.m}" stroke="#0003"/>`).join(""));
+ if(pose==="jalsa"||pose==="tawar")o+=ib(34,`<ellipse cx="198" cy="38" rx="11" ry="6" fill="${SK.m}" stroke="#0003"/>`+(finger?`<rect x="196" y="22" width="4" height="14" rx="2" fill="${SK.m}" stroke="#0003"/>`:""));
+ return o+`</svg>`}
+function wfig(part,fem){const M={start:"wStart",hands:"wHands",mouth:"wMouth",nose:"wNose",face:"wFace",arms:"wArms",head:"wHead",ears:"wEars",feet:"wFeet",done:"stand"};const p=M[part]||"stand";return ffig(p,fem,p)}
 const sty=document.createElement("style");sty.textContent=`.slF{width:100%;max-width:340px;display:block;margin:0 auto;border-radius:16px}.slP{animation:slPu 1s ease-in-out infinite}@keyframes slPu{50%{stroke-opacity:.35}}.slD{font-size:15px;animation:slDr 1.6s ease-in infinite;opacity:0}@keyframes slDr{0%{transform:translateY(-8px);opacity:0}30%{opacity:1}100%{transform:translateY(16px);opacity:0}}
-.slT{display:flex;gap:6px;margin:6px 0 8px}.slT button{flex:1;border:0;border-radius:12px;padding:9px 2px;font:inherit;font-size:12.5px;background:var(--surface2);color:var(--fg)}.slT button[aria-pressed=true]{background:linear-gradient(135deg,#1c62a8,#2f7fd1);color:#fff;font-weight:700}
-.slC{background:var(--surface2);border-radius:16px;padding:12px;margin:8px 0}.slAr{font-family:MQ,Amiri,'Amiri Quran',serif;font-size:24px;line-height:2.2;text-align:center;direction:rtl;color:var(--gold,#a87912)}.slLt{text-align:center;direction:ltr;font-size:13px;color:var(--muted)}.slDf{background:#2f7fd122;border-inline-start:4px solid #2f7fd1;padding:8px 10px;border-radius:10px;font-size:13px;line-height:1.9;margin-top:8px}.slBar{height:8px;background:var(--surface2);border-radius:5px;overflow:hidden}.slBar i{display:block;height:100%;background:#2f7fd1}.slTb{width:100%;border-collapse:collapse;font-size:12.5px}.slTb td,.slTb th{border:1px solid #8884;padding:5px;text-align:center}`;document.head.appendChild(sty);
+.slT{display:flex;gap:6px;margin:6px 0 8px}.slT button{flex:1;border:0;border-radius:12px;padding:8px 1px;font:inherit;font-size:11.5px;background:var(--surface2);color:var(--fg)}.slT button[aria-pressed=true]{background:linear-gradient(135deg,#1c62a8,#2f7fd1);color:#fff;font-weight:700}
+.slC{background:var(--surface2);border-radius:16px;padding:12px;margin:8px 0}.slAr{font-family:MQ,Amiri,'Amiri Quran',serif;font-size:24px;line-height:2.2;text-align:center;direction:rtl;color:var(--gold,#a87912)}.slLt{text-align:center;direction:ltr;font-size:13px;color:var(--muted)}.slDf{background:#2f7fd122;border-inline-start:4px solid #2f7fd1;padding:8px 10px;border-radius:10px;font-size:13px;line-height:1.9;margin-top:8px}.slBar{height:8px;background:var(--surface2);border-radius:5px;overflow:hidden}.slBar i{display:block;height:100%;background:#2f7fd1}.slPg{display:grid;grid-template-columns:1fr 1fr;gap:8px}.slPc{background:var(--surface2);border-radius:14px;padding:5px;position:relative;font-size:11.5px;line-height:1.7;text-align:center}.slPc b{position:absolute;top:6px;inset-inline-start:6px;background:#12305c;color:#fff;border-radius:50%;width:22px;height:22px;line-height:22px;font-size:12px;z-index:2}.slPw{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.slTb{width:100%;border-collapse:collapse;font-size:12.5px}.slTb td,.slTb th{border:1px solid #8884;padding:5px;text-align:center}`;document.head.appendChild(sty);
 // ---- texts ----
 const FAT=["بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ ۝ الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ ۝ الرَّحْمَٰنِ الرَّحِيمِ ۝ مَالِكِ يَوْمِ الدِّينِ ۝ إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ ۝ اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ ۝ صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ","Bismillahir-Rahmanir-Rahim. Alhamdu lillahi Rabbil-'alamin. Ar-Rahmanir-Rahim. Maliki yawmid-din. Iyyaka na'budu wa iyyaka nasta'in. Ihdinas-siratal-mustaqim. Siratal-ladhina an'amta 'alayhim ghayril-maghdubi 'alayhim wa lad-dallin.","به نام خدای بخشندهٔ مهربان. ستایش خدای پروردگار جهانیان را. بخشنده و مهربان. مالک روز جزا. تنها تو را می‌پرستیم و تنها از تو یاری می‌جوییم. ما را به راه راست هدایت کن؛ راه کسانی که بر آنان نعمت دادی، نه راه خشم‌گرفتگان و نه گمراهان."];
 const SUR=[["قُلْ هُوَ اللَّهُ أَحَدٌ ۝ اللَّهُ الصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ","Qul huwa Allahu ahad. Allahus-samad. Lam yalid wa lam yulad. Wa lam yakun lahu kufuwan ahad.","بگو: او خدای یکتاست؛ خدای بی‌نیاز؛ نزاده و زاده نشده؛ و هیچ‌کس همتای او نیست. (اخلاص)"],["إِنَّا أَعْطَيْنَاكَ الْكَوْثَرَ ۝ فَصَلِّ لِرَبِّكَ وَانْحَرْ ۝ إِنَّ شَانِئَكَ هُوَ الْأَبْتَرُ","Inna a'taynakal-kawthar. Fasalli li-Rabbika wanhar. Inna shani'aka huwal-abtar.","ما به تو کوثر دادیم؛ پس برای پروردگارت نماز بخوان و قربانی کن؛ دشمن تو بی‌نسل است. (کوثر)"]];
@@ -11281,7 +11320,7 @@ function hand(mz,fem){if(mz==="maliki")return ["standS","دست‌ها را در
   return fem?["standC","(زنان در حنفی) دست‌ها را روی سینه بگذارید: کف دست راست روی پشت دست چپ.","در حنفی زنان: روی سینه."]:["stand","دست‌ها را زیر ناف ببندید: کف دست راست روی پشت دست چپ؛ انگشت کوچک و شست راست دور مچ چپ، سه انگشت دیگر روی ساعد.","در حنفی مردان: زیر ناف."]}
 function steps(mz,fem,n,sun){
   const S_=[],A=(o)=>S_.push(o),hd=hand(mz,fem),high=(mz==="hanafi"&&!fem)?"takE":"takS";
-  A({pose:"stand",t:"نیت و ایستادن",d:"رو به قبله بایستید، نگاه به جای سجده، پاها را به‌اندازهٔ چهار انگشت باز کنید. نیت در دل است؛ لازم نیست بلند گفته شود (مثلاً: «دو رکعت نماز فجر را برای خدا می‌خوانم»).",ar:"",lt:"",m:"",df:"نیت جای آن دل است و در همهٔ مذاهب به زبان آوردنش لازم نیست."});
+  A({pose:"nya",t:"نیت و ایستادن",d:"رو به قبله بایستید، نگاه به جای سجده، پاها را به‌اندازهٔ چهار انگشت باز کنید. نیت در دل است؛ لازم نیست بلند گفته شود (مثلاً: «دو رکعت نماز فجر را برای خدا می‌خوانم»).",ar:"",lt:"",m:"",df:"نیت جای آن دل است و در همهٔ مذاهب به زبان آوردنش لازم نیست."});
   A({pose:high,t:"تکبیر تحریمه",d:mz==="hanafi"?(fem?"دست‌ها را تا برابر شانه بالا ببرید (زنان) و «الله اکبر» بگویید.":"دست‌ها را تا برابر نرمهٔ گوش بالا ببرید، کف دست‌ها رو به قبله، و «الله اکبر» بگویید."):"دست‌ها را تا برابر شانه بالا ببرید، کف دست‌ها رو به قبله، و «الله اکبر» بگویید.",ar:"اللَّهُ أَكْبَرُ",lt:"Allahu Akbar",m:"خدا بزرگ‌تر است.",df:mz==="hanafi"?"حنفی: مردان تا نرمهٔ گوش، زنان تا شانه؛ دست‌ها را سپس زیر ناف/روی سینه می‌بندند.":"شافعی، مالکی، حنبلی: تا برابر شانه (و در رکوع و برخاستن از رکوع نیز در شافعی و حنبلی)."});
   A({pose:hd[0],t:"قیام و بستن دست‌ها",d:hd[1],ar:"",lt:"",m:"",df:hd[2]});
   if(mz==="shafii")A({pose:hd[0],t:"دعای افتتاح",d:"آهسته بخوانید.",ar:"وَجَّهْتُ وَجْهِيَ لِلَّذِي فَطَرَ السَّمَاوَاتِ وَالْأَرْضَ حَنِيفًا وَمَا أَنَا مِنَ الْمُشْرِكِينَ، إِنَّ صَلَاتِي وَنُسُكِي وَمَحْيَايَ وَمَمَاتِي لِلَّهِ رَبِّ الْعَالَمِينَ",lt:"Wajjahtu wajhiya lilladhi fataras-samawati wal-arda hanifan…",m:"روی خود را به سوی آن که آسمان‌ها و زمین را آفرید کردم، یکتاپرست؛ و من از مشرکان نیستم؛ نماز و عبادتم و زندگی و مرگم برای خدا پروردگار جهانیان است.",df:"شافعی: دعای افتتاح (استفتاح) سنت است؛ دعای «سبحانک اللهم» نیز نقل شده."});
@@ -11296,7 +11335,7 @@ function steps(mz,fem,n,sun){
     A({pose:"ruku",t:"رکوع",d:"با «الله اکبر» خم شوید؛ کمر و سر در یک امتداد، دست‌ها روی زانوها با انگشتان باز"+(fem?" (زنان: کمی کمتر خم و اعضا را جمع‌تر نگه دارند).":"."),ar:"سُبْحَانَ رَبِّيَ الْعَظِيمِ",lt:"Subhana Rabbiyal-'Azim (3×)",m:"پاک است پروردگار بزرگ من. (سه بار)",df:mz==="hanafi"?"حنفی: در رکوع دست‌ها بالا برده نمی‌شود؛ رفع یدین فقط در تکبیر آغاز.":mz==="maliki"?"مالکی: رفع یدین فقط در تکبیر آغاز (مشهور).":"شافعی و حنبلی: در رکوع و برخاستن از آن دست‌ها تا شانه بالا می‌روند."});
     A({pose:mz==="maliki"?"standS":"standS",t:"برخاستن از رکوع (قومه)",d:"راست بایستید و دست‌ها را رها کنید.",ar:"سَمِعَ اللَّهُ لِمَنْ حَمِدَهُ ... رَبَّنَا لَكَ الْحَمْدُ",lt:"Sami'allahu liman hamidah… Rabbana lakal-hamd",m:"خدا ستایش‌کنندهٔ خود را شنید؛ پروردگارا ستایش تو راست.",df:"حنفی: امام فقط «سمع الله لمن حمده» می‌گوید و مقتدی «ربنا لک الحمد»؛ تنها‌خوان هر دو."});
     A({pose:"sajda",t:"سجدهٔ اول",d:"با «الله اکبر» به سجده بروید: زانوها، دست‌ها، سپس بینی و پیشانی بر زمین؛ هفت عضو: پیشانی و بینی، دو کف دست، دو زانو، انگشتان دو پا."+(fem?" (زنان: آرنج‌ها را به پهلو و شکم را به ران‌ها بچسبانند.)":" آرنج‌ها را از زمین و پهلوها دور نگه دارید."),ar:"سُبْحَانَ رَبِّيَ الْأَعْلَى",lt:"Subhana Rabbiyal-A'la (3×)",m:"پاک است پروردگار بلندمرتبهٔ من. (سه بار)",df:"در همهٔ مذاهب سجده بر هفت عضو است."});
-    A({pose:"jalsa",t:"نشستن میان دو سجده",d:"با «الله اکبر» بنشینید: روی پای چپ بنشینید و پای راست را بر انگشتان به‌سوی قبله نصب کنید (افتراش)."+(mz==="hanafi"&&fem?" (زنان حنفی: روی ران چپ بنشینند و پاها را از سمت راست بیرون بیاورند.)":""),ar:mz==="hanafi"?"":"رَبِّ اغْفِرْ لِي",lt:mz==="hanafi"?"":"Rabbighfir li",m:mz==="hanafi"?"":"پروردگارا مرا بیامرز.",df:mz==="hanafi"?"حنفی: ذکر مخصوص در فرض ندارد؛ لحظه‌ای آرام بنشینید.":"شافعی، مالکی، حنبلی: «رب اغفر لی»."});
+    A({pose:fem&&mz==="hanafi"?"tawar":"jalsa",t:"نشستن میان دو سجده",d:"با «الله اکبر» بنشینید: روی پای چپ بنشینید و پای راست را بر انگشتان به‌سوی قبله نصب کنید (افتراش)."+(mz==="hanafi"&&fem?" (زنان حنفی: روی ران چپ بنشینند و پاها را از سمت راست بیرون بیاورند.)":""),ar:mz==="hanafi"?"":"رَبِّ اغْفِرْ لِي",lt:mz==="hanafi"?"":"Rabbighfir li",m:mz==="hanafi"?"":"پروردگارا مرا بیامرز.",df:mz==="hanafi"?"حنفی: ذکر مخصوص در فرض ندارد؛ لحظه‌ای آرام بنشینید.":"شافعی، مالکی، حنبلی: «رب اغفر لی»."});
     A({pose:"sajda",t:"سجدهٔ دوم",d:"با «الله اکبر» دوباره به سجده بروید و ذکر را سه بار بگویید.",ar:"سُبْحَانَ رَبِّيَ الْأَعْلَى",lt:"Subhana Rabbiyal-A'la (3×)",m:"پاک است پروردگار بلندمرتبهٔ من.",df:""});
     if(r===2&&n>2)A({pose:fem&&mz==="hanafi"?"tawar":"jalsa",t:"تشهد (نشستن اول)",d:"بنشینید و تشهد را بخوانید؛ در «لا إله» انگشت اشاره را بالا ببرید و در «إلا الله» پایین بیاورید (حنفی). سپس بدون سلام برای رکعت بعد برخیزید.",ar:mz==="shafii"?TASH.s[0]:TASH.d[0],lt:mz==="shafii"?TASH.s[1]:TASH.d[1],m:mz==="shafii"?TASH.s[2]:TASH.d[2],fg:1,df:"در نماز سه و چهار رکعتی بعد از رکعت دوم فقط تشهد؛ درود در تشهد آخر. شافعی: در تشهد اول درود هم سنت است."});
   }
@@ -11326,7 +11365,7 @@ Object.assign(TLBL,{t_salah:tx("آموزش تصویری نماز و وضو (چه
 if(!TOOLS.find(t=>t[0]==="t_salah"))TOOLS.unshift(["t_salah","🕌","t_salah"]);
 window.v_t_salah=function(v){
   const z=S.sl=Object.assign({mz:0,fem:0,n:2,sun:0},S.sl||{});const mzk=MZ[z.mz][0],fem=!!z.fem;
-  sub(v,"🕌 "+esc(TLBL.t_salah),`<div class="slT">${[["salah","🕌",tx("نماز","Prayer")],["wudu","💧",tx("وضو","Wudu")],["table","📋",tx("رکعت‌ها","Rak'ahs")],["tips","✅",tx("نکته‌ها","Tips")]].map(a=>`<button data-tb="${a[0]}" aria-pressed="${st.tab===a[0]}">${a[1]}<br>${esc(a[2])}</button>`).join("")}</div>
+  sub(v,"🕌 "+esc(tx("آموزش نماز و وضو","Prayer & wudu")),`<div class="slT">${[["salah","🕌",tx("نماز","Prayer")],["poster","🖼️",tx("پوستر","Poster")],["wudu","💧",tx("وضو","Wudu")],["table","📋",tx("رکعت‌ها","Rak'ahs")],["tips","✅",tx("نکته‌ها","Tips")]].map(a=>`<button data-tb="${a[0]}" aria-pressed="${st.tab===a[0]}">${a[1]}<br>${esc(a[2])}</button>`).join("")}</div>
   <div class="chips">${MZ.map((m,i)=>`<button class="chip" data-mz="${i}" aria-pressed="${z.mz===i}">${esc(tx(m[1],m[2]))}</button>`).join("")}</div><div class="chips" style="margin-top:6px"><button class="chip" data-g="0" aria-pressed="${!z.fem}">👨 ${esc(tx("مرد / پسر","Male"))}</button><button class="chip" data-g="1" aria-pressed="${!!z.fem}">👩 ${esc(tx("زن / دختر","Female"))}</button></div><div id="slB"></div>`);
   $("tBack").onclick=()=>{clearInterval(st.t);st.play=0;go("tools")};
   v.querySelectorAll("[data-tb]").forEach(b=>b.onclick=()=>{st.tab=b.dataset.tb;st.i=0;clearInterval(st.t);st.play=0;renderView()});
@@ -11345,6 +11384,11 @@ window.v_t_salah=function(v){
     const sp=$("slSp");if(sp)sp.onclick=()=>{try{speak(s.ar.slice(0,400),"ar-SA")}catch(e){toast("TTS")}};
     B.querySelectorAll("[data-j]").forEach(e=>e.onclick=()=>{st.i=+e.dataset.j;viewer(L,isW)})};
   if(st.tab==="salah")viewer(steps(mzk,fem,z.n,z.sun),0);
+  else if(st.tab==="poster"){const hd=hand(mzk,fem),hi=(mzk==="hanafi"&&!fem)?"takE":"takS",jp=fem&&mzk==="hanafi"?"tawar":"jalsa";
+    const PL=[["نیت، رو به قبله، نگاه به جای سجده","nya"],[mzk==="hanafi"?(fem?"تکبیر: دست‌ها تا شانه":"تکبیر: دست‌ها تا نرمهٔ گوش"):"تکبیر: دست‌ها تا شانه",hi],["قیام: "+hd[2].replace(/^در [^:]*: ?/,""),hd[0]],["رکوع: پشت صاف، دست‌ها روی زانوها","ruku"],["برخاستن از رکوع و ایستادن","standS"],["سجدهٔ اول: پیشانی، بینی، دو دست، دو زانو، انگشتان پا","sajda"],["نشستن میان دو سجده","jalsa0"],["سجدهٔ دوم","sajda"],["قعده و تشهد: انگشت اشاره","tash"],["سلام به راست و چپ","salam"]];
+    B.innerHTML=`<div class="slC" style="padding:8px"><div class="slAr" style="font-size:17px;line-height:1.8;color:inherit">${esc(tx("آموزش نماز","Prayer"))} — ${esc(tx(MZ[z.mz][1],MZ[z.mz][2]))} (${esc(fem?tx("بانوان","Women"):tx("مردان","Men"))})</div><div class="slPg">${PL.map((x,i)=>`<div class="slPc"><b>${N(i+1)}</b>${fig(x[1]==="jalsa0"?jp:x[1]==="tash"?jp:x[1],fem,x[1]==="tash")}<div>${esc(x[0])}</div></div>`).join("")}</div></div>
+    <div class="slC"><b>${esc(tx("آموزش وضو","Wudu"))} (${esc(fem?tx("بانوان","Women"):tx("مردان","Men"))})</b><div class="slPg" style="margin-top:6px">${WU(mzk,fem).filter((q,i,a)=>q.t!=="ترتیب و پایان"&&q.t!=="دعای بعد از وضو").map((q,i)=>`<div class="slPc"><b>${N(i+1)}</b>${wfig(q.p,fem)}<div>${esc(q.t.replace(/ \(فرض\)/,""))}</div></div>`).join("")}</div></div>
+    <div class="slC"><b>${esc(tx("رکعت‌های فرض","Fard rak'ahs"))}</b><table class="slTb" style="margin-top:6px"><tr>${TBL[mzk].map(r=>`<th>${esc(r[0])}</th>`).join("")}</tr><tr>${TBL[mzk].map(r=>`<td>${esc(r[2])}</td>`).join("")}</tr></table><p class="muted" style="font-size:12px;margin-top:6px">${esc(tx("نمازهای نافله و مستحب اضافه‌اند و با رکعت‌های واجب مخلوط نمی‌شوند. جزئیات بر اساس آموزش رایج هر مذهب است و ممکن است اندکی متفاوت باشد.","Nafl prayers are extra."))}</p></div>`}
   else if(st.tab==="wudu"){viewer(WU(mzk,fem),1);B.insertAdjacentHTML("beforeend",`<div class="slC"><b>${esc(tx("وضو را می‌شکند:","Breaks wudu:"))}</b><p style="line-height:2">${esc(NULL[mzk])}</p></div>`)}
   else if(st.tab==="table"){B.innerHTML=`<div class="slC"><b>${esc(tx("رکعت‌های نمازهای روزانه (مشهورِ مذهب)","Daily rak'ahs"))} — ${esc(tx(MZ[z.mz][1],MZ[z.mz][2]))}</b><table class="slTb" style="margin-top:8px"><tr><th>${esc(tx("نماز","Prayer"))}</th><th>${esc(tx("پیش از فرض","Before"))}</th><th>${esc(tx("فرض","Fard"))}</th><th>${esc(tx("پس از فرض","After"))}</th></tr>${TBL[mzk].map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</table><p class="muted" style="font-size:12px">${esc(tx("جمعه: ۲ فرض (پس از خطبه). عید: ۲ رکعت با تکبیرات زائد (حنفی ۶، شافعی ۱۲). جنازه: ۴ تکبیر بدون رکوع و سجود. شمارهٔ سنت‌ها در منابع مختلف کمی تفاوت دارد؛ از عالم خود بپرسید.","Friday 2 fard; Eid 2 rak'ahs; funeral 4 takbirs."))}</p></div>`}
   else{B.innerHTML=`<div class="slC"><b>${esc(tx("اشتباه‌های رایج","Common mistakes"))}</b>${MIST.map(m=>`<p style="line-height:2;margin:6px 0">• ${esc(m)}</p>`).join("")}<p class="muted" style="font-size:12px">${esc(tx("این بخش آموزشی و خلاصه است؛ برای جزئیات فقهی به عالم مورد اعتماد مراجعه کنید. تصویرها طرح‌واره‌اند و عکس واقعی نیستند.","Educational summary; consult a scholar. Figures are schematic."))}</p></div><button class="btn" id="slQz" style="width:100%">🏆 ${esc(tx("آزمون نماز","Prayer quiz"))}</button>`;$("slQz").onclick=()=>{S.qz2=S.qz2||{best:{},stars:0,cat:"all"};S.qz2.cat="salah";saveS();go("t_qz2")}}

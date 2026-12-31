@@ -37,7 +37,7 @@ jobs:
       - uses: softprops/action-gh-release@v2
         with:
           tag_name: v1.${{ github.run_number }}
-          name: "تقویم نوین اسلامی - نسخه ${{ github.run_number }}"
+          name: "جنتری و تقویم نوین اسلامی افغانستان - نسخه ${{ github.run_number }}"
           files: |
             TaqvimAfghanistan.apk
             TaqvimAfghanistan.aab

@@ -7,13 +7,13 @@
  "notices": [
   {
    "approved": true,
-   "title_fa": "🕌 آموزش تصویری نماز (چهار مذهب)",
-   "title_en": "🕌 Visual prayer guide (4 madhhabs)",
-   "text_fa": "مرحله‌به‌مرحله با تصویر: حنفی، شافعی، مالکی، حنبلی؛ مرد و زن؛ متن عربی، تلفظ و ترجمه؛ پخش خودکار و صدا؛ جدول رکعت‌ها و اشتباه‌های رایج.\n📞 در صورت باگ یا مشکل با سازنده (هاشم محمدی) در ارتباط باشید: Hashem5363@gmail.com · اینستاگرام hashem_mohammadi_orginal",
-   "text_en": "Step-by-step illustrated prayer: Hanafi, Shafi'i, Maliki, Hanbali; male/female; Arabic, transliteration, meaning; auto-play and audio; rak'ah table and common mistakes.\n📞 Found a bug or problem? Contact the developer (Hashem Mohammadi): Hashem5363@gmail.com · Instagram hashem_mohammadi_orginal",
-   "btn_fa": "به‌روزرسانی و دانلود",
+   "title_fa": "🌙 ابزارهای کامل رمضان",
+   "title_en": "🌙 ابزارهای کامل رمضان",
+   "text_fa": "شمارندهٔ افطار و سحر، جدول روزهٔ ۳۰ روزه، شمارندهٔ تراویح، آب، دفتر رمضان و محاسبهٔ فدیه.\n📞 در صورت باگ یا مشکل با سازنده (هاشم محمدی) در ارتباط باشید: Hashem5363@gmail.com · اینستاگرام hashem_mohammadi_orginal",
+   "text_en": "شمارندهٔ افطار و سحر، جدول روزهٔ ۳۰ روزه، شمارندهٔ تراویح، آب، دفتر رمضان و محاسبهٔ فدیه.\n📞 در صورت باگ یا مشکل با سازنده (هاشم محمدی) در ارتباط باشید: Hashem5363@gmail.com · اینستاگرام hashem_mohammadi_orginal",
+   "btn_fa": "دانلود و معرفی به دوستان",
    "url": "https://github.com/hashem5363/Taqvim-ahle-sonat-afghanistan-hanafi/releases/latest/download/TaqvimAfghanistan.apk",
-   "img": "https://raw.githubusercontent.com/hashem5363/taqvim-ahle-sonat-afghanistan-hanafi/main/promo/salah.png",
+   "img": "https://raw.githubusercontent.com/hashem5363/taqvim-ahle-sonat-afghanistan-hanafi/main/promo/ramadan.png",
    "id": "auto-2026-12-31",
    "until": "2027-01-07"
   }

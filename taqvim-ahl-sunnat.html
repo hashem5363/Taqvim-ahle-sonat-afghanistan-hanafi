@@ -11246,6 +11246,10 @@ const PO={
  salam0:{h:[92,56],s:[102,82],p:[118,150],k:[70,160],f:[124,176],e:[92,118],a:[76,150]}};
 const ln=(a,b,w,c)=>`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
 const FRONT=["nya","stand","standC","standS","takS","takE","salam","wHands","wMouth","wNose","wFace","wArms","wHead","wEars","wFeet","wStart"];
+function face(cx,cy,k,dx,side){const e=(x)=>`<ellipse cx="${x}" cy="${cy}" rx="${3.6*k}" ry="${4.4*k}" fill="#fff" stroke="#0003" stroke-width=".6"/><circle cx="${x+(dx||0)*.3}" cy="${cy+.5}" r="${2.3*k}" fill="#3a2418"/><circle cx="${x+(dx||0)*.3+.8*k}" cy="${cy-.8*k}" r="${.8*k}" fill="#fff"/>`;
+ const bw=(x,d)=>`<path d="M${x-4*k} ${cy-7.5*k} q${4*k} ${-3*k*d} ${8*k} 0" fill="none" stroke="#3b2a1c" stroke-width="${1.5*k}" stroke-linecap="round"/>`;
+ if(side)return `${e(cx)}${bw(cx,1)}<path d="M${cx-5*k} ${cy+9*k} q${5*k} ${5*k} ${10*k} 0" fill="none" stroke="#a5452f" stroke-width="${1.6*k}" stroke-linecap="round"/><circle cx="${cx+6*k}" cy="${cy+6*k}" r="${3*k}" fill="#f08a7a" opacity=".45"/>`;
+ return `${e(cx-8*k+dx)}${e(cx+8*k+dx)}${bw(cx-8*k+dx,1)}${bw(cx+8*k+dx,1)}<path d="M${cx+dx} ${cy+3*k} q${-2*k} ${6*k} ${2*k} ${7*k}" fill="none" stroke="#c98b66" stroke-width="${1.3*k}" stroke-linecap="round"/><path d="M${cx-6*k+dx} ${cy+13*k} q${6*k} ${7*k} ${12*k} 0" fill="none" stroke="#a5452f" stroke-width="${1.8*k}" stroke-linecap="round"/><circle cx="${cx-14*k+dx}" cy="${cy+9*k}" r="${3.4*k}" fill="#f08a7a" opacity=".4"/><circle cx="${cx+14*k+dx}" cy="${cy+9*k}" r="${3.4*k}" fill="#f08a7a" opacity=".4"/>`}
 function ffig(pose,fem,hl){
  const skin=SK.m,cl=fem?"#9b79cc":"#fbfbf6",cs=fem?"#5e3f8c":"#b3b09e",hj="#7b57ac";
  const arm=(s,e,h)=>`<path d="M${s} L${e} L${h}" fill="none" stroke="${cs}" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/><path d="M${s} L${e} L${h}" fill="none" stroke="${cl}" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>`;
@@ -11263,7 +11267,7 @@ function ffig(pose,fem,hl){
   wNose:[["90,72","84,100","86,128"],["130,72","150,86","114,50"],[[86,130],[114,48]]],
   wFace:[["90,72","74,70","100,46"],["130,72","146,70","120,46"],[[100,44],[120,44]]],
   wArms:[["90,72","84,100","86,128"],["130,72","140,98","104,112"],[[86,130],[100,114]]],
-  wHead:[["90,72","84,100","86,128"],["130,72","150,66","116,24"],[[86,130],[114,22]]],
+  wHead:[["90,72","68,64","95,22"],["130,72","152,64","125,22"],[[98,20],[122,20]]],
   wEars:[["90,72","72,66","84,44"],["130,72","148,66","136,44"],[[84,42],[136,42]]],
   wFeet:[["90,72","84,100","86,128"],["130,72","136,100","134,128"],[[86,130],[134,130]]],
   wStart:[["90,72","78,104","106,120"],["130,72","142,104","116,120"],[[107,120],[115,120]]]};
@@ -11274,9 +11278,9 @@ function ffig(pose,fem,hl){
  if(!fem)o+=`<line x1="110" y1="68" x2="110" y2="110" stroke="${cs}" stroke-width="1.5"/>`;
  o+=arm(q[0][0],q[0][1],q[0][2])+arm(q[1][0],q[1][1],q[1][2])+hnd(q[2][0][0],q[2][0][1])+hnd(q[2][1][0],q[2][1][1]);
  const dx=pose==="salam"?7:0;
- if(fem){o+=`<path d="M110 12 C76 12 72 50 76 84 L144 84 C148 50 144 12 110 12Z" fill="${hj}" stroke="${cs}" stroke-width="1.5"/><ellipse cx="${110+dx}" cy="44" rx="14" ry="18" fill="${skin}"/>`}
- else{o+=`<circle cx="110" cy="40" r="18" fill="${skin}"/><path d="M92 36 A18 15 0 0 1 128 36 Z" fill="#fff" stroke="#aaa"/><path d="M96 52 Q110 68 124 52 Q110 60 96 52Z" fill="#3b2a1c"/>`}
- o+=`<circle cx="${103+dx}" cy="42" r="1.9" fill="#222"/><circle cx="${117+dx}" cy="42" r="1.9" fill="#222"/><path d="M${106+dx} ${fem?54:56} q4 3 8 0" fill="none" stroke="#a5452f" stroke-width="1.6"/>`;
+ if(fem){o+=`<path d="M110 8 C70 8 64 52 70 92 L150 92 C156 52 150 8 110 8Z" fill="${hj}" stroke="${cs}" stroke-width="1.5"/><path d="M80 80 Q110 98 140 80" fill="none" stroke="#5e3f8c" stroke-width="1.5"/><ellipse cx="${110+dx}" cy="42" rx="19" ry="23" fill="${skin}"/>`}
+ else{o+=`<ellipse cx="88" cy="42" rx="4" ry="7" fill="${skin}"/><ellipse cx="132" cy="42" rx="4" ry="7" fill="${skin}"/><circle cx="110" cy="42" r="23" fill="${skin}"/><path d="M87 34 Q110 6 133 34 Q110 26 87 34Z" fill="#fff" stroke="#aaa"/><path d="M87 34 Q110 30 133 34" fill="none" stroke="#c9c6b8" stroke-width="3"/>`}
+ o+=face(110+dx,44,1,0);
  // insets
  const ib=(cx,cy,inner)=>`<circle cx="${cx}" cy="${cy}" r="22" fill="#fff" stroke="#d1a63a" stroke-width="2"/>${inner}`;
  const hands=(cx,cy)=>`<ellipse cx="${cx}" cy="${cy+4}" rx="15" ry="7" fill="${skin}" stroke="#0003"/><ellipse cx="${cx+2}" cy="${cy-3}" rx="13" ry="6" fill="#f4cfae" stroke="#0003"/>`;
@@ -11284,7 +11288,7 @@ function ffig(pose,fem,hl){
  if(pose==="nya")o+=ib(184,40,`<rect x="170" y="28" width="28" height="26" fill="#222"/><rect x="170" y="35" width="28" height="4" fill="#d1a63a"/>`);
  else if(pose==="takE"||pose==="takS")o+=ib(184,40,palm(184,42));
  else if(pose==="stand"||pose==="standC"||pose==="wHands"||pose==="wStart")o+=ib(184,40,hands(184,40));
- if(hl){const M={wHands:[110,120,24],wStart:[110,120,24],wMouth:[110,56,13],wNose:[110,49,9],wFace:[110,42,26],wArms:[90,110,22],wHead:[110,18,20],wEars:[110,42,36],wFeet:[110,184,34]}[hl];
+ if(hl){const M={wHands:[110,120,24],wStart:[110,120,24],wMouth:[110,56,13],wNose:[110,49,9],wFace:[110,42,26],wArms:[90,110,22],wHead:[110,14,26],wEars:[110,42,36],wFeet:[110,184,34]}[hl];
   if(M){o+=`<ellipse cx="${M[0]}" cy="${M[1]}" rx="${M[2]}" ry="${hl==="wEars"?20:Math.min(M[2],24)}" fill="none" stroke="#1ea7e8" stroke-width="3.5" class="slP"/>`;
    if(hl!=="wStart")o+=[0,1,2].map(i=>`<text x="${M[0]-12+i*12}" y="${M[1]-4}" class="slD" style="animation-delay:${i*.35}s">💧</text>`).join("")}}
  return o+`</svg>`}
@@ -11296,9 +11300,9 @@ function fig(pose,fem,finger){
  o+=ln(J.s,J.p,fem?32:28,cs)+ln(J.s,J.p,fem?30:26,cl);
  o+=ln(J.s,J.e,12,cs)+ln(J.e,J.a,11,cs)+ln(J.s,J.e,10,cl)+ln(J.e,J.a,9,cl)+`<circle cx="${J.a[0]}" cy="${J.a[1]}" r="6" fill="${SK.m}" stroke="#0002"/>`;
  if(finger)o+=ln(J.a,[J.a[0]-3,J.a[1]-16],4,SK.m);
- o+=`<circle cx="${J.h[0]}" cy="${J.h[1]}" r="15" fill="${SK.m}"/>`;
- if(fem)o+=`<path d="M${J.h[0]-19} ${J.h[1]+4} A19 19 0 1 1 ${J.h[0]+19} ${J.h[1]+4} L${J.s[0]+16} ${J.s[1]+16} L${J.s[0]-16} ${J.s[1]+16}Z" fill="#7b57ac"/><ellipse cx="${J.h[0]-4}" cy="${J.h[1]+1}" rx="9" ry="11" fill="${SK.m}"/><circle cx="${J.h[0]-8}" cy="${J.h[1]-1}" r="1.6" fill="#222"/>`;
- else o+=`<path d="M${J.h[0]-15} ${J.h[1]-2} A15 15 0 0 1 ${J.h[0]+15} ${J.h[1]-2}Z" fill="#fff" stroke="#bbb"/><circle cx="${J.h[0]-6}" cy="${J.h[1]+1}" r="1.7" fill="#222"/><path d="M${J.h[0]-10} ${J.h[1]+8} q4 10 12 6" fill="none" stroke="#3b2a1c" stroke-width="3"/>`;
+ o+=`<circle cx="${J.h[0]}" cy="${J.h[1]}" r="18" fill="${SK.m}"/>`;
+ if(fem)o+=`<path d="M${J.h[0]-22} ${J.h[1]+6} A22 22 0 1 1 ${J.h[0]+22} ${J.h[1]+6} L${J.s[0]+18} ${J.s[1]+18} L${J.s[0]-18} ${J.s[1]+18}Z" fill="#7b57ac"/><ellipse cx="${J.h[0]-5}" cy="${J.h[1]+1}" rx="12" ry="14" fill="${SK.m}"/>${face(J.h[0]-9,J.h[1]+2,.8,0,1)}`;
+ else o+=`<path d="M${J.h[0]-18} ${J.h[1]-3} Q${J.h[0]} ${J.h[1]-24} ${J.h[0]+18} ${J.h[1]-3}Z" fill="#fff" stroke="#aaa"/>${face(J.h[0]-8,J.h[1]+4,.8,0,1)}<path d="M${J.h[0]-12} ${J.h[1]+10} q4 12 14 6" fill="none" stroke="#3b2a1c" stroke-width="3.5"/>`;
  const ib=(cy,inner)=>`<circle cx="198" cy="${cy}" r="17" fill="#fff" stroke="#d1a63a" stroke-width="2"/>${inner}`;
  if(pose==="sajda")o+=ib(34,`<circle cx="194" cy="36" r="9" fill="${SK.m}"/><circle cx="190" cy="40" r="2" fill="#a5452f"/><rect x="182" y="45" width="30" height="4" fill="#b3342f"/>`)+ib(76,`<ellipse cx="198" cy="78" rx="11" ry="5" fill="${SK.m}" stroke="#0003"/><ellipse cx="198" cy="72" rx="9" ry="4" fill="#f4cfae" stroke="#0003"/>`)+ib(118,`<path d="M186 124 q6-14 14-8 q6 4 8 8z" fill="${SK.m}" stroke="#0003"/>`);
  if(pose==="ruku")o+=ib(34,`<ellipse cx="198" cy="40" rx="11" ry="6" fill="${SK.m}" stroke="#0003"/>`+[-8,-3,2,7].map(d=>`<rect x="${196+d-1}" y="42" width="3" height="10" rx="1.5" fill="${SK.m}" stroke="#0003"/>`).join(""));
@@ -11351,7 +11355,7 @@ const WU=(mz,fem)=>[
  {p:"nose",t:"استنشاق (بینی)",d:"با دست راست سه بار آب را به بینی بکشید و با دست چپ بیرون بریزید.",ar:"",lt:"",m:"",df:""},
  {p:"face",t:"شستن صورت (فرض)",d:"از رستنگاه موی سر تا زیر چانه و از این گوش تا آن گوش را سه بار بشویید"+(fem?" (روسری را به‌گونه‌ای ببندید که صورت کاملاً شسته شود).":"؛ ریش پرپشت را خلال کنید."),ar:"",lt:"",m:"",df:"فرض در همهٔ مذاهب."},
  {p:"arms",t:"شستن دست‌ها تا آرنج (فرض)",d:"ابتدا دست راست و بعد چپ را تا بالای آرنج (آرنج هم داخل شسته می‌شود) سه بار بشویید.",ar:"",lt:"",m:"",df:"فرض."},
- {p:"head",t:"مسح سر (فرض)",d:"دست‌های تر را از پیشانی تا پس سر بکشید و برگردانید."+(fem?" زنان باید به خودِ موی سر مسح کنند، نه فقط روی روسری؛ روسری را کمی کنار بزنند.":""),ar:"",lt:"",m:"",df:mz==="hanafi"?"حنفی: حداقل یک‌چهارم سر.":mz==="shafii"?"شافعی: حداقل چند تار مو.":"مالکی و حنبلی: مسح تمام سر (مشهور)."},
+ {p:"head",t:"مسح سر (فرض)",d:"با هر دو دست تر، از پیشانی تا پس سر بکشید و برگردانید (یک بار)."+(fem?" زنان باید به خودِ موی سر مسح کنند، نه فقط روی روسری؛ روسری را کمی کنار بزنند.":""),ar:"",lt:"",m:"",df:mz==="hanafi"?"حنفی: حداقل یک‌چهارم سر.":mz==="shafii"?"شافعی: حداقل چند تار مو.":"مالکی و حنبلی: مسح تمام سر (مشهور)."},
  {p:"ears",t:"مسح گوش‌ها",d:"با انگشت اشاره درون گوش و با شست پشت آن را مسح کنید.",ar:"",lt:"",m:"",df:"سنت (در حنفی گردن هم مستحب است)."},
  {p:"feet",t:"شستن پاها تا قوزک (فرض)",d:"ابتدا پای راست و بعد چپ را تا قوزک‌ها (آن را هم) سه بار بشویید و میان انگشتان را خلال کنید.",ar:"",lt:"",m:"",df:"فرض؛ برای کسی که موزه پوشیده شرایط مسح موزه دارد."},
  {p:"done",t:"ترتیب و پایان",d:"ترتیب را رعایت کنید و میان اعضا فاصلهٔ طولانی نیندازید.",ar:"",lt:"",m:"",df:mz==="shafii"||mz==="hanbali"?"ترتیب فرض است.":mz==="maliki"?"مالکی: پشت‌سرهم‌شستن (موالات) واجب است.":"حنفی: ترتیب سنت است."},

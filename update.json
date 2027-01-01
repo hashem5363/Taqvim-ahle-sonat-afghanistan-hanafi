@@ -1,9 +1,9 @@
 {
- "version": "10.7",
+ "version": "10.8",
  "approved": true,
  "url": "https://github.com/hashem5363/Taqvim-ahle-sonat-afghanistan-hanafi/releases/latest/download/TaqvimAfghanistan.apk",
- "notes_fa": "نسخه 10.7: آموزش تصویری نماز و وضو با تصاویر جدید (مرد/پسر و دختر/زن، حنفی)، رکعت‌های ۲، ۳، ۴ و وتر با قنوت، سلام راست و چپ جدا، تب پوستر.",
- "notes_en": "Version 10.7: illustrated prayer & wudu guide (men/boys and women/girls, Hanafi), 2/3/4 rak'ahs and witr with qunut, separate salam right/left, poster tab.",
+ "notes_fa": "نسخه 10.8: در آموزش تصویری نماز، همهٔ مراحل (نیت، تکبیر، قیام، رکوع، قومه، سجده، جلسه، تشهد، سلام) به ترتیب با تصاویر شما برای هر چهار مذهب نشان داده می‌شود.",
+ "notes_en": "Version 10.8: prayer guide now shows your illustrations in order for all four madhhabs.",
  "notices": [
   {
    "approved": true,
